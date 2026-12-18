@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THW Taktische Zeichen – Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>THW Taktische Zeichen</h1>
+    <p class="subtitle">Quiz-App basierend auf dem Handbuch „FüUF26 – Taktische Zeichen Grundlagen"</p>
+  </header>
+
+  <!-- Home / Category Selection -->
+  <section id="screen-home" class="screen active">
+    <h2>Wähle eine Kategorie</h2>
+    <p id="loading">Lade Kategorien …</p>
+    <pre id="load-errors" class="hidden" style="color:#c00; white-space:pre-wrap;"></pre>
+    <div id="category-list" class="category-grid"></div>
+  </section>
+
+  <!-- Quiz Screen -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <button id="btn-back" class="btn btn-secondary">&larr; Zurück</button>
+      <div class="quiz-progress">
+        <span id="quiz-counter">Frage 1 / 10</span>
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+      <div class="quiz-score">Punkte: <span id="score">0</span></div>
+    </div>
+
+    <div class="quiz-mode-toggle">
+      <label>
+        <input type="radio" name="mode" value="sign2meaning" checked>
+        Zeichen &rarr; Bedeutung
+      </label>
+      <label>
+        <input type="radio" name="mode" value="meaning2sign">
+        Bedeutung &rarr; Zeichen
+      </label>
+    </div>
+
+    <div class="question-area">
+      <div id="question-prompt" class="question-prompt"></div>
+      <div id="question-display" class="question-display"></div>
+      <div id="answer-options" class="answer-options"></div>
+    </div>
+
+    <div id="feedback" class="feedback hidden"></div>
+
+    <button id="btn-next" class="btn btn-primary hidden">Nächste Frage &rarr;</button>
+  </section>
+
+  <!-- Debug Screen: einzelne Kategorie in PDF-Reihenfolge durchgehen -->
+  <section id="screen-debug" class="screen">
+    <div class="debug-header">
+      <h2>Debug-Modus</h2>
+      <span id="debug-counter" class="debug-counter"></span>
+      <div class="debug-cat-nav">
+        <button id="btn-debug-cat-prev" class="btn btn-secondary">&larr; Kategorie</button>
+        <button id="btn-debug-cat-next" class="btn btn-secondary">Kategorie &rarr;</button>
+        <button id="btn-debug-exit" class="btn btn-secondary">Zurück zur Übersicht</button>
+      </div>
+    </div>
+    <div class="debug-nav">
+      <button id="btn-debug-prev" class="btn btn-secondary">&larr; Zurück</button>
+      <button id="btn-debug-next" class="btn btn-primary">Nächste &rarr;</button>
+    </div>
+    <div id="debug-content" class="debug-content"></div>
+    <p class="debug-hint">Tasten: &larr; / &rarr; blättern innerhalb der Kategorie</p>
+  </section>
+
+  <!-- Results Screen -->
+  <section id="screen-results" class="screen">
+    <h2>Ergebnis</h2>
+    <div class="results-circle">
+      <svg viewBox="0 0 120 120" width="160" height="160">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="#e0e0e0" stroke-width="10"/>
+        <circle id="results-arc" cx="60" cy="60" r="54" fill="none" stroke="#4CAF50" stroke-width="10"
+          stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3"
+          transform="rotate(-90 60 60)"/>
+      </svg>
+      <div class="results-text">
+        <span id="results-score">0</span>
+        <span class="results-total">/ <span id="results-total">0</span></span>
+      </div>
+    </div>
+    <p id="results-message" class="results-message"></p>
+    <div class="results-buttons">
+      <button id="btn-retry" class="btn btn-primary">Nochmal versuchen</button>
+      <button id="btn-home" class="btn btn-secondary">Zurück zur Übersicht</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>Quelle: THW-Leitung, Referat EA 3 – Handbuch Taktische Zeichen Grundlagen, Version 1.5 (November 2021)</p>
+    <p><a href="vorschau.html">Zeichen-Vorschau (alle Fragen mit Bildern)</a></p>
+  </footer>
+
+  <script>window.CATEGORIES_DATA = [];</script>
+  <script src="kategorien/kap1.js"></script>
+  <script src="kategorien/kap2.js"></script>
+  <script src="kategorien/kap21.js"></script>
+  <script src="kategorien/kap22.js"></script>
+  <script src="kategorien/kap3.js"></script>
+  <script src="kategorien/kap4.js"></script>
+  <script src="kategorien/kap5.js"></script>
+  <script src="kategorien/kap6.js"></script>
+  <script src="kategorien/kap7.js"></script>
+  <script src="kategorien/kap8.js"></script>
+  <script src="kategorien/kap9.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
