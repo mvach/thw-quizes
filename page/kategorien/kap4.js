@@ -4,7 +4,6 @@ CATEGORIES_DATA.push({
   "name": "4. Fahrzeuge (Land, Wasser, Luft) (S. 50–55)",
   "icon": "🚗",
   "page": 50,
-  "description": "Tab. 10–11, S. 50–53 (inkl. 4.1 Fahrzeuge THW)",
   "modes": {
     "forward": "Zeichen → Bedeutung",
     "reverse": "Bedeutung → Zeichen"

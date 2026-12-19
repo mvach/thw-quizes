@@ -4,7 +4,6 @@ CATEGORIES_DATA.push({
   "name": "9. Anwendung (S. 77–82)",
   "icon": "🧭",
   "page": 77,
-  "description": "Kap. 9, S. 77–82 (Beispiel-Lagekarten)",
   "prompts": {
     "text": {
       "forward": "Was ist hier richtig?"

@@ -4,7 +4,6 @@ CATEGORIES_DATA.push({
   "name": "7. Telekommunikationszeichen (S. 70–74)",
   "icon": "📡",
   "page": 70,
-  "description": "Tab. 18–19, S. 70–74",
   "modes": {
     "forward": "Zeichen → Bedeutung",
     "reverse": "Bedeutung → Zeichen"

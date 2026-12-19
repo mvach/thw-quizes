@@ -4,7 +4,6 @@ CATEGORIES_DATA.push({
   "name": "5. Gefahren/Schäden/Kennzeichnung (S. 56–65)",
   "icon": "⚠️",
   "page": 56,
-  "description": "Tab. 12–15, S. 56–65 (inkl. 5.3 Bauarten, 5.4 Schadenstellen-Kennzeichnung)",
   "modes": {
     "forward": "Zeichen → Bedeutung",
     "reverse": "Bedeutung → Zeichen"

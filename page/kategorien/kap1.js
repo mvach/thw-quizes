@@ -6,7 +6,6 @@ CATEGORIES_DATA.push({
   "name": "1. Grundzeichen",
   "icon": "▣",
   "page": 11,
-  "description": "Tab. 1, S. 12–13",
   "modes": {
     "forward": "Zeichen → Bedeutung",
     "reverse": "Bedeutung → Zeichen"

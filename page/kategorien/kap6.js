@@ -4,7 +4,6 @@ CATEGORIES_DATA.push({
   "name": "6. Sonstiges (S. 66–69)",
   "icon": "🗺️",
   "page": 66,
-  "description": "Tab. 16–17, S. 66–69 (Grenzen, Planung, Tendenz)",
   "modes": {
     "forward": "Zeichen → Bedeutung",
     "reverse": "Bedeutung → Zeichen"

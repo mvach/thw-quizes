@@ -12,7 +12,6 @@ CATEGORIES_DATA.push({
   name: "2. Informationsanordnung (S. 14–47)",
   icon: "📋",
   page: 14,                  // PDF-Seite (Sortierung/Anzeige)
-  description: "Übersicht Abb. 1/2, S. 14",
   modes:   { forward: "Position → Information", reverse: "Information → Position" },
   prompts: { sign: { forward: "…", reverse: "…" },      // Titel fuer Zeichenfragen
              text: { forward: "…", reverse: "…" } },    // Titel fuer Textfragen

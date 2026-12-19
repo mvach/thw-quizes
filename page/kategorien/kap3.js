@@ -4,7 +4,6 @@ CATEGORIES_DATA.push({
   "name": "3. Personen (Tiere) (S. 48–49)",
   "icon": "👤",
   "page": 48,
-  "description": "Tab. 9, S. 48",
   "modes": {
     "forward": "Zeichen → Bedeutung",
     "reverse": "Bedeutung → Zeichen"

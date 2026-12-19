@@ -4,7 +4,6 @@ CATEGORIES_DATA.push({
   "name": "2.1 Informationen außerhalb des Zeichens (S. 14–22)",
   "icon": "📋",
   "page": 14,
-  "description": "2.1.1 Größenordnung/Stärke (S. 15–19), 2.1.2 Herkunft/Name/Richtungsangaben (S. 20–22)",
   "modes": {
     "forward": "Zeichen → Bedeutung",
     "reverse": "Bedeutung → Zeichen"

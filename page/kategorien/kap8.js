@@ -4,7 +4,6 @@ CATEGORIES_DATA.push({
   "name": "8. Taktische Zeit (S. 75–76)",
   "icon": "🕐",
   "page": 75,
-  "description": "Kap. 8, S. 75–76",
   "prompts": {
     "text": {
       "forward": "Was ist hier richtig?"

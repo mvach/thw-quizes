@@ -8,7 +8,6 @@ CATEGORIES_DATA.push({
   "name": "2. Informationsanordnung",
   "icon": "📋",
   "page": 14,
-  "description": "Übersicht Abb. 1/2, S. 14 (Außen vs. innen am Zeichen)",
   "modes": {
     "forward": "Position → Information",
     "reverse": "Information → Position"

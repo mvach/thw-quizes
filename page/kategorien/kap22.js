@@ -4,7 +4,6 @@ CATEGORIES_DATA.push({
   "name": "2.2 Informationen innerhalb des Zeichens (S. 22–47)",
   "icon": "🎨",
   "page": 22,
-  "description": "2.2.1 Farbgebung (S. 22–28), 2.2.2 Fachaufgabendarstellung (S. 29–47)",
   "modes": {
     "forward": "Zeichen → Bedeutung",
     "reverse": "Bedeutung → Zeichen"

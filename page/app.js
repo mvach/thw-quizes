@@ -2,7 +2,7 @@
  * Fragen liegen als JS-Dateien in kategorien/*.js (pro Kategorie eine Datei, per <script> geladen –
  * funktioniert damit auch ueber file:// ohne Server). Jede Datei pusht ein Objekt auf CATEGORIES_DATA:
  *   CATEGORIES_DATA.push({
- *     id: "kap2", name: "2. ...", icon: "...", page: 14, description: "...",
+ *     id: "kap2", name: "2. ...", icon: "...", page: 14,
  *     modes:   { forward: "Position → Information", reverse: "Information → Position" },   // Radio-Labels; Pflicht bei Zeichen-/reverse-Fragen
  *     prompts: { sign: { forward: "Was bedeutet dieses Zeichen?", reverse: "Welches …?" }, // Fragentitel je Fragetyp (in der Kategoriedatei)
  *                text: { forward: "…", reverse: "…" } },                                   // text.reverse nur noetig bei reverse-Bloecken
