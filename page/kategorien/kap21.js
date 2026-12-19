@@ -5,6 +5,19 @@ CATEGORIES_DATA.push({
   "icon": "📋",
   "page": 14,
   "description": "2.1.1 Größenordnung/Stärke (S. 15–19), 2.1.2 Herkunft/Name/Richtungsangaben (S. 20–22)",
+  "modes": {
+    "forward": "Zeichen → Bedeutung",
+    "reverse": "Bedeutung → Zeichen"
+  },
+  "prompts": {
+    "sign": {
+      "forward": "Was bedeutet dieses Zeichen?",
+      "reverse": "Welches Zeichen steht für diese Bedeutung?"
+    },
+    "text": {
+      "forward": "Was ist hier richtig?"
+    }
+  },
   "questions": [
     {
       "nr": "2.1-1",

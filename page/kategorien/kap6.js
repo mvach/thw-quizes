@@ -5,6 +5,19 @@ CATEGORIES_DATA.push({
   "icon": "🗺️",
   "page": 66,
   "description": "Tab. 16–17, S. 66–69 (Grenzen, Planung, Tendenz)",
+  "modes": {
+    "forward": "Zeichen → Bedeutung",
+    "reverse": "Bedeutung → Zeichen"
+  },
+  "prompts": {
+    "sign": {
+      "forward": "Was bedeutet dieses Zeichen?",
+      "reverse": "Welches Zeichen steht für diese Bedeutung?"
+    },
+    "text": {
+      "forward": "Was ist hier richtig?"
+    }
+  },
   "questions": [
     {
       "nr": "6-1",

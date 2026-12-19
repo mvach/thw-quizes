@@ -5,6 +5,11 @@ CATEGORIES_DATA.push({
   "icon": "🧭",
   "page": 77,
   "description": "Kap. 9, S. 77–82 (Beispiel-Lagekarten)",
+  "prompts": {
+    "text": {
+      "forward": "Was ist hier richtig?"
+    }
+  },
   "questions": [
     {
       "nr": "9-1",

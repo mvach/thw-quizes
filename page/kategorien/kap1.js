@@ -1,10 +1,22 @@
 // Kategorie: 1. Grundzeichen (S. 11–13)
+// Alle Optionen sind kanonische Namen der 15 Grundzeichen und decken sich exakt mit den
+// answer-Texten der Zeichenfragen – im Modus "Bedeutung -> Zeichen" zeigt so jeder Button ein Zeichen.
 CATEGORIES_DATA.push({
   "id": "kap1",
   "name": "1. Grundzeichen",
   "icon": "▣",
   "page": 11,
   "description": "Tab. 1, S. 12–13",
+  "modes": {
+    "forward": "Zeichen → Bedeutung",
+    "reverse": "Bedeutung → Zeichen"
+  },
+  "prompts": {
+    "sign": {
+      "forward": "Was bedeutet dieses Zeichen?",
+      "reverse": "Welches Zeichen steht für diese Bedeutung?"
+    }
+  },
   "questions": [
     {
       "nr": "1-1",
@@ -13,7 +25,7 @@ CATEGORIES_DATA.push({
         "Person",
         "Taktische Formation (Einheit/Teileinheit)",
         "Landgebundenes Fahrzeug",
-        "Stelle/Einrichtung"
+        "Stelle / Einrichtung"
       ],
       "correctIndex": 1
     },
@@ -24,7 +36,7 @@ CATEGORIES_DATA.push({
         "Gefahr",
         "Tier",
         "Person",
-        "Fahrzeug"
+        "Maßnahme"
       ],
       "correctIndex": 2
     },
@@ -32,8 +44,8 @@ CATEGORIES_DATA.push({
       "nr": "1-3",
       "sign": "tier",
       "options": [
-        "Gebäude",
-        "Wasserfahrzeug",
+        "Ortsfest / Gebäude",
+        "Wassergebundenes Fahrzeug",
         "Tier",
         "Person"
       ],
@@ -43,10 +55,10 @@ CATEGORIES_DATA.push({
       "nr": "1-4",
       "sign": "land_vehicle",
       "options": [
-        "Flugzeug",
-        "Landgebundenes Fahrzeug",
         "Wassergebundenes Fahrzeug",
-        "Anhänger"
+        "Landgebundenes Fahrzeug",
+        "Gefahr",
+        "Ortsfest / Gebäude"
       ],
       "correctIndex": 1
     },
@@ -54,8 +66,8 @@ CATEGORIES_DATA.push({
       "nr": "1-5",
       "sign": "water_vehicle",
       "options": [
-        "Hubschrauber",
-        "Schienenfahrzeug",
+        "Maßnahme",
+        "Gefahr",
         "Wassergebundenes Fahrzeug",
         "Landgebundenes Fahrzeug"
       ],
@@ -67,8 +79,8 @@ CATEGORIES_DATA.push({
       "options": [
         "Maßnahme",
         "Gefahr",
-        "Stelle",
-        "Schaden"
+        "Stelle / Einrichtung",
+        "Person"
       ],
       "correctIndex": 1
     },
@@ -77,8 +89,8 @@ CATEGORIES_DATA.push({
       "sign": "measure",
       "options": [
         "Maßnahme",
-        "Fläche/Gebiet",
-        "Gebäude",
+        "Fläche / Gebiet",
+        "Stelle / Einrichtung",
         "Gefahr"
       ],
       "correctIndex": 0
@@ -90,7 +102,7 @@ CATEGORIES_DATA.push({
         "Gefahr",
         "Person",
         "Stelle / Einrichtung",
-        "Taktische Formation"
+        "Taktische Formation (Einheit/Teileinheit)"
       ],
       "correctIndex": 2
     },
@@ -101,7 +113,7 @@ CATEGORIES_DATA.push({
         "Maßnahme",
         "Fläche / Gebiet",
         "Stelle / Einrichtung",
-        "Gebäude"
+        "Ortsfest / Gebäude"
       ],
       "correctIndex": 1
     },
@@ -153,10 +165,10 @@ CATEGORIES_DATA.push({
       "nr": "1-14",
       "sign": "unterstellung",
       "options": [
-        "Führung",
+        "Führungseinheit",
         "Unterstellung",
         "Auf Zusammenarbeit angewiesen",
-        "Logistik"
+        "Logistikeinheit"
       ],
       "correctIndex": 1
     },

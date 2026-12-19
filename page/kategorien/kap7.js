@@ -5,6 +5,19 @@ CATEGORIES_DATA.push({
   "icon": "📡",
   "page": 70,
   "description": "Tab. 18–19, S. 70–74",
+  "modes": {
+    "forward": "Zeichen → Bedeutung",
+    "reverse": "Bedeutung → Zeichen"
+  },
+  "prompts": {
+    "sign": {
+      "forward": "Was bedeutet dieses Zeichen?",
+      "reverse": "Welches Zeichen steht für diese Bedeutung?"
+    },
+    "text": {
+      "forward": "Was bedeutet diese Abkürzung?"
+    }
+  },
   "questions": [
     {
       "nr": "7-1",

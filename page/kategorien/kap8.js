@@ -5,6 +5,11 @@ CATEGORIES_DATA.push({
   "icon": "🕐",
   "page": 75,
   "description": "Kap. 8, S. 75–76",
+  "prompts": {
+    "text": {
+      "forward": "Was ist hier richtig?"
+    }
+  },
   "questions": [
     {
       "nr": "8-1",

@@ -6,12 +6,6 @@ Ordne die Fragen den Kategorien zu
 
 ## TODO
 
-### 1. Grundzeichen (S. 11–13)
-Befehlsstelle (S. 13) fehlt
-
-### 2. Informationsanordnung (S. 14–47)
-
-
 
 
 ### 2.1 Informationen außerhalb des Zeichens (S. 14–22)
@@ -52,3 +46,11 @@ abgedeckt
 offen (Beispiel-Lagekarten)
 
 ## DONE
+
+
+### 1. Grundzeichen
+Tab. 1 abgedeckt (15 Fragen, 15 Zeichen)
+
+### 2. Informationsanordnung
+6 Fragen (5 mit Rückrichtung "Information → Position", 1 Theoriefrage)
+

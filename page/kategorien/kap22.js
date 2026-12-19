@@ -5,6 +5,19 @@ CATEGORIES_DATA.push({
   "icon": "🎨",
   "page": 22,
   "description": "2.2.1 Farbgebung (S. 22–28), 2.2.2 Fachaufgabendarstellung (S. 29–47)",
+  "modes": {
+    "forward": "Zeichen → Bedeutung",
+    "reverse": "Bedeutung → Zeichen"
+  },
+  "prompts": {
+    "sign": {
+      "forward": "Was bedeutet dieses Zeichen?",
+      "reverse": "Welches Zeichen steht für diese Bedeutung?"
+    },
+    "text": {
+      "forward": "Was bedeutet diese Abkürzung?"
+    }
+  },
   "questions": [
     {
       "nr": "2.2-1",

@@ -5,6 +5,19 @@ CATEGORIES_DATA.push({
   "icon": "🚗",
   "page": 50,
   "description": "Tab. 10–11, S. 50–53 (inkl. 4.1 Fahrzeuge THW)",
+  "modes": {
+    "forward": "Zeichen → Bedeutung",
+    "reverse": "Bedeutung → Zeichen"
+  },
+  "prompts": {
+    "sign": {
+      "forward": "Was bedeutet dieses Zeichen?",
+      "reverse": "Welches Zeichen steht für diese Bedeutung?"
+    },
+    "text": {
+      "forward": "Was ist hier richtig?"
+    }
+  },
   "questions": [
     {
       "nr": "4-1",

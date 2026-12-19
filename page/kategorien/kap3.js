@@ -5,6 +5,16 @@ CATEGORIES_DATA.push({
   "icon": "👤",
   "page": 48,
   "description": "Tab. 9, S. 48",
+  "modes": {
+    "forward": "Zeichen → Bedeutung",
+    "reverse": "Bedeutung → Zeichen"
+  },
+  "prompts": {
+    "sign": {
+      "forward": "Was bedeutet dieses Zeichen?",
+      "reverse": "Welches Zeichen steht für diese Bedeutung?"
+    }
+  },
   "questions": [
     {
       "nr": "3-1",

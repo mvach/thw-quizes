@@ -5,6 +5,19 @@ CATEGORIES_DATA.push({
   "icon": "⚠️",
   "page": 56,
   "description": "Tab. 12–15, S. 56–65 (inkl. 5.3 Bauarten, 5.4 Schadenstellen-Kennzeichnung)",
+  "modes": {
+    "forward": "Zeichen → Bedeutung",
+    "reverse": "Bedeutung → Zeichen"
+  },
+  "prompts": {
+    "sign": {
+      "forward": "Was bedeutet dieses Zeichen?",
+      "reverse": "Welches Zeichen steht für diese Bedeutung?"
+    },
+    "text": {
+      "forward": "Was ist hier richtig?"
+    }
+  },
   "questions": [
     {
       "nr": "5-1",
