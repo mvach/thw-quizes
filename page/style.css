@@ -177,6 +177,8 @@ header h1 {
   max-width: 200px;
   max-height: 140px;
   width: auto;
+  /* inline height (100px) + max-width wuerden breite Zeichen stauchen */
+  object-fit: contain;
 }
 
 .question-display .text-question {
@@ -242,11 +244,13 @@ header h1 {
   max-width: 80px;
   max-height: 50px;
   flex-shrink: 0;
+  object-fit: contain;
 }
 
 .answer-btn.answer-sign img {
   max-width: 120px;
   max-height: 80px;
+  object-fit: contain;
 }
 
 /* Feedback */
@@ -431,6 +435,7 @@ h2 {
 .debug-sign img {
   max-height: 140px;
   max-width: 220px;
+  object-fit: contain;
 }
 
 .debug-file {

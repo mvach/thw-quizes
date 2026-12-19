@@ -106,6 +106,7 @@ prompts, reverse, prompt). Diese Regeln haben wir uns teuer erarbeitet:
 | Modus „Bedeutung → Zeichen“ zeigte bei Textfragen die richtige Antwort als „Frage“ an | Modus-Logik war nur auf Zeichenfragen ausgelegt | `reverse`-Block für Textfragen mit Rückrichtung, sonst richtungsneutral (kap2.js) |
 | Überschrift „Was bedeutet dieses Zeichen?“ über Theoriefragen | Titel hardcoded in app.js, unabhängig vom Fragetyp | Titel liegen in den Kategorien (`prompts` je Typ), App validiert |
 | Modus-Umschalter ohne Funktion bei reinen Textkategorien | Umschalter global, unabhängig vom Kategorie-Inhalt | Umschalter wird ausgeblendet, wenn keine Frage ihn nutzt |
+| Kreise in breiten Zeichen erschienen im Quiz oval (z. B. „Sammeln“) | Inline `height:100px` + CSS `max-width` klemmen die Breite, die Höhe bleibt fix → Seitenverhältnis verzerrt | `object-fit: contain` in allen img-Regeln (Frage, Antwort-Buttons, Debug) |
 
 ## Werkzeuge
 

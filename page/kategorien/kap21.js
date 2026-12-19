@@ -1,7 +1,7 @@
 // Kategorie: 2.1 Informationen außerhalb des Zeichens (S. 14–22)
 CATEGORIES_DATA.push({
   "id": "kap21",
-  "name": "2.1 Informationen außerhalb des Zeichens (S. 14–22)",
+  "name": "2.1 Informationen außerhalb des Zeichens",
   "icon": "📋",
   "page": 14,
   "modes": {
@@ -25,7 +25,7 @@ CATEGORIES_DATA.push({
         "Zug",
         "Trupp",
         "Gruppe",
-        "Verband"
+        "Staffel"
       ],
       "correctIndex": 1
     },
@@ -96,19 +96,8 @@ CATEGORIES_DATA.push({
       "correctIndex": 1
     },
     {
-      "nr": "2.1-8",
-      "sign": "staerke_beispiel",
-      "options": [
-        "Stärke: 1/1/2 ohne Gesamt",
-        "Keine Stärkeangabe",
-        "Stärke: 4 gesamt / 2 / 1 / 1",
-        "Stärke: 1 Einheitsführer / 1 Unterführer / 2 Mannschaft / 4 gesamt"
-      ],
-      "correctIndex": 3
-    },
-    {
       "nr": "2.1-9",
-      "text": "Trupp",
+      "text": "Was ist der Trupp?",
       "options": [
         "Größte Einheit",
         "Führt einen Bezirk",
@@ -119,7 +108,7 @@ CATEGORIES_DATA.push({
     },
     {
       "nr": "2.1-10",
-      "text": "Zug",
+      "text": "Was ist der Zug",
       "options": [
         "Keine Größenordnung",
         "Größenordnung zwischen Gruppe und Verband Stufe I",
@@ -130,25 +119,14 @@ CATEGORIES_DATA.push({
     },
     {
       "nr": "2.1-11",
-      "text": "Verband Stufe I",
+      "text": "Wie viele Verbandsstufen gibt es?",
       "options": [
-        "Erste von drei Verbandsstufen (I, II, III)",
-        "Kleinste taktische Einheit",
-        "Höchste Stufe im System",
-        "Keine eigene Stufe"
+        "Zwei",
+        "Drei",
+        "Vier",
+        "Fünf"
       ],
-      "correctIndex": 0
-    },
-    {
-      "nr": "2.1-12",
-      "text": "Verband Stufe II",
-      "options": [
-        "Entspricht der Stufe I",
-        "Kleinste taktische Einheit",
-        "Zweite von drei Verbandsstufen (I, II, III)",
-        "Höchste Stufe im System"
-      ],
-      "correctIndex": 2
+      "correctIndex": 1
     },
     {
       "nr": "2.1-13",
@@ -166,7 +144,7 @@ CATEGORIES_DATA.push({
       "text": "Was gibt die letzte Zahl der Stärkeangabe an?",
       "options": [
         "Das Alter der Einheit",
-        "Die Gesamtstärke – sie wird einfach unterstrichen",
+        "Die Gesamtstärke",
         "Die Zahl der Unterführer",
         "Die Zahl der Fahrzeuge"
       ],
@@ -174,7 +152,7 @@ CATEGORIES_DATA.push({
     },
     {
       "nr": "2.1-15",
-      "text": "Stärkeangabe „-/2/7/9“: Wie wird die Null behandelt?",
+      "text": "Wie wird in der Stärkeangabe die Null behandelt?",
       "options": [
         "Sie wird gesprochen, aber nicht geschrieben",
         "Sie entfällt komplett",
@@ -190,7 +168,7 @@ CATEGORIES_DATA.push({
         "Alle Helfer/in der Einheit",
         "Gruppenführer/innen und Truppführer/innen",
         "Verbandsführer/innen, Zugführer/innen, Sachgebietsleiter/innen, Ärzte/Ärztinnen",
-        "Nur Ortsbeauftragte/r"
+        "Nur Ortsbeauftragte"
       ],
       "correctIndex": 2
     },
@@ -217,22 +195,11 @@ CATEGORIES_DATA.push({
       "correctIndex": 3
     },
     {
-      "nr": "2.1-19",
-      "text": "Welche beiden Spalten stellt Tab. 2 (S. 18) nebeneinander?",
-      "options": [
-        "Farbe und Form des Zeichens",
-        "Größenordnung und Stärke – identische Begriffe",
-        "Größenordnung und Verwaltungsstufen – zwei getrennte Listen, nicht 1:1 vergleichbar",
-        "Verwaltungsstufe und taktische Zeit"
-      ],
-      "correctIndex": 2
-    },
-    {
       "nr": "2.1-20",
-      "text": "Welche Größenordnungen nennt Tab. 2 (S. 18)?",
+      "text": "Welche Größenordnungen gitb es?",
       "options": [
         "Trupp, Gruppe, Zug, Verband Stufe I",
-        "Gemeinde, Kreis, Bezirk, Bundesland, BRD, EU",
+        "Gemeinde/kreisangehörige Stadt, (Land-)Kreis/kreisfreie Stadt, Bezirk, Bundesland/Freistaat, Bundesrepublik Deutschland, Europäische Union",
         "Staffel, Zug, Verband, Armee",
         "Trupp, Staffel, Gruppe, Zug, Verband Stufe I–III"
       ],
@@ -240,7 +207,7 @@ CATEGORIES_DATA.push({
     },
     {
       "nr": "2.1-21",
-      "text": "Welche Verwaltungsstufen nennt Tab. 2 (S. 18)?",
+      "text": "Welche Verwaltungsstufen gitb es?",
       "options": [
         "A, B, C, D, E",
         "Gemeinde/kreisangehörige Stadt, (Land-)Kreis/kreisfreie Stadt, Bezirk, Bundesland/Freistaat, Bundesrepublik Deutschland, Europäische Union",
@@ -267,7 +234,7 @@ CATEGORIES_DATA.push({
         "Sammeln",
         "Endpunkt einer Bewegung",
         "Ausgangspunkt einer Bewegung",
-        "Richtung"
+        "Richtung / gerichtete Bewegung / Verbindung"
       ],
       "correctIndex": 2
     },
@@ -275,9 +242,9 @@ CATEGORIES_DATA.push({
       "nr": "2.1-24",
       "sign": "endpunkt",
       "options": [
-        "Richtung",
+        "Richtung / gerichtete Bewegung / Verbindung",
         "Sammeln",
-        "Ausgangspunkt",
+        "Ausgangspunkt einer Bewegung",
         "Endpunkt einer Bewegung"
       ],
       "correctIndex": 3
@@ -288,8 +255,8 @@ CATEGORIES_DATA.push({
       "options": [
         "Bewegung in zwei Richtungen",
         "Sammeln",
-        "Verbindung",
-        "Richtung"
+        "Ausgangspunkt einer Bewegung",
+        "Endpunkt einer Bewegung"
       ],
       "correctIndex": 0
     },
@@ -298,7 +265,7 @@ CATEGORIES_DATA.push({
       "sign": "sammeln",
       "options": [
         "Sammeln",
-        "Richtung",
+        "Richtung / gerichtete Bewegung / Verbindung",
         "Maßnahme",
         "Gefahr"
       ],
@@ -306,12 +273,78 @@ CATEGORIES_DATA.push({
     },
     {
       "nr": "2.1-27",
-      "text": "Herkunft/Name wird notiert",
+      "text": "Wo werden Herkunft und Name am taktischen Zeichen notiert?",
       "options": [
         "Neben dem Zeichen links",
         "Unter dem Taktischen Zeichen",
         "Innerhalb rechts im Zeichen",
         "Über dem Taktischen Zeichen"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "nr": "2.1-28",
+      "sign": "vs_gemeinde",
+      "options": [
+        "Bezirk",
+        "Gemeinde/kreisangehörige Stadt",
+        "Bundesland/Freistaat",
+        "(Land-)Kreis/kreisfreie Stadt"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "nr": "2.1-29",
+      "sign": "vs_kreis",
+      "options": [
+        "Europäische Union",
+        "Gemeinde/kreisangehörige Stadt",
+        "(Land-)Kreis/kreisfreie Stadt",
+        "Bezirk"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "nr": "2.1-30",
+      "sign": "vs_bezirk",
+      "options": [
+        "Bundesrepublik Deutschland",
+        "Bezirk",
+        "(Land-)Kreis/kreisfreie Stadt",
+        "Bundesland/Freistaat"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "nr": "2.1-31",
+      "sign": "vs_bundesland",
+      "options": [
+        "Bundesland/Freistaat",
+        "Bezirk",
+        "Europäische Union",
+        "Bundesrepublik Deutschland"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "nr": "2.1-32",
+      "sign": "vs_brd",
+      "options": [
+        "Europäische Union",
+        "Bundesland/Freistaat",
+        "Bundesrepublik Deutschland",
+        "Bezirk"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "nr": "2.1-33",
+      "sign": "vs_eu",
+      "options": [
+        "Bundesrepublik Deutschland",
+        "Europäische Union",
+        "Bundesland/Freistaat",
+        "Bezirk"
       ],
       "correctIndex": 1
     }
