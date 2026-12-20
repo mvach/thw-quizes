@@ -47,16 +47,16 @@
         html += '<section class="cat-block"><h2>' + cat.name + ' <small>(' + (cat.questions || []).length + ' Fragen)</small></h2><div class="sign-grid">';
         (cat.questions || []).forEach(function (q, i) {
           var nr = q.nr || (cat.id + '-' + (i + 1));
-          var ans = q.answer;
-          if (!ans && q.options && typeof q.correctIndex === 'number') ans = q.options[q.correctIndex];
+          var fwd = q.forward || {};
+          var ans = (fwd.options && typeof fwd.correctIndex === 'number') ? fwd.options[fwd.correctIndex] : '';
           if (q.sign) {
             html += '<div class="sign-card"><div class="nr">' + nr + '</div>' +
                     '<img src="signs/' + q.sign + '.png" alt="' + nr + '">' +
-                    '<div class="ans">' + q.answer + '</div></div>';
+                    '<div class="ans">' + ans + '</div></div>';
           } else {
             html += '<div class="sign-card textq"><div class="nr">' + nr + '</div>' +
-                    '<div class="qtext">' + (q.text || '') + '</div>' +
-                    '<div class="ans">' + q.answer + '</div></div>';
+                    '<div class="qtext">' + (fwd.text || '') + '</div>' +
+                    '<div class="ans">' + ans + '</div></div>';
           }
         });
         html += '</div></section>';

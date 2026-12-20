@@ -443,6 +443,22 @@ h2 {
   color: var(--color-text-light, #777);
 }
 
+.debug-mode-toggle {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.debug-mode-toggle .btn.active {
+  background: var(--thw-blue);
+  color: white;
+}
+
+.debug-options li img {
+  vertical-align: middle;
+  object-fit: contain;
+}
+
 .debug-answer {
   font-size: 1rem;
 }

@@ -5,43 +5,56 @@ per `<script src>` in dieser Reihenfolge geladen (neu = Datei anlegen + Script-T
 
 ## Format
 
+Jede Frage besteht aus einem `forward`-Block und – optional – einem `reverse`-Block.
+Beide Blöcke sind gleich aufgebaut (vollsymmetrisch): `prompt`, `text`, `options`, `correctIndex`.
+Der Quiz-Modus wählt nur noch den Block aus.
+
 ```js
-// Kategorie: 2. Informationsanordnung (S. 14–47)
+// Kategorie: 2.1 Informationen außerhalb des Zeichens (S. 14–22)
 CATEGORIES_DATA.push({
-  id: "kap2",
-  name: "2. Informationsanordnung (S. 14–47)",
+  id: "kap21",
+  name: "2.1 Informationen außerhalb des Zeichens",
   icon: "📋",
   page: 14,                  // PDF-Seite (Sortierung/Anzeige)
-  modes:   { forward: "Position → Information", reverse: "Information → Position" },
-  prompts: { sign: { forward: "…", reverse: "…" },      // Titel fuer Zeichenfragen
-             text: { forward: "…", reverse: "…" } },    // Titel fuer Textfragen
+  modes: { forward: "Zeichen → Bedeutung", reverse: "Bedeutung → Zeichen" },
   questions: [
-    { nr: "2-1", text: "Fragetext",
-      options: ["falsch 1", "richtige Antwort", "falsch 2", "falsch 3"],
-      correctIndex: 1,        // 0-basierter Index der richtigen Option in options
-      prompt: "…",            // optional: Fragentitel nur für diese Frage
-      reverse: {              // optional: Rückrichtung für Textfragen
-        text: "Begriff/Information",
-        options: ["Option 1", "richtige Option", "Option 3", "Option 4"],
-        correctIndex: 1 } },
-    { nr: "1-1", sign: "formation", height: 100,
-      options: […], correctIndex: 0 },
-    // sign = Dateiname des Bildes in ../signs/ (ohne .png), height optional (Standard 100)
+    { nr: "2.1-1", sign: "groesse_trupp",    // sign = Dateiname in ../signs/ (ohne .png); height optional (Standard 100)
+      forward: { prompt: "Was bedeutet dieses Zeichen?",
+                 options: ["Zug", "Trupp", "Gruppe", "Staffel"], correctIndex: 1 },
+      reverse: { prompt: "Welches Zeichen steht für diese Bedeutung?",
+                 text: "Trupp",              // Bedeutung = richtige Option
+                 options: ["Zug", "Trupp", "Gruppe", "Staffel"], correctIndex: 1 } },
+    { nr: "2-1",                              // Textfrage mit Rückrichtung
+      forward: { prompt: "Was ist hier richtig?", text: "Fragetext",
+                 options: ["falsch 1", "richtige Antwort", "falsch 2", "falsch 3"], correctIndex: 1 },
+      reverse: { prompt: "Welcher Begriff passt dazu?", text: "Begriff/Information",
+                 options: ["Option 1", "richtige Option", "Option 3", "Option 4"], correctIndex: 1 } },
+    { nr: "2-6",                              // ohne reverse-Block: Frage nur vorwärts
+      forward: { prompt: "…", text: "Fragetext", options: ["…", "…", "…", "…"], correctIndex: 1 } }
   ]
 });
 ```
 
 - Neue Frage = neues Objekt in `questions` mit eigener `nr` (Kapitelpräfix + laufende Nr., z. B. `2-7`).
-- `options` enthält nur Strings; `correctIndex` zeigt auf die richtige Option (0–3) —
-  fehlt oder liegt außerhalb, gibt es einen Validierungsfehler auf der Startseite.
-  Ein separates `answer`-Feld gibt es nicht.
-- `sign` verweist auf `../signs/<name>.png`; alternativ `text` für reine Textfragen.
+- `forward` (Pflicht) und `reverse` (optional) sind gleich aufgebaut:
+  - `prompt` (Pflicht): Fragentitel dieser Richtung.
+  - `text`: bei Textfragen der angezeigte Text (forward: Fragetext, reverse: Begriff/Information).
+    Bei Zeichenfragen ist `text` im `forward`-Block unzulässig (das Zeichen ist die Frage),
+    im `reverse`-Block Pflicht und muss exakt der richtigen Option entsprechen (= Bedeutung).
+  - `options`: genau 4 Strings; `correctIndex` (0–3) zeigt auf die richtige Option.
+    Fehlt etwas oder liegt außerhalb, gibt es einen Validierungsfehler auf der Startseite.
+    Ein separates `answer`-Feld gibt es nicht.
+- `sign` verweist auf `../signs/<name>.png`, `height` optional (Standard 100).
+- Ohne `reverse`-Block wird die Frage in beiden Modi vorwärts gestellt (früher:
+  `"noReverse": true`), aus zwei Gründen:
+  - das Zeichen enthält Text (z. B. Herkunfts-/Namens-Label wie „A-STADT“, „WEST“) –
+    in der Rückrichtung würde das Bild der richtigen Option die Antwort verraten, oder
+  - die Distraktoren haben kein echtes Handbuch-Zeichen (in der Rückrichtung bräuchte
+    jede Option ein Bild, sonst mischen sich Bild- und Text-Buttons; vorwärts sind
+    Optionen reiner Text).
+  Zeichen ohne Text (z. B. reine Formationszeichen wie `bsp_trupp`) bleiben umkehrbar.
 - `modes`: Labels der beiden Modus-Radios. Pflicht, wenn die Kategorie `sign`-Fragen
   oder `reverse`-Blöcke hat; andernfalls wird der Umschalter ausgeblendet (z. B. Kap. 8/9).
-- `prompts`: Fragentitel je Fragetyp — liegt komplett hier, `app.js` hat keine Defaults.
-  Pflicht: `prompts.sign.forward`/`reverse` bei Zeichenfragen, `prompts.text.forward`
-  bei Textfragen, `prompts.text.reverse` zusätzlich bei `reverse`-Blöcken.
-  `prompt` an der einzelnen Frage gewinnt gegen den Kategorie-Titel.
-- `reverse` (optional, nur Textfragen): Im zweiten Modus wird stattdessen die Rückrichtung
-  gestellt – `text` anzeigen, `options`/`correctIndex` wie oben.
+- Die App validiert: `prompt`/`options`/`correctIndex` je Block, `reverse.text` bei
+  Zeichenfragen = richtige Option, doppelte `nr`, fehlende `modes`.
 - Vorteil gegenüber JSON/MD: lädt per Script-Tag — funktioniert auch über `file://` ohne Server.

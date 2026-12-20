@@ -30,7 +30,7 @@ entstehen. Referenzprojekt: `FüUF26 – Taktische Zeichen Grundlagen` (dieses R
 
 ## Schritt 2 – Zeichenbilder extrahieren
 
-Bewährte Technik (Referenz: `gen/extract_todo_signs.py`, pymupdf + PIL):
+Bewährte Technik (Referenz: `gen/extract_todo_signs.py`, `gen/extract_abb5_9.py`, pymupdf + PIL):
 
 1. Tabellenzeile über den Label-Text lokalisieren (`get_text('dict')`).
 2. Vektorzeichnungen in der Zeichen-Spalte gruppieren (`get_drawings`) → Crop-Rechteck.
@@ -38,6 +38,20 @@ Bewährte Technik (Referenz: `gen/extract_todo_signs.py`, pymupdf + PIL):
    Weißraum trimmen, etwas Padding (≈18 px).
 4. Eingebettete Bilder (Rastergrafiken im PDF, `gen/pdf_images/`) direkt ausschneiden.
 5. Ziel: `page/signs/<name>.png`. Der Dateiname ohne `.png` ist die ID im Fragen-Daten.
+
+**Zeichen aus Abbildungen (nicht aus Tabellen)** — Layout-Dump statt Tabellenzeile:
+
+- Per `get_text('dict')` + `get_drawings` die Zeichen-Region bestimmen. Text direkt
+  unter dem Zeichen (Herkunft/Name, z. B. „A-STADT") **gehört zum Zeichen**, die
+  Bildunterschrift („Abb. 7: …") **nicht** — Crop-Grenze zwischen beidem.
+- ~2 pt Rand um jeden Crop, damit die Ecken sicher Hintergrund sind. Liegt die Ecke
+  auf der Zeichenlinie, wird die Strichfarbe als „Hintergrund" gelöscht und das
+  Zeichen fällt auseinander.
+- **Ohne `alpha=True` rendern:** mit Alpha sind unbedeckte Bereiche transparent-schwarz,
+  die Eckfarben-Transparenz löscht dann alle dunklen Pixel (z. B. einen rein-schwarzen
+  Kreis), während fast-schwarzer Text (RGB 28/28/27) knapp überlebt → halbfertiges Zeichen.
+- Ohne Bildansicht prüfbar: erwartete Inhaltsgröße aus den PDF-Vektordaten (pt × 400/72)
+  gegen die getrimmte PNG vergleichen — weicht sie ab, ist der Crop falsch.
 
 **Namenskonventionen für Zeichen-IDs** (kleingeschrieben, Umlaute ausgeschrieben,
 Gruppen-Präfix statt CamelCase):
@@ -49,8 +63,10 @@ Gruppen-Präfix statt CamelCase):
 
 ## Schritt 3 – Fragen authorieren
 
-Format und Pflichtfelder: `page/kategorien/README.md` (options/correctIndex, modes,
-prompts, reverse, prompt). Diese Regeln haben wir uns teuer erarbeitet:
+Format und Pflichtfelder: `page/kategorien/README.md` (forward/reverse-Blöcke, modes).
+Jede Frage besteht aus einem `forward`-Block und optional einem `reverse`-Block – beide
+gleich aufgebaut (`prompt`, `text`, `options`, `correctIndex`); der Quiz-Modus wählt nur
+noch den Block aus. Diese Regeln haben wir uns teuer erarbeitet:
 
 1. **Kanonische Namen.** Jedes Zeichen/jeder Begriff bekommt genau einen verbindlichen
    Namen (z. B. `Stelle / Einrichtung`), und **alle** Vorkommen – als richtige Antwort
@@ -62,16 +78,29 @@ prompts, reverse, prompt). Diese Regeln haben wir uns teuer erarbeitet:
    ohne zugehöriges Zeichenbild („Fahrzeug“, „Anhänger“, solange es dafür kein extrahiertes
    Bild mit passender Antwort gibt).
 3. **Gut verwechselbare Distraktoren wählen** (z. B. Person/Tier, Land-/Wassergebundenes
-   Fahrzeug, ähnliche Abkürzungen) – das ist der Lerneffekt.
-4. **4 Optionen, `correctIndex` 0–3**, immer genau eine richtige Antwort. Die App mischt
-   die Reihenfolge selbst.
-5. **Zeichenfragen** (`sign`) für alles mit Bild; **Textfragen** (`text`) für Theorie,
-   Abkürzungen, Notationen. Für beidseitiges Lernen (Begriff zeigen → richtige Option
-   wählen) bekommt eine Textfrage einen `reverse`-Block (siehe kap2.js).
-6. **Modus-Labels und Fragentitel gehören in die Kategoriedatei** (`modes`, `prompts`
-   je Fragetyp `sign`/`text`) – die App hat keine Defaults. Passende Titel je Kategorie
-   wählen (z. B. „Was bedeutet diese Abkürzung?“ bei Abkürzungstabellen). Bei gemischten
-   Kategorien (Zeichen- + Textfragen) beide Typen definieren.
+   Fahrzeug, ähnliche Abkürzungen) – das ist der Lerneffekt. **Beschriftung im Zeichen darf
+   die Antwort nicht verraten:** steht am Zeichen z. B. „A-DORF", müssen 2–3 Optionen
+   ebenfalls A-DORF enthalten (gleiches Label, anderes Grundzeichen/Punkte/Pfeil). Solche
+   Distraktoren haben oft kein echtes Zeichen im Script – dann den `reverse`-Block
+   weglassen (vorwärts sind Optionen reiner Text, in der Rückrichtung bräuchte jedes
+   Optionssymbol ein Bild). **Zeichen mit Text sind nicht umkehrbar:** enthält das
+   Zeichen selbst Text (z. B. Herkunfts-/Namens-Label wie „A-STADT“, „WEST“), verrät
+   in der Rückrichtung das Bild der richtigen Option die Antwort – auch dann den
+   `reverse`-Block weglassen. Zeichen ohne Text (z. B. reine Formationszeichen aus
+   Abb. 5) bleiben umkehrbar.
+4. **4 Optionen, `correctIndex` 0–3 pro Block**, immer genau eine richtige Antwort. Die App
+   mischt die Reihenfolge selbst.
+5. **Zeichenfragen** (`sign`) für alles mit Bild; **Textfragen** für Theorie,
+   Abkürzungen, Notationen. **Textfragen sind umkehrbar:** jede bekommt einen
+   `reverse`-Block (Begriff zeigen → passende Aussage wählen, Referenz kap2.js
+   und kap21.js) – mit eigenem `prompt`, `text` (Begriff), 4 Optionen + `correctIndex`.
+   Keine sinnvolle Umkehrung (z. B. reine Zahl-Antworten ohne Kontext)?
+   Dann Optionen so umformulieren, dass die Rückrichtung einen Begriff abfragt
+   (z. B. „Drei" → „Was wird mit drei gezählt?").
+6. **Modus-Labels gehören in die Kategoriedatei** (`modes`), **Fragentitel in den
+   jeweiligen Block** (`forward.prompt` / `reverse.prompt`) – so ist beim Lesen der Datei
+   zu jeder Frage und Richtung sofort ihr Titel sichtbar. Die App validiert, dass jeder
+   Block einen Titel hat.
 7. **Fragennummer** `nr`: Kapitelpräfix + laufende Nr. (`1-1`, `2.1-3`), eindeutig pro
    Kategorie.
 
@@ -89,10 +118,13 @@ prompts, reverse, prompt). Diese Regeln haben wir uns teuer erarbeitet:
 
 1. **Startseite:** die Validierungsbox zeigt fehlerhafte Kategorien/Zeilen an – muss leer sein.
    Geprüft wird u. a.: 4 Optionen, gültiger `correctIndex`, doppelte `nr`, fehlende
-   `modes`/`prompts` (je nachdem, was die Kategorie braucht).
+   `modes` und pro Block `prompt`/`options`/`correctIndex`.
 2. **Debug-Modus** (Button auf der Kategorie-Karte): Frage in Script-Reihenfolge mit
-   Dateiname, richtiger Antwort, Optionen und Rückrichtung durchgehen – Fehler in den
-   Daten (falsches Bild, falsche Zuordnung) fallen hier am schnellsten auf.
+   Fragentitel, Dateiname, richtiger Antwort und Optionen durchgehen – Fehler in den
+   Daten (falsches Bild, falsche Zuordnung) fallen hier am schnellsten auf. Per
+   Umschalter (oder Taste `M`) zwischen den Richtungen wechseln: Die Darstellung
+   entspricht exakt dem Quiz (vorwärts Zeichen + Text-Optionen, rückwärts Antworttext +
+   Bild-Optionen). Fragen ohne `reverse`-Block haben keine Rückrichtung (Button deaktiviert).
 3. **`vorschau.html`:** alle Fragen mit Bildern auf einen Blick (Layout/Fehlerbilder).
 4. **Beide Modi durchklicken.** Warnsignal: Buttons, die innerhalb einer Frage teils
    Bild, teils Text zeigen → Ursache ist fast immer Regel 1 oder 2 aus Schritt 3.
@@ -104,9 +136,16 @@ prompts, reverse, prompt). Diese Regeln haben wir uns teuer erarbeitet:
 |---|---|---|
 | Antwort-Buttons zeigten teils Text statt Zeichen (Modus „Bedeutung → Zeichen“) | Schreibvarianten desselben Begriffs in Optionen und Antworten; Distraktoren ohne Zeichen | kanonische Namen (Schritt 3.1/3.2) |
 | Modus „Bedeutung → Zeichen“ zeigte bei Textfragen die richtige Antwort als „Frage“ an | Modus-Logik war nur auf Zeichenfragen ausgelegt | `reverse`-Block für Textfragen mit Rückrichtung, sonst richtungsneutral (kap2.js) |
-| Überschrift „Was bedeutet dieses Zeichen?“ über Theoriefragen | Titel hardcoded in app.js, unabhängig vom Fragetyp | Titel liegen in den Kategorien (`prompts` je Typ), App validiert |
+| Überschrift „Was bedeutet dieses Zeichen?“ über Theoriefragen | Titel hardcoded in app.js, unabhängig vom Fragetyp | Titel liegen je Richtung im Frage-Block (`forward.prompt`/`reverse.prompt`), App validiert |
 | Modus-Umschalter ohne Funktion bei reinen Textkategorien | Umschalter global, unabhängig vom Kategorie-Inhalt | Umschalter wird ausgeblendet, wenn keine Frage ihn nutzt |
 | Kreise in breiten Zeichen erschienen im Quiz oval (z. B. „Sammeln“) | Inline `height:100px` + CSS `max-width` klemmen die Breite, die Höhe bleibt fix → Seitenverhältnis verzerrt | `object-fit: contain` in allen img-Regeln (Frage, Antwort-Buttons, Debug) |
+| Umrisse fehlten im extrahierten PNG, nur Textreste übrig | `get_pixmap(alpha=True)`: unbedeckte Flächen transparent-schwarz → Eckfarben-Transparenz löschte alle dunklen Pixel; Crop exakt auf der Zeichenkante machte die Strichfarbe zum „Hintergrund“ | ohne Alpha rendern, ~2 pt Rand um Crops (Schritt 2) |
+| Beispiel-Zeichen aus Abbildungen rissen Label ab oder enthielten die Bildunterschrift | Crop frei geschätzt statt aus Layout-Daten abgeleitet | Label unter dem Zeichen gehört zum Zeichen, die „Abb. …“-Zeile nicht; Crop aus Text-/Vektor-BBoxes, Größe gegen Vektordaten prüfen (Schritt 2) |
+| Die Beschriftung im Zeichen identifizierte die Antwort (nur eine Option enthielt „A-DORF“) | Distraktoren aus fremden Label-Familien | gleiche Label-Familie, anderes Grundzeichen/Punkte/Pfeil (Schritt 3.3) |
+| Zusammengesetzte Distraktor-Zeichen (Grundzeichen-Teile + gezeichneter Text, `synth_*`) wurden gebaut und wieder entfernt | Handbuch-fremdes Material – nicht im Script vorhanden (Non-negotiable: nur PDF-Extrakte), Schrift weicht ab, und die Rückrichtung hätte pro Distraktor ein Bild gebraucht (App-Mapping kennt nur echte Antworten) | keine Komposit-Zeichen; Distraktor ohne echtes PDF-Zeichen → Frage ohne `reverse`-Block (Optionen vorwärts = reiner Text) |
+| Distraktor „Truppführer/in namens MAIER“ bei „Welche Führungskraft …?“ war eine Spitzfindigkeit statt Prüfstoff | Verwechslung über Wortspiel statt über Zeichenmerkmale | Distraktoren müssen sich im Zeichen unterscheiden (Punkt-Anzahl/-Anordnung, Balken, Grundzeichen), nicht im Text |
+| Per-Frage-`prompt` zeigte in beiden Richtungen denselben Titel, Debug zeigte ihn doppelt | Titel-Override galt richtungsunabhängig | jede Richtung hat ihren eigenen Titel im Block (`forward.prompt`/`reverse.prompt`) – Format ist vollsymmetrisch |
+| Debug-Ansicht zeigte nicht, was der Lernende sieht (kein Titel, keine Richtungs-Darstellung) | Debug war nur Daten-Dump | Debug zeigt Fragentitel und stellt per Umschalter/Taste `M` beide Richtungen quiz-identisch dar (Schritt 5.2) |
 
 ## Werkzeuge
 

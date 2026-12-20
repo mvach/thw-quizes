@@ -7,12 +7,6 @@ Ordne die Fragen den Kategorien zu
 ## TODO
 
 
-
-### 2.1 Informationen außerhalb des Zeichens (S. 14–22)
-S. 14–22 nachgetragen:
-- 2.1.1 Größenordnung/Stärke (S. 15–19): Tab. 2 + Stärke-Notation 1/1/2/4
-- 2.1.2 Herkunft/Name/Richtungsangaben (S. 20–22): Tab. 3 + Herkunft unter dem Zeichen
-
 ### 2.2 Informationen innerhalb des Zeichens (S. 22–47)
 teilweise abgedeckt:
 - 2.2.1 Organisationszugehörigkeit/Farbgebung (S. 22–28) 
@@ -53,4 +47,12 @@ Tab. 1 abgedeckt (15 Fragen, 15 Zeichen)
 
 ### 2. Informationsanordnung
 6 Fragen (5 mit Rückrichtung "Information → Position", 1 Theoriefrage)
+
+### 2.1 Informationen außerhalb des Zeichens (S. 14–22)
+S. 14–22 abgedeckt (48 Fragen, 36 Zeichen):
+- 2.1.1 Größenordnung/Stärke (S. 15–19): Tab. 2 + Stärke-Notation 1/1/2/4
+- 2.1.2 Herkunft/Name/Richtungsangaben (S. 20–22): Tab. 3 + Herkunft unter dem Zeichen
+- Beispiel-Zeichen aus den Abbildungen: Abb. 5 (Trupp/Zug/Zugtrupp), Abb. 6 (Truppführer/in, Verbandsführer/in Stufe I, Führungskraft des Kreises), Abb. 7/8 (Herkunft/Name: A-STADT, VERBAU, WEST, A-DORF, HALLE A, HUND, MAIER), Abb. 9 (Richtungsangaben-Beispiele: Deich-km 13, B-DORF, VETERINÄR, Südost, Pendel)
+- Umkehrbarkeit: Zeichen mit Text im Bild (Abb. 7–9: Herkunfts-/Namens-/Richtungs-Labels) haben keinen reverse-Block – das Label würde in der Rückrichtung die Antwort verraten. Zeichen ohne Text (Abb. 5: Trupp/Zug/Zugtrupp) sind umkehrbar; Fragen, deren Distraktoren kein Zeichenbild haben (Abb. 6: ohne Gruppenführer/in-Zeichen; Abb. 9: ohne die übrigen Richtungs-Flächen), ebenfalls nur vorwärts
+- Distraktoren: gleiches Label, anderes Grundzeichen/Punkte/Pfeil (reine Text-Optionen) – diese Fragen haben keinen reverse-Block (nur Vorwärtsrichtung)
 

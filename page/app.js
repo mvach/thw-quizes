@@ -3,16 +3,22 @@
  * funktioniert damit auch ueber file:// ohne Server). Jede Datei pusht ein Objekt auf CATEGORIES_DATA:
  *   CATEGORIES_DATA.push({
  *     id: "kap2", name: "2. ...", icon: "...", page: 14,
- *     modes:   { forward: "Position → Information", reverse: "Information → Position" },   // Radio-Labels; Pflicht bei Zeichen-/reverse-Fragen
- *     prompts: { sign: { forward: "Was bedeutet dieses Zeichen?", reverse: "Welches …?" }, // Fragentitel je Fragetyp (in der Kategoriedatei)
- *                text: { forward: "…", reverse: "…" } },                                   // text.reverse nur noetig bei reverse-Bloecken
+ *     modes:   { forward: "Zeichen → Bedeutung", reverse: "Bedeutung → Zeichen" },   // Radio-Labels; Pflicht bei Zeichen-/reverse-Fragen
  *     questions: [
- *       { nr: "2-1", text: "...", options: ["...", "...", "...", "..."], correctIndex: 1,
- *         reverse: { text: "...", options: [...], correctIndex: 0 },   // optional: Rueckrichtung bei Textfragen
- *         prompt: "..." },                                             // optional: Fragentitel dieser Frage
- *       { nr: "1-1", sign: "formation", height: 100, answer: "...", options: [...] }  // sign = Dateiname in signs/
+ *       { nr: "2.1-1", sign: "groesse_trupp", height: 100,          // sign = Dateiname in signs/
+ *         forward: { prompt: "Was bedeutet dieses Zeichen?", options: ["...","...","...","..."], correctIndex: 1 },
+ *         reverse: { prompt: "Welches Zeichen steht für diese Bedeutung?", text: "Trupp",   // text = Bedeutung = richtige Option
+ *                    options: ["...","...","...","..."], correctIndex: 1 } },
+ *       { nr: "2-1",                                                // Textfrage mit Rueckrichtung
+ *         forward: { prompt: "...", text: "Frage?", options: [...], correctIndex: 3 },
+ *         reverse: { prompt: "...", text: "...", options: [...], correctIndex: 0 } },
+ *       { nr: "2-6",                                                // ohne reverse-Block: Frage nur vorwaerts
+ *         forward: { prompt: "...", text: "...", options: [...], correctIndex: 1 } }
  *     ]
  *   });
+ * forward und reverse sind symmetrische Bloecke: jeder enthaelt prompt, text
+ * (bei forward von Zeichenfragen entfaellt text – das Zeichen ist die Frage),
+ * options und correctIndex. Der Modus waehlt nur noch den Block aus.
  */
 (function () {
   'use strict';
@@ -29,31 +35,29 @@
   let sortedCategories = [];
   let loadErrors = [];
 
-  // options normalisieren: alles Strings; answer = options[correctIndex]
-  function normalizeOptions(qq) {
-    const opts = (qq.options || []).map(o => typeof o === 'string' ? o : o.text);
-    const ci = qq.correctIndex;
-    qq.options = opts;
-    qq._correctCount = (typeof ci === 'number' && Number.isInteger(ci) && ci >= 0 && ci < opts.length) ? 1 : 0;
-    qq.answer = qq._correctCount === 1 ? opts[ci] : undefined;
-    return qq;
+  // Block (forward/reverse) normalisieren: options alles Strings; answer = options[correctIndex]
+  function normalizeBlock(b) {
+    const opts = (b.options || []).map(o => typeof o === 'string' ? o : o.text);
+    const ci = b.correctIndex;
+    b.options = opts;
+    b._correctCount = (typeof ci === 'number' && Number.isInteger(ci) && ci >= 0 && ci < opts.length) ? 1 : 0;
+    b.answer = b._correctCount === 1 ? opts[ci] : undefined;
+    return b;
+  }
+
+  function validateBlock(b, name, label, errs) {
+    if (typeof b.prompt !== 'string' || !b.prompt.trim()) errs.push(`${label}: ${name}.prompt fehlt`);
+    if (!b.options || b.options.length !== 4) errs.push(`${label}: ${name}.options braucht genau 4 Werte`);
+    else if (b._correctCount !== 1) errs.push(`${label}: ${name}.correctIndex muss auf genau eine der 4 Optionen zeigen (0–3, gefunden: ${b.correctIndex})`);
   }
 
   function validateCategory(cat, fileName) {
     const errs = [];
     if (!cat.name) errs.push('fehlender name');
-    // Modus-Labels und Fragentitel muessen die Kategorien selbst mitbringen
+    // Modus-Labels muessen die Kategorien selbst mitbringen
     const hasSign = (cat.questions || []).some(q => q.sign);
-    const hasText = (cat.questions || []).some(q => q.text);
     const hasReverse = (cat.questions || []).some(q => q.reverse);
     if ((hasSign || hasReverse) && !cat.modes) errs.push('fehlender modes (noetig bei Zeichen- oder reverse-Fragen)');
-    const P = cat.prompts || {};
-    if (hasSign) {
-      if (!P.sign || !P.sign.forward) errs.push('fehlender prompts.sign.forward');
-      if (!P.sign || !P.sign.reverse) errs.push('fehlender prompts.sign.reverse');
-    }
-    if (hasText && (!P.text || !P.text.forward)) errs.push('fehlender prompts.text.forward');
-    if (hasReverse && (!P.text || !P.text.reverse)) errs.push('fehlender prompts.text.reverse');
     const seen = new Set();
     (cat.questions || []).forEach((qq, i) => {
       const label = qq.nr || `Frage ${i + 1}`;
@@ -61,13 +65,17 @@
         if (seen.has(qq.nr)) errs.push(`${label}: doppelte nr`);
         seen.add(qq.nr);
       }
-      if (!qq.sign && !qq.text) errs.push(`${label}: weder sign noch text`);
-      if (!qq.options || qq.options.length !== 4) errs.push(`${label}: options braucht genau 4 Werte`);
-      else if (qq._correctCount !== 1) errs.push(`${label}: correctIndex muss auf genau eine der 4 Optionen zeigen (0–3, gefunden: ${qq.correctIndex})`);
+      if (!qq.forward) { errs.push(`${label}: kein forward-Block`); return; }
+      validateBlock(qq.forward, 'forward', label, errs);
+      if (!qq.sign && !qq.forward.text) errs.push(`${label}: forward.text fehlt bei Textfrage`);
+      if (qq.sign && qq.forward.text !== undefined) errs.push(`${label}: forward.text bei Zeichenfrage unzulaessig (das Zeichen ist die Frage)`);
       if (qq.reverse) {
-        if (!qq.reverse.text) errs.push(`${label}: reverse ohne text`);
-        if (!qq.reverse.options || qq.reverse.options.length !== 4) errs.push(`${label}: reverse.options braucht genau 4 Werte`);
-        else if (qq.reverse._correctCount !== 1) errs.push(`${label}: reverse.correctIndex muss auf genau eine der 4 Optionen zeigen (0–3, gefunden: ${qq.reverse.correctIndex})`);
+        validateBlock(qq.reverse, 'reverse', label, errs);
+        if (!qq.reverse.text) errs.push(`${label}: reverse.text fehlt`);
+        // Bei Zeichenfragen muss reverse.text die Bedeutung (= richtige Option) sein
+        if (qq.sign && qq.reverse.text !== qq.reverse.answer) {
+          errs.push(`${label}: reverse.text muss bei Zeichenfragen der richtigen Option entsprechen`);
+        }
       }
     });
     return errs.map(e => `${fileName}: ${e}`);
@@ -78,8 +86,8 @@
       const pm = /^(\d+(?:\.\d+)?)/.exec(cat.name || '');
       cat.prefix = pm ? pm[1] : cat.id;
       (cat.questions || []).forEach((qq, i) => {
-        normalizeOptions(qq);
-        if (qq.reverse) normalizeOptions(qq.reverse);
+        normalizeBlock(qq.forward);
+        if (qq.reverse) normalizeBlock(qq.reverse);
         if (qq.sign && !qq.sign.startsWith('<')) qq.sign = img(qq.sign, qq.height || 100);
         if (!qq.nr) qq.nr = `${cat.prefix}-${i + 1}`;
       });
@@ -170,44 +178,34 @@
     return checked ? checked.value : 'sign2meaning';
   }
 
-  // Effektive Frage: Bei Textfragen mit reverse-Block stellt der Modus
-  // "Bedeutung -> Zeichen" die Rueckrichtung (z. B. Information -> Position).
-  function effectiveQuestion(q, mode) {
-    return (!q.sign && q.reverse && mode === 'meaning2sign') ? q.reverse : q;
-  }
-
-  // Fragentitel: Frage (prompt) > Kategorie (prompts.sign / prompts.text).
-  // Die Titel stehen in den kategorien/*.js – hier gibt es keine Defaults.
-  function resolvePrompt(q, eff, mode) {
-    if (eff.prompt) return eff.prompt;
-    const prompts = (currentCategory && currentCategory.prompts) || {};
-    const p = q.sign ? prompts.sign : prompts.text;
-    if (!p) return '';
-    if (q.sign) return mode === 'sign2meaning' ? p.forward : p.reverse;
-    return eff !== q ? p.reverse : p.forward;
+  // Effektiver Block: Im Modus "Bedeutung -> Zeichen" stellt der reverse-Block
+  // die Rueckrichtung; Fragen ohne reverse-Block gelten in beiden Modi vorwaerts.
+  function effectiveBlock(q, mode) {
+    return (mode === 'meaning2sign' && q.reverse) ? q.reverse : q.forward;
   }
 
   function renderQuestion() {
     answered = false;
     const q = currentQuestions[currentIndex];
     const mode = getMode();
-    const eff = effectiveQuestion(q, mode);
+    const eff = effectiveBlock(q, mode);
+    // reverse nur, wenn die Frage einen reverse-Block hat; Fragen ohne
+    // Block werden auch im Modus "Bedeutung -> Zeichen" vorwaerts gestellt.
+    const rev = eff !== q.forward;
 
     // Progress (mit eindeutiger Fragenummer, z. B. 2.1-3)
     quizCounter.textContent = `Frage ${q.nr} · ${currentIndex + 1}/${currentQuestions.length}`;
     progressFill.style.width = `${(currentIndex / currentQuestions.length) * 100}%`;
 
-    // Prompt: Frage > Kategorie > Default (siehe resolvePrompt)
-    questionPrompt.textContent = resolvePrompt(q, eff, mode);
+    // Fragentitel steht im Block
+    questionPrompt.textContent = eff.prompt;
 
-    // Display: show sign (sign2meaning) or text (meaning2sign).
-    // Textfragen zeigen den Fragetext der effektiven Frage (ggf. reverse);
-    // ohne reverse-Block wuerde der Modus "Bedeutung -> Zeichen" sonst die
-    // richtige Antwort anzeigen.
-    if (q.sign && mode === 'meaning2sign') {
-      questionDisplay.innerHTML = `<div class="text-question">${escapeHtml(q.answer)}</div>`;
+    // Display: vorwaerts zeigt bei Zeichenfragen das Zeichen, sonst den
+    // Fragetext; reverse zeigt immer den text des reverse-Blocks.
+    if (!rev && q.sign) {
+      questionDisplay.innerHTML = q.sign;
     } else {
-      questionDisplay.innerHTML = q.sign || `<div class="text-question">${escapeHtml(eff.text)}</div>`;
+      questionDisplay.innerHTML = `<div class="text-question">${escapeHtml(eff.text)}</div>`;
     }
 
     // Shuffle answer options (der effektiven Frage)
@@ -218,9 +216,11 @@
     // Ueber alle Kategorien, damit Optionen, die in einer anderen Kategorie
     // ein Zeichen haben (z. B. "Gefahr" -> Grundzeichen aus Kap. 1), ein Bild bekommen.
     const signByAnswer = {};
-    if (mode === 'meaning2sign' && q.sign) {
+    if (rev && q.sign) {
       CATEGORIES.forEach(cat => {
-        (cat.questions || []).forEach(qq => { if (qq.sign && qq.answer) signByAnswer[qq.answer] = qq.sign; });
+        (cat.questions || []).forEach(qq => {
+          if (qq.sign && qq.forward && qq.forward.answer) signByAnswer[qq.forward.answer] = qq.sign;
+        });
       });
     }
 
@@ -232,7 +232,7 @@
       const btn = document.createElement('button');
       btn.className = 'answer-btn';
       btn.dataset.answer = opt;
-      if (mode === 'meaning2sign' && q.sign && signByAnswer[opt]) {
+      if (rev && q.sign && signByAnswer[opt]) {
         btn.innerHTML = signByAnswer[opt].replace('height:100px', 'height:90px');
         btn.classList.add('answer-sign');
       } else {
@@ -330,8 +330,11 @@
 
   // ---- Debug-Modus: einzelne Kategorie in fester PDF-Reihenfolge durchgehen ----
   // Pro Frage: Kategorie, PDF-Seite, Bild-Datei, richtige Antwort, Optionen.
+  // Umschalter forward/reverse: zeigt die Frage so, wie sie im jeweiligen
+  // Modus gestellt wuerde (Zeichen/Text, Antworttext, Optionsbilder).
   let debugCatIndex = 0;
   let debugIndex = 0;
+  let debugMode = 'forward';
 
   const debugCounter = document.getElementById('debug-counter');
   const debugContent = document.getElementById('debug-content');
@@ -340,6 +343,13 @@
   const btnDebugExit = document.getElementById('btn-debug-exit');
   const btnDebugCatPrev = document.getElementById('btn-debug-cat-prev');
   const btnDebugCatNext = document.getElementById('btn-debug-cat-next');
+  const btnDebugFwd = document.getElementById('btn-debug-fwd');
+  const btnDebugRev = document.getElementById('btn-debug-rev');
+
+  function setDebugMode(mode) {
+    debugMode = mode;
+    renderDebug();
+  }
 
   function signFileName(q) {
     const m = /src="signs\/([^"]+)"/.exec(q.sign || '');
@@ -353,16 +363,68 @@
     showScreen('debug');
   }
 
+  // Fragentitel fuer die Debug-Ansicht: Titel der aktiven Richtung; weicht
+  // die andere Richtung ab, steht sie in einer zweiten Zeile. Fragen ohne
+  // reverse-Block haben keine Rueckrichtung.
+  function debugPromptLines(q, rev) {
+    const fwd = q.forward ? q.forward.prompt : '';
+    const revTitle = q.reverse ? q.reverse.prompt : null;
+    if (rev) {
+      const primary = revTitle || fwd;
+      const other = (revTitle && fwd !== revTitle) ? fwd : null;
+      let html = `<p class="debug-answer">Fragentitel: <strong>${escapeHtml(primary)}</strong></p>`;
+      if (other) html += `<p class="debug-answer">Fragentitel (Vorwärtsrichtung): <strong>${escapeHtml(other)}</strong></p>`;
+      return html;
+    }
+    let html = `<p class="debug-answer">Fragentitel: <strong>${escapeHtml(fwd)}</strong></p>`;
+    if (revTitle && revTitle !== fwd) html += `<p class="debug-answer">Fragentitel (Rückrichtung): <strong>${escapeHtml(revTitle)}</strong></p>`;
+    return html;
+  }
+
   function renderDebug() {
     const cat = sortedCategories[debugCatIndex];
     const q = cat.questions[debugIndex];
     const nr = debugIndex + 1;
     debugCounter.textContent = `Frage ${q.nr || nr} / ${cat.questions.length} · Kategorie ${debugCatIndex + 1} / ${sortedCategories.length}`;
 
+    // Richtung: reverse nur, wenn die Frage einen reverse-Block hat
+    const canReverse = !!q.reverse;
+    const rev = debugMode === 'reverse' && canReverse;
+    const eff = rev ? q.reverse : q.forward;
+
+    btnDebugFwd.textContent = (cat.modes && cat.modes.forward) || 'Vorwärts';
+    btnDebugRev.textContent = (cat.modes && cat.modes.reverse) || 'Rückrichtung';
+    btnDebugFwd.classList.toggle('active', !rev);
+    btnDebugRev.classList.toggle('active', rev);
+    btnDebugRev.disabled = !canReverse;
+
     const file = signFileName(q);
-    const optionsHtml = q.options.map(o =>
-      `<li class="${o === q.answer ? 'correct' : ''}">${escapeHtml(o)}</li>`
-    ).join('');
+
+    // Darstellung wie im Quiz: vorwaerts zeigt bei Zeichenfragen das Zeichen,
+    // sonst den Fragetext; reverse zeigt den text des reverse-Blocks.
+    const displayHtml = (!rev && q.sign) ? q.sign
+      : `<div class="text-question">${escapeHtml(eff.text || '(kein Text)')}</div>`;
+    const answerText = eff.answer;
+    const options = eff.options;
+
+    // Options wie im Quiz: vorwaerts reiner Text (das Zeichen steht nur als
+    // Frage darueber), reverse nur das Zeichenbild ohne Text.
+    let signByAnswer = {};
+    if (rev && q.sign) {
+      CATEGORIES.forEach(c => {
+        (c.questions || []).forEach(qq => {
+          if (qq.sign && qq.forward && qq.forward.answer) signByAnswer[qq.forward.answer] = qq.sign;
+        });
+      });
+    }
+    const optionsHtml = options.map(o => {
+      const isCorrect = o === answerText;
+      if (rev && q.sign) {
+        const sign = signByAnswer[o];
+        return `<li class="${isCorrect ? 'correct' : ''}">${sign ? sign.replace('height:100px', 'height:90px') : escapeHtml(o)}</li>`;
+      }
+      return `<li class="${isCorrect ? 'correct' : ''}">${escapeHtml(o)}</li>`;
+    }).join('');
 
     debugContent.innerHTML = `
       <div class="debug-meta">
@@ -370,12 +432,13 @@
         <span class="debug-page">PDF S. ${cat.page}</span>
         <span class="debug-nr">Nr. ${q.nr || nr} in dieser Kategorie</span>
       </div>
+      ${debugPromptLines(q, rev)}
       <div class="debug-sign">
-        ${q.sign ? q.sign : `<div class="text-question">${escapeHtml(q.text || '(kein Text)')}</div>`}
+        ${displayHtml}
       </div>
       <p class="debug-file">${file ? `Datei: <code>signs/${file}</code>` : '(Textfrage – kein Bild aus dem PDF)'}</p>
-      <p class="debug-answer">Richtige Antwort: <strong>${escapeHtml(q.answer)}</strong></p>
-      ${q.reverse ? `<p class="debug-answer">Rückrichtung: <strong>${escapeHtml(q.reverse.text)}</strong> – richtig: <strong>${escapeHtml(q.reverse.answer)}</strong></p>` : ''}
+      <p class="debug-answer">Richtige Antwort: <strong>${escapeHtml(answerText)}</strong></p>
+      ${(!rev && q.reverse) ? `<p class="debug-answer">Rückrichtung: <strong>${escapeHtml(q.reverse.text)}</strong> – richtig: <strong>${escapeHtml(q.reverse.answer)}</strong></p>` : ''}
       <ul class="debug-options">${optionsHtml}</ul>
     `;
 
@@ -403,11 +466,14 @@
   btnDebugNext.addEventListener('click', () => debugStep(1));
   btnDebugCatPrev.addEventListener('click', () => debugCatStep(-1));
   btnDebugCatNext.addEventListener('click', () => debugCatStep(1));
+  btnDebugFwd.addEventListener('click', () => setDebugMode('forward'));
+  btnDebugRev.addEventListener('click', () => setDebugMode('reverse'));
   btnDebugExit.addEventListener('click', () => showScreen('home'));
   document.addEventListener('keydown', e => {
     if (!screens.debug.classList.contains('active')) return;
     if (e.key === 'ArrowRight') debugStep(1);
     if (e.key === 'ArrowLeft') debugStep(-1);
+    if (e.key === 'm' || e.key === 'M') setDebugMode(debugMode === 'forward' ? 'reverse' : 'forward');
   });
 
   // Init: Kategorien vorbereiten und Startseite rendern
