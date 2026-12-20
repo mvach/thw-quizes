@@ -268,7 +268,7 @@
     if (which === 'forward' && signDisplay) fs.appendChild(signDisplay);
     if (which === 'forward' && !q.sign) {
       fs.appendChild(el('label', { text: 'Fragetext (text)' }));
-      fs.appendChild(textInput(b.text, v => { b.text = v; markDirty(); refreshErrs(); }));
+      fs.appendChild(el('div', { class: 'begriff-display' }, textInput(b.text, v => { b.text = v; markDirty(); refreshErrs(); })));
     }
     if (which === 'reverse' && !q.sign) {
       fs.appendChild(el('label', { text: 'Angezeigter Begriff (text)' }));
