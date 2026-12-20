@@ -281,7 +281,7 @@
       fs.appendChild(el('div', { class: 'begriff-display' }, span));
       setDerived(span);
     }
-    fs.appendChild(el('label', { text: 'Optionen (Radio = richtige Antwort)' }));
+
 
     if (q.sign && which === 'reverse') {
       // Zeichenfrage, Rueckrichtung (Bedeutung -> Zeichen): Optionen sind

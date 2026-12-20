@@ -6,8 +6,10 @@
   <title>THW Taktische Zeichen – Fragen-Editor</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .toolbar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
-    .q-card { background: #fff; border: 1px solid #dde3ee; border-radius: 8px; padding: .75rem; margin-bottom: 2rem; }
+    .toolbar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: 1rem .5rem; }
+    /* obere Toolbar (Kategorie/Speichern) bleibt beim Scrollen sichtbar */
+    .toolbar-top { position: sticky; top: 0; z-index: 10; background: #e8ecf2; padding: .5rem 0; margin-top: 0; }
+    .q-card { background: #fff; border: 1px solid #dde3ee; border-radius: 8px; padding: .75rem; margin: 0 .5rem 2rem; }
     /* Vorwärts- und Rückwärts-Block nebeneinander; ohne reverse-Block bleibt die 2. Spalte leer */
     .q-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-items: start; }
     @media (max-width: 900px) { .q-blocks { grid-template-columns: 1fr; } }
@@ -45,7 +47,7 @@
     .cat-meta input { width: 100%; padding: .25rem .4rem; border: 1px solid #ccd; border-radius: 4px; box-sizing: border-box; }
     .badge-dirty { color: #b8860b; font-weight: 600; }
     .btn-mini { padding: .15rem .5rem; font-size: .85rem; }
-    .backlink { margin: 1rem 0; display: inline-block; }
+    .backlink { margin: 1rem .5rem; display: inline-block; }
   </style>
 </head>
 <body>
@@ -55,7 +57,7 @@
   </header>
   <main>
     <a class="backlink" href="index.html">&larr; Zurück zum Quiz</a>
-    <div class="toolbar">
+    <div class="toolbar toolbar-top">
       <label for="cat-select">Kategorie:</label>
       <select id="cat-select"></select>
       <span id="dirty" class="badge-dirty hidden">ungespeicherte Änderungen</span>
