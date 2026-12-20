@@ -13,6 +13,7 @@
     .sign-card img { max-width: 160px; max-height: 110px; }
     .sign-card .nr { font-weight: 700; color: var(--thw-blue); font-size: .8rem; }
     .sign-card .ans { font-size: .8rem; margin-top: .25rem; }
+    .sign-card .file { font-size: .7rem; color: #777; margin-top: .2rem; font-family: monospace; word-break: break-all; }
     .sign-card.textq .qtext { font-size: .8rem; min-height: 2.4em; display: flex; align-items: center; justify-content: center; }
     .backlink { margin: 1rem 0; display: inline-block; }
   </style>
@@ -52,7 +53,8 @@
           if (q.sign) {
             html += '<div class="sign-card"><div class="nr">' + nr + '</div>' +
                     '<img src="signs/' + q.sign + '.png" alt="' + nr + '">' +
-                    '<div class="ans">' + ans + '</div></div>';
+                    '<div class="ans">' + ans + '</div>' +
+                    '<div class="file">' + q.sign + '</div></div>';
           } else {
             html += '<div class="sign-card textq"><div class="nr">' + nr + '</div>' +
                     '<div class="qtext">' + (fwd.text || '') + '</div>' +

@@ -26,10 +26,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Grundsymbol Person / Tier",
         "options": [
-          "Grundsymbol Person / Tier",
-          "Gerettete Person",
-          "Vermisste Person",
-          "Verletzte Person"
+          "person_basis",
+          "gerettet",
+          "vermisst",
+          "verletzt"
         ],
         "correctIndex": 0
       }
@@ -51,10 +51,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Verletzte Person",
         "options": [
-          "Vermisste Person",
-          "Verschüttete Person",
-          "Verletzte Person",
-          "Tote Person"
+          "vermisst",
+          "verschuettet",
+          "verletzt",
+          "tot"
         ],
         "correctIndex": 2
       }
@@ -76,10 +76,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Tote Person",
         "options": [
-          "Tote Person",
-          "Gerettete Person",
-          "Vermisste Person",
-          "Verletzte Person"
+          "tot",
+          "gerettet",
+          "vermisst",
+          "verletzt"
         ],
         "correctIndex": 0
       }
@@ -101,10 +101,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Vermisste Person",
         "options": [
-          "Verletzte Person",
-          "Vermisste Person",
-          "Gerettete Person",
-          "Verschüttete Person"
+          "verletzt",
+          "vermisst",
+          "gerettet",
+          "verschuettet"
         ],
         "correctIndex": 1
       }
@@ -126,10 +126,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Verschüttete Person",
         "options": [
-          "Vermisste Person",
-          "Gerettete Person",
-          "Verschüttete Person",
-          "Transportierte Person"
+          "vermisst",
+          "gerettet",
+          "verschuettet",
+          "transportiert"
         ],
         "correctIndex": 2
       }
@@ -151,10 +151,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Gerettete Person",
         "options": [
-          "Tote Person",
-          "Gerettete Person",
-          "Verletzte Person",
-          "Zu transportierende Person"
+          "tot",
+          "gerettet",
+          "verletzt",
+          "zu_transportieren"
         ],
         "correctIndex": 1
       }
@@ -176,10 +176,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Zu transportierende Person",
         "options": [
-          "Zu transportierende Person",
-          "Verletzte Person",
-          "Gerettete Person",
-          "Transportierte Person"
+          "zu_transportieren",
+          "verletzt",
+          "gerettet",
+          "transportiert"
         ],
         "correctIndex": 0
       }
@@ -201,10 +201,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Transportierte Person",
         "options": [
-          "Verletzte Person",
-          "Transportierte Person",
-          "Zu transportierende Person",
-          "Gerettete Person"
+          "verletzt",
+          "transportiert",
+          "zu_transportieren",
+          "gerettet"
         ],
         "correctIndex": 1
       }

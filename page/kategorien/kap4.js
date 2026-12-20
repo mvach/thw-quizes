@@ -27,9 +27,9 @@ CATEGORIES_DATA.push({
         "text": "Fahrzeug, landgebunden",
         "options": [
           "Kraftrad",
-          "Fahrzeug, landgebunden",
-          "Anhänger",
-          "Fahrrad"
+          "fz_land",
+          "fz_anhaenger",
+          "fz_fahrrad"
         ],
         "correctIndex": 1
       }
@@ -51,10 +51,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Kraftfahrzeug, nicht geländegängig",
         "options": [
-          "Kraftfahrzeug, nicht geländegängig",
-          "Kraftfahrzeug, geländegängig",
-          "Kettenfahrzeug",
-          "Wechselladefahrzeug"
+          "fz_nicht_gelaende",
+          "fz_gelaende",
+          "fz_kette",
+          "fz_wechsellader"
         ],
         "correctIndex": 0
       }
@@ -76,10 +76,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Kraftfahrzeug, geländegängig",
         "options": [
-          "Anhänger",
-          "Schienenfahrzeug",
-          "Kraftfahrzeug, geländegängig",
-          "Kettenfahrzeug"
+          "fz_anhaenger",
+          "fz_schiene",
+          "fz_gelaende",
+          "fz_kette"
         ],
         "correctIndex": 2
       }
@@ -101,10 +101,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Wasserfahrzeug",
         "options": [
-          "Hubschrauber",
-          "Flugzeug",
+          "fz_hubschrauber",
+          "fz_flugzeug",
           "Landfahrzeug",
-          "Wasserfahrzeug"
+          "fz_wasser"
         ],
         "correctIndex": 3
       }
@@ -126,10 +126,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Hubschrauber",
         "options": [
-          "Hubschrauber",
-          "Wasserfahrzeug",
-          "Flugzeug",
-          "Fahrrad"
+          "fz_hubschrauber",
+          "fz_wasser",
+          "fz_flugzeug",
+          "fz_fahrrad"
         ],
         "correctIndex": 0
       }
@@ -152,7 +152,7 @@ CATEGORIES_DATA.push({
         "text": "Fahrrad",
         "options": [
           "Dreirad",
-          "Fahrrad",
+          "fz_fahrrad",
           "Kraftrad",
           "Roller"
         ],
@@ -178,8 +178,8 @@ CATEGORIES_DATA.push({
         "options": [
           "Motorroller",
           "Dreirad",
-          "Fahrrad",
-          "Kraftrad / Motorrad"
+          "fz_fahrrad",
+          "fz_kraftrad"
         ],
         "correctIndex": 3
       }
@@ -201,10 +201,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Flugzeug",
         "options": [
-          "Wasserfahrzeug",
-          "Hubschrauber",
+          "fz_wasser",
+          "fz_hubschrauber",
           "Landfahrzeug",
-          "Flugzeug"
+          "fz_flugzeug"
         ],
         "correctIndex": 3
       }
@@ -227,9 +227,9 @@ CATEGORIES_DATA.push({
         "text": "Kettenfahrzeug",
         "options": [
           "Geländegängiges Kfz",
-          "Schienenfahrzeug",
-          "Kettenfahrzeug",
-          "Anhänger"
+          "fz_schiene",
+          "fz_kette",
+          "fz_anhaenger"
         ],
         "correctIndex": 2
       }
@@ -251,10 +251,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Schienenfahrzeug",
         "options": [
-          "Anhänger",
-          "Schienenfahrzeug",
-          "Kettenfahrzeug",
-          "Wechselladefahrzeug"
+          "fz_anhaenger",
+          "fz_schiene",
+          "fz_kette",
+          "fz_wechsellader"
         ],
         "correctIndex": 1
       }
@@ -276,10 +276,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Wechselladefahrzeug",
         "options": [
-          "Kettenfahrzeug",
+          "fz_kette",
           "Wechselbrücke",
-          "Wechselladefahrzeug",
-          "Schienenfahrzeug"
+          "fz_wechsellader",
+          "fz_schiene"
         ],
         "correctIndex": 2
       }
@@ -301,10 +301,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Wechselbrücke / Abrollbehälter",
         "options": [
-          "Anhänger",
-          "Wechselladefahrzeug",
-          "Wechselbrücke / Abrollbehälter",
-          "Kettenfahrzeug"
+          "fz_anhaenger",
+          "fz_wechsellader",
+          "fz_wechselbruecke",
+          "fz_kette"
         ],
         "correctIndex": 2
       }
@@ -327,7 +327,7 @@ CATEGORIES_DATA.push({
         "text": "Anhänger",
         "options": [
           "Kraftrad",
-          "Anhänger",
+          "fz_anhaenger",
           "Landfahrzeug",
           "Wechselbrücke"
         ],
@@ -351,10 +351,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Gerätekraftwagen",
         "options": [
-          "Mannschaftslastwagen",
+          "fz_thw_mlw",
           "Mehrzweckgerätewagen",
           "Führungskraftwagen",
-          "Gerätekraftwagen"
+          "fz_thw_gkw"
         ],
         "correctIndex": 3
       }
@@ -376,7 +376,7 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Mannschaftslastwagen",
         "options": [
-          "Mannschaftslastwagen",
+          "fz_thw_mlw",
           "Mannschaftstransportwagen",
           "Mehrzwecklastwagen",
           "LKW"
@@ -402,7 +402,7 @@ CATEGORIES_DATA.push({
         "text": "Anhänger Feldkochherd",
         "options": [
           "Führungskraftwagen",
-          "Anhänger Feldkochherd",
+          "fz_thw_fkh",
           "Feldlager",
           "Fernmeldekraftwagen"
         ],
@@ -428,7 +428,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Mehrzweckarbeitsboot",
           "Schlauchboot",
-          "Mehrzweckboot",
+          "fz_thw_mzb",
           "Krad"
         ],
         "correctIndex": 2
@@ -508,10 +508,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Piktogramm: Mannschaftslastwagen II (geländegängig)",
         "options": [
-          "Piktogramm: Mannschaftslastwagen II (geländegängig)",
-          "Piktogramm: Gerätekraftwagen",
-          "Piktogramm: Fernmeldekraftwagen",
-          "Piktogramm: Mehrzweckkraftwagen"
+          "pikto_mlw2",
+          "pikto_gkw",
+          "pikto_fmk",
+          "pikto_mzw"
         ],
         "correctIndex": 0
       }
@@ -534,10 +534,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Piktogramm: Anhänger Feldkochherd",
         "options": [
-          "Piktogramm: Gerätekraftwagen",
-          "Piktogramm: Anhänger Feldkochherd",
+          "pikto_gkw",
+          "pikto_fkh",
           "Piktogramm: Mannschaftslastwagen II",
-          "Piktogramm: Mehrzweckboot"
+          "pikto_mzb"
         ],
         "correctIndex": 1
       }
@@ -560,9 +560,9 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Piktogramm: Mehrzweckboot",
         "options": [
-          "Piktogramm: Mehrzweckboot",
+          "pikto_mzb",
           "Piktogramm: Mannschaftslastwagen II",
-          "Piktogramm: Anhänger Feldkochherd",
+          "pikto_fkh",
           "Piktogramm: Schlauchboot"
         ],
         "correctIndex": 0
@@ -587,9 +587,9 @@ CATEGORIES_DATA.push({
         "text": "Piktogramm: Fernmeldekraftwagen",
         "options": [
           "Piktogramm: Führungskraftwagen",
-          "Piktogramm: Fernmeldekraftwagen",
-          "Piktogramm: Mehrzweckkraftwagen",
-          "Piktogramm: Gerätekraftwagen"
+          "pikto_fmk",
+          "pikto_mzw",
+          "pikto_gkw"
         ],
         "correctIndex": 1
       }
@@ -612,9 +612,9 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Piktogramm: Mehrzweckkraftwagen",
         "options": [
-          "Piktogramm: Fernmeldekraftwagen",
-          "Piktogramm: Gerätekraftwagen",
-          "Piktogramm: Mehrzweckkraftwagen",
+          "pikto_fmk",
+          "pikto_gkw",
+          "pikto_mzw",
           "Piktogramm: Mannschaftslastwagen"
         ],
         "correctIndex": 2
@@ -638,10 +638,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Piktogramm: Gerätekraftwagen",
         "options": [
-          "Piktogramm: Mehrzweckkraftwagen",
-          "Piktogramm: Fernmeldekraftwagen",
+          "pikto_mzw",
+          "pikto_fmk",
           "Piktogramm: Mannschaftstransportwagen",
-          "Piktogramm: Gerätekraftwagen"
+          "pikto_gkw"
         ],
         "correctIndex": 3
       }

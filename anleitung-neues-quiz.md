@@ -69,12 +69,13 @@ Jede Frage besteht aus einem `forward`-Block und optional einem `reverse`-Block 
 gleich aufgebaut (`prompt`, `text`, `options`, `correctIndex`); der Quiz-Modus wählt nur
 noch den Block aus.
 
-**Fragen-Editor** (`page/editor.html`): zeigt jede Frage als Formular mit dem Zeichenbild
-daneben – Live-Vorschau beim Tippen des `sign`-Namens, „Bild fehlt“-Warnung, je Option das
-zugehörige Zeichenbild wie in der Rückrichtung im Quiz („–“ = Distraktor ohne Zeichenbild,
-erscheint dort als Text-Button), Validierung
-wie in der App; bei Zeichenfragen werden Optionen/richtige Antwort der Rückrichtung
-automatisch synchronisiert. „Speichern“ schreibt die `kap<NR>.js` im kanonischen Format
+**Fragen-Editor** (`page/editor.html`): zeigt jede Frage als Formular im gleichen Aufbau
+wie im Quiz – Vorwärtsblock mit dem Zeichen zwischen Fragentitel und Optionen,
+Rückwärtsblock mit dem angezeigten Begriff zwischen Titel und Optionen (bei Zeichenfragen
+readonly, ergibt sich aus der richtigen Vorwärts-Option). Bei Zeichenfragen sind die
+Rückwärts-Optionen Zeichen-Dateinamen (ohne `.png`) mit Live-Bild-Vorschau direkt daneben
+(„–“ = leere Option); „Bild fehlt“-Warnung beim Tippen des `sign`-Namens, Validierung
+wie in der App. „Speichern“ schreibt die `kap<NR>.js` im kanonischen Format
 zurück (File-System-Access-API; ohne sie Download-Fallback). Über `file://` kann der
 Datei-Kommentarkopf nicht geladen werden und wird durch einen Standard-Kopf ersetzt –
 empfohlen: `python3 -m http.server` im `page/`-Verzeichnis.
@@ -83,9 +84,11 @@ Diese Regeln haben wir uns teuer erarbeitet:
 
 1. **Kanonische Namen.** Jedes Zeichen/jeder Begriff bekommt genau einen verbindlichen
    Namen (z. B. `Stelle / Einrichtung`), und **alle** Vorkommen – als richtige Antwort
-   und als Distraktor – nutzen exakt diese Schreibweise. Die App matcht per exaktem
-   String-Vergleich; schon `Stelle/Einrichtung` vs. `Stelle / Einrichtung` führt dazu,
-   dass im Modus „Bedeutung → Zeichen“ der Button auf Text zurückfällt statt das Bild zu zeigen.
+   und als Distraktor – nutzen exakt diese Schreibweise. Die Rückwärts-Optionen von
+   Zeichenfragen sind dagegen **Zeichen-Dateinamen** (ohne `.png`): das Quiz rendert
+   das Bild direkt, ohne Begriff↔Zeichen-Abgleich – ein Text-Button erscheint nur,
+   wenn in einer Option kein existierender Dateiname steht (Tippfehler oder
+   Distraktor ohne Zeichen).
 2. **Distraktoren müssen existieren.** In zeichenbasierten Kategorien jede Option ein
    echtes Zeichen sein (idealerweise aus derselben Kategorie/Tabelle) – keine Begriffe
    ohne zugehöriges Zeichenbild („Fahrzeug“, „Anhänger“, solange es dafür kein extrahiertes
@@ -140,14 +143,15 @@ Diese Regeln haben wir uns teuer erarbeitet:
    Bild-Optionen). Fragen ohne `reverse`-Block haben keine Rückrichtung (Button deaktiviert).
 3. **`vorschau.html`:** alle Fragen mit Bildern auf einen Blick (Layout/Fehlerbilder).
 4. **Beide Modi durchklicken.** Warnsignal: Buttons, die innerhalb einer Frage teils
-   Bild, teils Text zeigen → Ursache ist fast immer Regel 1 oder 2 aus Schritt 3.
+   Bild, teils Text zeigen → Ursache ist fast immer ein Distraktor ohne Zeichen
+   (Regel 2 aus Schritt 3) oder ein Tippfehler im Dateinamen.
 5. Lokal testen: `cd page && python3 -m http.server 8000`.
 
 ## Lessons Learned (Fehler aus diesem Projekt nicht wiederholen)
 
 | Problem | Ursache | Regel danach |
 |---|---|---|
-| Antwort-Buttons zeigten teils Text statt Zeichen (Modus „Bedeutung → Zeichen“) | Schreibvarianten desselben Begriffs in Optionen und Antworten; Distraktoren ohne Zeichen | kanonische Namen (Schritt 3.1/3.2) |
+| Antwort-Buttons zeigten teils Text statt Zeichen (Modus „Bedeutung → Zeichen“) | Rückwärts-Optionen waren Begriffe, das Mapping Begriff→Zeichen per String-Vergleich fiel bei Schreibvarianten weg | Rückwärts-Optionen von Zeichenfragen sind Zeichen-Dateinamen (keine Bedeutungsableitung); Text-Fallback nur bei Optionen ohne existierendes Zeichen |
 | Modus „Bedeutung → Zeichen“ zeigte bei Textfragen die richtige Antwort als „Frage“ an | Modus-Logik war nur auf Zeichenfragen ausgelegt | `reverse`-Block für Textfragen mit Rückrichtung, sonst richtungsneutral (kap2.js) |
 | Überschrift „Was bedeutet dieses Zeichen?“ über Theoriefragen | Titel hardcoded in app.js, unabhängig vom Fragetyp | Titel liegen je Richtung im Frage-Block (`forward.prompt`/`reverse.prompt`), App validiert |
 | Modus-Umschalter ohne Funktion bei reinen Textkategorien | Umschalter global, unabhängig vom Kategorie-Inhalt | Umschalter wird ausgeblendet, wenn keine Frage ihn nutzt |

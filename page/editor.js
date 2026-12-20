@@ -59,8 +59,13 @@
     if (!q.sign && !(q.forward.text || '').trim()) errs.push(`${label}: forward.text fehlt bei Textfrage`);
     if (q.reverse) {
       check(q.reverse, 'reverse', true);
-      if (q.sign && q.reverse.text !== q.reverse.options[q.reverse.correctIndex]) {
-        errs.push(`${label}: reverse.text muss bei Zeichenfragen der richtigen Option entsprechen`);
+      if (q.sign) {
+        if (q.reverse.text !== q.forward.options[q.forward.correctIndex]) {
+          errs.push(`${label}: reverse.text muss der richtigen Vorwärtsoption entsprechen`);
+        }
+        if (q.reverse.options[q.reverse.correctIndex] !== q.sign) {
+          errs.push(`${label}: richtige reverse-Option muss das Zeichen der Frage sein`);
+        }
       }
     }
     return errs;
@@ -136,26 +141,12 @@
   function markDirty() { dirty = true; dirtyEl.classList.remove('hidden'); }
   function markClean() { dirty = false; dirtyEl.classList.add('hidden'); }
 
-  // Bei Zeichenfragen halten forward und reverse dieselben Optionen und dieselbe
-  // richtige Antwort; reverse.text ist abgeleitet (= richtige Option = Bedeutung).
+  // Bei Zeichenfragen ist reverse.text (der angezeigte Begriff) abgeleitet:
+  // Bedeutung = richtige Vorwärtsoption. Die reverse-Optionen sind Zeichen-Dateinamen
+  // (unabhaengig von den Vorwärts-Optionen); die richtige davon ist das Zeichen der Frage.
   function syncSignReverse(q) {
     if (!q.sign || !q.reverse) return;
-    q.reverse.options = q.forward.options.slice();
-    q.reverse.correctIndex = q.forward.correctIndex;
-    q.reverse.text = q.reverse.options[q.reverse.correctIndex];
-  }
-
-  // Begriff -> Zeichenbild, wie im Quiz-Modus "Bedeutung -> Zeichen" (app.js):
-  // richtige Antwort einer Zeichenfrage mappt auf deren sign. Letzte Kategorie gewinnt.
-  function signByAnswer() {
-    const map = {};
-    cats.forEach(c => c.questions.forEach(q => {
-      if (q.sign && q.forward) {
-        const ans = q.forward.options[q.forward.correctIndex];
-        if (ans) map[ans] = q.sign;
-      }
-    }));
-    return map;
+    q.reverse.text = q.forward.options[q.forward.correctIndex];
   }
 
   function refreshCatErrors() {
@@ -206,29 +197,30 @@
       validateQuestion(q, cat().questions.indexOf(q)).forEach(e => errs.appendChild(el('div', { text: e })));
     }
     function refreshDerived() {
-      if (derivedEl) derivedEl.textContent = 'Angezeigter Begriff (abgeleitet): ' + (q.reverse && q.reverse.text ? q.reverse.text : '(leer)');
+      if (derivedEl) derivedEl.textContent = (q.reverse && q.reverse.text) ? q.reverse.text : '(leer)';
     }
-    const setDerived = p => { derivedEl = p; refreshDerived(); };
+    const setDerived = p => { derivedEl = p; };
+    const hooks = { refreshErrs, refreshDerived, setDerived };
 
     // Kopf: Nr, Zeichen (+Vorschau), Rückrichtungs-Umschalter, Buttons
     const head = el('div', { class: 'q-head' });
     head.appendChild(el('label', { text: 'Nr' }));
     head.appendChild(textInput(q.nr, v => { q.nr = v; markDirty(); refreshErrs(); refreshCatErrors(); }, { class: 'nr' }));
+    // Anzeige des Zeichens der Vorwärtsfrage: zwischen Frage und Optionen (wie im Quiz)
+    let signImgEl = null;
     if (q.sign) {
       head.appendChild(el('label', { text: 'Zeichen (signs/<name>.png)' }));
       const miss = el('span', { class: 'missing hidden', text: 'Bild fehlt!' });
-      const prevImg = el('img', { alt: '' });
-      const prevBox = el('div', { class: 'sign-preview' }, prevImg);
+      signImgEl = el('img', { alt: '' });
       function refreshPreview() {
-        prevImg.src = q.sign ? `signs/${q.sign}.png` : '';
+        signImgEl.src = q.sign ? `signs/${q.sign}.png` : '';
         if (!q.sign) miss.classList.add('hidden');
       }
-      prevImg.addEventListener('error', () => { if (q.sign) miss.classList.remove('hidden'); });
-      prevImg.addEventListener('load', () => miss.classList.add('hidden'));
+      signImgEl.addEventListener('error', () => { if (q.sign) miss.classList.remove('hidden'); });
+      signImgEl.addEventListener('load', () => miss.classList.add('hidden'));
       head.appendChild(textInput(q.sign, v => { q.sign = v; markDirty(); refreshPreview(); refreshCatErrors(); }, { class: 'sign-name', list: 'sign-list' }));
       head.appendChild(el('label', { text: 'Höhe' }));
       head.appendChild(textInput(q.height, v => { q.height = v === '' ? undefined : Number(v); markDirty(); }, { class: 'height' }));
-      head.appendChild(prevBox);
       head.appendChild(miss);
       refreshPreview();
     }
@@ -237,7 +229,7 @@
     revCb.addEventListener('change', () => {
       if (revCb.checked) {
         q.reverse = q.sign
-          ? { prompt: 'Welches Zeichen steht für diese Bedeutung?', text: '', options: q.forward.options.slice(), correctIndex: q.forward.correctIndex }
+          ? { prompt: 'Welches Zeichen steht für diese Bedeutung?', text: '', options: [q.sign, '', '', ''], correctIndex: 0 }
           : { prompt: 'Welcher Begriff passt dazu?', text: '', options: ['', '', '', ''], correctIndex: 0 };
         syncSignReverse(q);
       } else {
@@ -252,54 +244,64 @@
     head.appendChild(el('button', { class: 'btn btn-secondary btn-mini', text: 'Löschen', onclick: () => { cat().questions.splice(qi, 1); markDirty(); renderQuestions(); } }));
     card.appendChild(head);
 
-    card.appendChild(blockFieldset(q, qi, 'forward', refreshErrs, refreshDerived, setDerived));
-    if (q.reverse) card.appendChild(blockFieldset(q, qi, 'reverse', refreshErrs, refreshDerived, setDerived));
+    // Vorwärts- und Rückwärts-Block nebeneinander (2 Spalten);
+    // ohne reverse-Block bleibt die zweite Spalte leer
+    const signDisplay = signImgEl ? el('div', { class: 'sign-question-display' }, signImgEl) : null;
+    const blocks = el('div', { class: 'q-blocks' });
+    blocks.appendChild(blockFieldset(q, qi, 'forward', hooks, signDisplay));
+    if (q.reverse) blocks.appendChild(blockFieldset(q, qi, 'reverse', hooks, null));
+    card.appendChild(blocks);
     card.appendChild(errs);
     refreshErrs();
     refreshDerived();
     return card;
   }
 
-  function blockFieldset(q, qi, which, refreshErrs, refreshDerived, setDerived) {
+  function blockFieldset(q, qi, which, hooks, signDisplay) {
+    const { refreshErrs, refreshDerived, setDerived } = hooks;
     const b = q[which];
     const fs = el('fieldset');
     fs.appendChild(el('legend', { text: which === 'forward' ? 'Vorwärts' : 'Rückrichtung' }));
     fs.appendChild(el('label', { text: 'Fragentitel (prompt)' }));
     fs.appendChild(textInput(b.prompt, v => { b.prompt = v; markDirty(); refreshErrs(); }));
+    // Frage-Anzeige zwischen Titel und Optionen (wie im Quiz):
+    // vorwärts das Zeichen, rückwärts der angezeigte Begriff
+    if (which === 'forward' && signDisplay) fs.appendChild(signDisplay);
     if (which === 'forward' && !q.sign) {
       fs.appendChild(el('label', { text: 'Fragetext (text)' }));
       fs.appendChild(textInput(b.text, v => { b.text = v; markDirty(); refreshErrs(); }));
     }
     if (which === 'reverse' && !q.sign) {
       fs.appendChild(el('label', { text: 'Angezeigter Begriff (text)' }));
-      fs.appendChild(textInput(b.text, v => { b.text = v; markDirty(); refreshErrs(); }));
+      fs.appendChild(el('div', { class: 'begriff-display' }, textInput(b.text, v => { b.text = v; markDirty(); refreshErrs(); })));
+    }
+    if (which === 'reverse' && q.sign) {
+      syncSignReverse(q);
+      const span = el('span', { class: 'begriff-text' });
+      fs.appendChild(el('div', { class: 'begriff-display' }, span));
+      setDerived(span);
     }
     fs.appendChild(el('label', { text: 'Optionen (Radio = richtige Antwort)' }));
 
     if (q.sign && which === 'reverse') {
-      // Zeichenfrage: Optionen/Antwort sind mit der Vorwärtsrichtung synchronisiert
-      syncSignReverse(q);
-      fs.appendChild(el('p', { class: 'hint', text: 'Optionen und richtige Antwort folgen der Vorwärtsrichtung (Zeichenfrage).' }));
-      const p = el('p', { class: 'hint' });
-      fs.appendChild(p);
-      setDerived(p);
-    } else {
-      const withSigns = !!q.sign;
+      // Zeichenfrage, Rueckrichtung (Bedeutung -> Zeichen): Optionen sind
+      // Zeichen-Dateinamen (ohne .png), Bild-Vorschau direkt aus signs/.
+      // Keine Bedeutungsableitung: gespeichert wird der Dateiname.
       b.options.forEach((o, oi) => {
         const row = el('div', { class: 'opt-row' });
         const radio = el('input', { type: 'radio', name: `ci-${qi}-${which}` });
         radio.checked = b.correctIndex === oi;
+        const optImg = el('img', { alt: '' });
+        const optNone = el('span', { class: 'opt-noimg hidden', text: '–' });
         row.appendChild(radio);
-        // Mini-Zeichenbild VOR dem Optionstext (feste Box-Breite, siehe editor.html)
-        let optImg = null, optNone = null;
-        if (withSigns) {
-          optImg = el('img', { alt: '' });
-          optNone = el('span', { class: 'opt-noimg hidden', text: '–' });
-          row.appendChild(el('div', { class: 'opt-sign-box' }, optImg, optNone));
-        }
-        function refreshOptPreview() {
-          if (!optImg) return;
-          const s = signByAnswer()[b.options[oi]];
+        row.appendChild(el('div', { class: 'opt-sign-box' }, optImg, optNone));
+        const inp = textInput(o, v => {
+          b.options[oi] = v;
+          markDirty(); refreshErrs(); refreshPreview();
+        }, { list: 'sign-list' });
+        row.appendChild(inp);
+        function refreshPreview() {
+          const s = inp.value.trim();
           if (s) {
             optImg.src = `signs/${s}.png`;
             optImg.classList.remove('hidden');
@@ -310,11 +312,27 @@
             optNone.classList.remove('hidden');
           }
         }
-        refreshOptPreview();
+        refreshPreview();
+        radio.addEventListener('change', () => {
+          b.correctIndex = oi;
+          markDirty(); refreshErrs();
+        });
+        fs.appendChild(row);
+      });
+    } else {
+      // Vorwärtsrichtung (Zeichen -> Bedeutung) und Textfragen: Optionen als reiner Text.
+      // Unsichtbarer Platzhalter in Zeichenbild-Groesse, damit die Optionszeilen
+      // vertikal gleich stehen wie die mit Mini-Bild in der Rückrichtung.
+      b.options.forEach((o, oi) => {
+        const row = el('div', { class: 'opt-row' });
+        const radio = el('input', { type: 'radio', name: `ci-${qi}-${which}` });
+        radio.checked = b.correctIndex === oi;
+        row.appendChild(radio);
+        row.appendChild(el('div', { class: 'opt-sign-box opt-spacer' }));
         row.appendChild(textInput(o, v => {
           b.options[oi] = v;
           if (q.sign) syncSignReverse(q);
-          markDirty(); refreshErrs(); refreshDerived(); refreshOptPreview();
+          markDirty(); refreshErrs(); refreshDerived();
         }));
         radio.addEventListener('change', () => {
           b.correctIndex = oi;
@@ -323,9 +341,6 @@
         });
         fs.appendChild(row);
       });
-      if (q.sign && which === 'forward' && q.reverse) {
-        fs.appendChild(el('p', { class: 'hint', text: 'Rückrichtung uebernimmt Optionen und richtige Antwort automatisch. „–" = Distraktor ohne Zeichenbild (erscheint in der Rückrichtung als Text-Button).' }));
-      }
     }
     return fs;
   }

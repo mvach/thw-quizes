@@ -28,7 +28,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Grenze des UEA",
           "Grenze des Zuges",
-          "Grenze des Einsatzraumes der Gruppe",
+          "grenze_gruppe",
           "Grenze des EA"
         ],
         "correctIndex": 2
@@ -53,7 +53,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Grenze der Gruppe",
           "Grenze der TEL",
-          "Grenze des Einsatzraumes des Zuges",
+          "grenze_zug",
           "Grenze des EA"
         ],
         "correctIndex": 2
@@ -76,7 +76,7 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Grenze der Untereinsatzabschnitte (UEA)",
         "options": [
-          "Grenze der Untereinsatzabschnitte (UEA)",
+          "grenze_uea",
           "Grenze des EA",
           "Grenze der Gruppe",
           "Grenze des Zuges"
@@ -103,7 +103,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Grenze der Gruppe",
           "Grenze der TEL",
-          "Grenze der Einsatzabschnitte (EA)",
+          "grenze_ea",
           "Grenze der UEA"
         ],
         "correctIndex": 2
@@ -128,7 +128,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Grenze der UEA",
           "Grenze des Zuges",
-          "Grenze des Einsatzraumes der Technischen Einsatzleitung (TEL)",
+          "grenze_tel",
           "Grenze des EA"
         ],
         "correctIndex": 2
@@ -151,9 +151,9 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Tendenz steigend",
         "options": [
-          "Tendenz fallend",
-          "Tendenz steigend",
-          "Tendenz unverändert",
+          "tendenz_fallend",
+          "tendenz_steigend",
+          "tendenz_unveraendert",
           "Keine Tendenz"
         ],
         "correctIndex": 1
@@ -177,9 +177,9 @@ CATEGORIES_DATA.push({
         "text": "Tendenz unverändert",
         "options": [
           "Keine Tendenz",
-          "Tendenz fallend",
-          "Tendenz unverändert",
-          "Tendenz steigend"
+          "tendenz_fallend",
+          "tendenz_unveraendert",
+          "tendenz_steigend"
         ],
         "correctIndex": 2
       }
@@ -201,9 +201,9 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Tendenz fallend",
         "options": [
-          "Tendenz fallend",
-          "Tendenz steigend",
-          "Tendenz unverändert",
+          "tendenz_fallend",
+          "tendenz_steigend",
+          "tendenz_unveraendert",
           "Keine Tendenz"
         ],
         "correctIndex": 0

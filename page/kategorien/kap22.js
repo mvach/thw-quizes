@@ -27,9 +27,9 @@ CATEGORIES_DATA.push({
         "text": "Feuerwehr",
         "options": [
           "Bundeswehr",
-          "Polizeien / Zoll",
-          "Feuerwehr",
-          "Technisches Hilfswerk"
+          "org_pol",
+          "org_fw",
+          "org_thw"
         ],
         "correctIndex": 2
       }
@@ -51,10 +51,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Technisches Hilfswerk",
         "options": [
-          "Hilfsorganisationen",
-          "Technisches Hilfswerk",
-          "Einrichtungen der Führung",
-          "Feuerwehr"
+          "org_hiorg",
+          "org_thw",
+          "org_fuehrung",
+          "org_fw"
         ],
         "correctIndex": 1
       }
@@ -76,10 +76,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Polizeien / Zoll",
         "options": [
-          "Technisches Hilfswerk",
+          "org_thw",
           "Bundeswehr",
-          "Feuerwehr",
-          "Polizeien / Zoll"
+          "org_fw",
+          "org_pol"
         ],
         "correctIndex": 3
       }
@@ -101,10 +101,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Hilfsorganisationen",
         "options": [
-          "Feuerwehr",
-          "Einrichtungen der Führung",
-          "Technisches Hilfswerk",
-          "Hilfsorganisationen"
+          "org_fw",
+          "org_fuehrung",
+          "org_thw",
+          "org_hiorg"
         ],
         "correctIndex": 3
       }
@@ -126,10 +126,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Einrichtungen der Führung",
         "options": [
-          "Technisches Hilfswerk",
-          "Einrichtungen der Führung",
-          "Hilfsorganisationen",
-          "Feuerwehr"
+          "org_thw",
+          "org_fuehrung",
+          "org_hiorg",
+          "org_fw"
         ],
         "correctIndex": 1
       }
@@ -152,9 +152,9 @@ CATEGORIES_DATA.push({
         "text": "Sonstige Einrichtungen der Gefahrenabwehr",
         "options": [
           "Bundeswehr",
-          "Einrichtungen der Führung",
-          "Sonstige Einrichtungen der Gefahrenabwehr",
-          "Polizeien / Zoll"
+          "org_fuehrung",
+          "org_sonstige",
+          "org_pol"
         ],
         "correctIndex": 2
       }
@@ -176,10 +176,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Führung",
         "options": [
-          "Logistik",
+          "logistik",
           "Ortsfest",
-          "Unterstellung",
-          "Führung"
+          "unterstellung",
+          "fuehrung"
         ],
         "correctIndex": 3
       }
@@ -201,10 +201,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Logistik",
         "options": [
-          "Gefahr",
-          "Führung",
-          "Befehlsstelle",
-          "Logistik"
+          "hazard",
+          "fuehrung",
+          "befehlsstelle",
+          "logistik"
         ],
         "correctIndex": 3
       }
@@ -226,9 +226,9 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Bergung",
         "options": [
-          "Ortung",
+          "thw_o",
           "Räumen",
-          "Bergung",
+          "thw_b",
           "Brückenbau"
         ],
         "correctIndex": 2
@@ -251,10 +251,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Ortung",
         "options": [
-          "Ortung",
+          "thw_o",
           "Infrastruktur",
           "Ölschaden",
-          "Logistik"
+          "logistik"
         ],
         "correctIndex": 0
       }
@@ -276,8 +276,8 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Fachgruppe Ortung, Typ A",
         "options": [
-          "Fachgruppe Infrastruktur",
-          "Fachgruppe Ortung, Typ A",
+          "thw_i",
+          "thw_o_a",
           "Fachgruppe Logistik",
           "Ortsbeauftragte/r"
         ],
@@ -302,8 +302,8 @@ CATEGORIES_DATA.push({
         "text": "Fachgruppe Infrastruktur",
         "options": [
           "Instandsetzung",
-          "Logistik",
-          "Fachgruppe Infrastruktur",
+          "logistik",
+          "thw_i",
           "Fachgruppe Ortung"
         ],
         "correctIndex": 2
@@ -328,7 +328,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Feldlager",
           "Fernmeldekraftwagen",
-          "Fachgruppe Führungsunterstützung",
+          "thw_f",
           "Fachzug"
         ],
         "correctIndex": 2
@@ -351,10 +351,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Logistik-Verpflegung",
         "options": [
-          "Führung",
+          "fuehrung",
           "Logistik-Materialerhaltung",
-          "Logistik-Verpflegung",
-          "Bergung"
+          "thw_logv",
+          "thw_b"
         ],
         "correctIndex": 2
       }
@@ -377,9 +377,9 @@ CATEGORIES_DATA.push({
         "text": "Einsatzleiter/in",
         "options": [
           "Ortsbeauftragte/r",
-          "Einsatzleiter/in",
-          "Sachgebietsleiter/in",
-          "Organisatorische/r Leiter/in"
+          "pers_el",
+          "pers_sgl",
+          "pers_orgl"
         ],
         "correctIndex": 1
       }
@@ -402,7 +402,7 @@ CATEGORIES_DATA.push({
         "text": "Organisatorische/r Leiter/in",
         "options": [
           "Organisationsleiter/in",
-          "Organisatorische/r Leiter/in",
+          "pers_orgl",
           "Ortsleiter/in",
           "Ortsbeauftragte/r"
         ],
@@ -429,7 +429,7 @@ CATEGORIES_DATA.push({
           "Sicherheitsgetline/in",
           "Sachbearbeiter/in",
           "Stabsgruppenleiter/in",
-          "Sachgebietsleiter/in"
+          "pers_sgl"
         ],
         "correctIndex": 3
       }
@@ -453,8 +453,8 @@ CATEGORIES_DATA.push({
         "options": [
           "Zugführer/in",
           "Gruppenführer/in",
-          "Ortsbeauftragte/r (THW)",
-          "Einsatzleiter/in"
+          "pers_ob",
+          "pers_el"
         ],
         "correctIndex": 2
       }
@@ -476,8 +476,8 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Technische/r Berater/in (Baufachberater)",
         "options": [
-          "Technische/r Berater/in (Baufachberater)",
-          "Verbindungsperson",
+          "pers_tebe",
+          "pers_verp",
           "Gruppenführer/in",
           "Fachberater/in"
         ],
@@ -504,7 +504,7 @@ CATEGORIES_DATA.push({
           "Verantwortliche Person",
           "Versorgungspunkt",
           "Verpflegungsstelle",
-          "Verbindungsperson"
+          "pers_verp"
         ],
         "correctIndex": 3
       }

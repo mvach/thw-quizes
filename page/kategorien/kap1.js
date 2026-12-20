@@ -1,7 +1,8 @@
 // Kategorie: 1. Grundzeichen (S. 11–13)
-// Alle Optionen sind kanonische Namen der 15 Grundzeichen und decken sich exakt mit den
-// reverse-Texten (Bedeutungen) der Zeichenfragen – im Modus "Bedeutung -> Zeichen"
-// zeigt so jeder Button ein Zeichen.
+// Die forward-Optionen sind kanonische Namen der 15 Grundzeichen und decken sich exakt
+// mit den reverse-Texten (Bedeutungen) der Zeichenfragen. Die reverse-Optionen sind
+// Zeichen-Dateinamen (signs/<name>.png) – im Modus "Bedeutung -> Zeichen" zeigt so
+// jeder Button ein Zeichen.
 CATEGORIES_DATA.push({
   "id": "kap1",
   "name": "1. Grundzeichen",
@@ -29,10 +30,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Taktische Formation (Einheit/Teileinheit)",
         "options": [
-          "Person",
-          "Taktische Formation (Einheit/Teileinheit)",
-          "Landgebundenes Fahrzeug",
-          "Stelle / Einrichtung"
+          "person",
+          "formation",
+          "land_vehicle",
+          "stelle"
         ],
         "correctIndex": 1
       }
@@ -54,10 +55,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Person",
         "options": [
-          "Gefahr",
-          "Tier",
-          "Person",
-          "Maßnahme"
+          "hazard",
+          "tier",
+          "person",
+          "measure"
         ],
         "correctIndex": 2
       }
@@ -79,10 +80,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Tier",
         "options": [
-          "Ortsfest / Gebäude",
-          "Wassergebundenes Fahrzeug",
-          "Tier",
-          "Person"
+          "building",
+          "water_vehicle",
+          "tier",
+          "person"
         ],
         "correctIndex": 2
       }
@@ -104,10 +105,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Landgebundenes Fahrzeug",
         "options": [
-          "Wassergebundenes Fahrzeug",
-          "Landgebundenes Fahrzeug",
-          "Gefahr",
-          "Ortsfest / Gebäude"
+          "water_vehicle",
+          "land_vehicle",
+          "hazard",
+          "building"
         ],
         "correctIndex": 1
       }
@@ -129,10 +130,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Wassergebundenes Fahrzeug",
         "options": [
-          "Maßnahme",
-          "Gefahr",
-          "Wassergebundenes Fahrzeug",
-          "Landgebundenes Fahrzeug"
+          "measure",
+          "hazard",
+          "water_vehicle",
+          "land_vehicle"
         ],
         "correctIndex": 2
       }
@@ -154,10 +155,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Gefahr",
         "options": [
-          "Maßnahme",
-          "Gefahr",
-          "Stelle / Einrichtung",
-          "Person"
+          "measure",
+          "hazard",
+          "stelle",
+          "person"
         ],
         "correctIndex": 1
       }
@@ -179,10 +180,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Maßnahme",
         "options": [
-          "Maßnahme",
-          "Fläche / Gebiet",
-          "Stelle / Einrichtung",
-          "Gefahr"
+          "measure",
+          "flaeche",
+          "stelle",
+          "hazard"
         ],
         "correctIndex": 0
       }
@@ -204,10 +205,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Stelle / Einrichtung",
         "options": [
-          "Gefahr",
-          "Person",
-          "Stelle / Einrichtung",
-          "Taktische Formation (Einheit/Teileinheit)"
+          "hazard",
+          "person",
+          "stelle",
+          "formation"
         ],
         "correctIndex": 2
       }
@@ -229,10 +230,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Fläche / Gebiet",
         "options": [
-          "Maßnahme",
-          "Fläche / Gebiet",
-          "Stelle / Einrichtung",
-          "Ortsfest / Gebäude"
+          "measure",
+          "flaeche",
+          "stelle",
+          "building"
         ],
         "correctIndex": 1
       }
@@ -254,10 +255,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Ortsfest / Gebäude",
         "options": [
-          "Stelle / Einrichtung",
-          "Fläche / Gebiet",
-          "Ortsfest / Gebäude",
-          "Befehlsstelle"
+          "stelle",
+          "flaeche",
+          "building",
+          "befehlsstelle"
         ],
         "correctIndex": 2
       }
@@ -279,10 +280,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Befehlsstelle",
         "options": [
-          "Stelle / Einrichtung",
-          "Führungseinheit",
-          "Befehlsstelle",
-          "Ortsfest / Gebäude"
+          "stelle",
+          "fuehrung",
+          "befehlsstelle",
+          "building"
         ],
         "correctIndex": 2
       }
@@ -304,10 +305,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Führungseinheit",
         "options": [
-          "Unterstellung",
-          "Befehlsstelle",
-          "Führungseinheit",
-          "Logistikeinheit"
+          "unterstellung",
+          "befehlsstelle",
+          "fuehrung",
+          "logistik"
         ],
         "correctIndex": 2
       }
@@ -329,10 +330,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Logistikeinheit",
         "options": [
-          "Unterstellung",
-          "Führungseinheit",
-          "Logistikeinheit",
-          "Gefahr"
+          "unterstellung",
+          "fuehrung",
+          "logistik",
+          "hazard"
         ],
         "correctIndex": 2
       }
@@ -354,10 +355,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Unterstellung",
         "options": [
-          "Führungseinheit",
-          "Unterstellung",
-          "Auf Zusammenarbeit angewiesen",
-          "Logistikeinheit"
+          "fuehrung",
+          "unterstellung",
+          "zusammenarbeit",
+          "logistik"
         ],
         "correctIndex": 1
       }
@@ -379,10 +380,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Auf Zusammenarbeit angewiesen",
         "options": [
-          "Maßnahme",
-          "Unterstellung",
-          "Auf Zusammenarbeit angewiesen",
-          "Gefahr"
+          "measure",
+          "unterstellung",
+          "zusammenarbeit",
+          "hazard"
         ],
         "correctIndex": 2
       }

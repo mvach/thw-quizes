@@ -7,7 +7,10 @@
   <link rel="stylesheet" href="style.css">
   <style>
     .toolbar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
-    .q-card { background: #fff; border: 1px solid #dde3ee; border-radius: 8px; padding: .75rem; margin-bottom: .75rem; }
+    .q-card { background: #fff; border: 1px solid #dde3ee; border-radius: 8px; padding: .75rem; margin-bottom: 2rem; }
+    /* Vorwärts- und Rückwärts-Block nebeneinander; ohne reverse-Block bleibt die 2. Spalte leer */
+    .q-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-items: start; }
+    @media (max-width: 900px) { .q-blocks { grid-template-columns: 1fr; } }
     .q-head { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: .5rem; }
     .q-head label { font-size: .8rem; color: #555; }
     .q-head input[type=text] { padding: .25rem .4rem; border: 1px solid #ccd; border-radius: 4px; }
@@ -16,6 +19,13 @@
     .q-head input.height { width: 4rem; }
     .sign-preview { height: 100px; min-width: 90px; background: repeating-conic-gradient(#f0f0f0 0% 25%, #fff 0% 50%) 50% / 16px 16px; border: 1px dashed #bbb; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
     .sign-preview img { max-height: 96px; max-width: 160px; object-fit: contain; }
+    /* Zeichen der Vorwärtsfrage: zwischen Frage und Optionen (wie im Quiz) */
+    .sign-question-display { display: flex; align-items: center; justify-content: center; margin: .5rem 0; min-height: 120px; background: repeating-conic-gradient(#f0f0f0 0% 25%, #fff 0% 50%) 50% / 16px 16px; border: 1px dashed #bbb; border-radius: 6px; }
+    .sign-question-display img { max-height: 110px; max-width: 100%; object-fit: contain; }
+    /* Angezeigter Begriff der Rückrichtung: zwischen Titel und Optionen, genau so hoch wie die Zeichen-Box */
+    .begriff-display { display: flex; align-items: center; justify-content: center; margin: .5rem 0; min-height: 120px; padding: .35rem .6rem; background: #f6f8fc; border: 1px solid #dde3ee; border-radius: 6px; }
+    .begriff-display .begriff-text { font-size: 1.3rem; font-weight: 600; text-align: center; line-height: 1.5; }
+    .begriff-display input[type=text] { width: 100%; padding: .25rem .4rem; border: 1px solid #ccd; border-radius: 4px; box-sizing: border-box; }
     .missing { color: #c0392b; font-weight: 600; font-size: .85rem; }
     fieldset { border: 1px solid #dde3ee; border-radius: 6px; margin: .4rem 0; padding: .5rem .75rem; }
     legend { font-size: .85rem; font-weight: 600; color: var(--thw-blue, #005293); }
@@ -27,6 +37,7 @@
     .opt-sign-box { width: 64px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(#f0f0f0 0% 25%, #fff 0% 50%) 50% / 12px 12px; border: 1px dashed #ccc; border-radius: 4px; }
     .opt-sign-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .opt-noimg { color: #999; font-size: 1rem; }
+    .opt-spacer { width: 0; height: 48px; flex: none; border: none; background: none; margin-right: -.4rem; }
     .q-errors { color: #c0392b; font-size: .85rem; margin-top: .4rem; }
     .hint { color: #777; font-size: .85rem; }
     .cat-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .5rem .8rem; }

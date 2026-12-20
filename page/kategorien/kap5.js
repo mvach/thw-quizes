@@ -26,9 +26,9 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Radioaktivität",
         "options": [
-          "Explosion",
-          "Elektrische Energie",
-          "Radioaktivität",
+          "g_explosion",
+          "g_elektrisch",
+          "g_radioaktiv",
           "Gefährliche Stoffe"
         ],
         "correctIndex": 2
@@ -51,9 +51,9 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Elektrische Energie",
         "options": [
-          "Radioaktivität",
+          "g_radioaktiv",
           "Explosivstoffe",
-          "Elektrische Energie",
+          "g_elektrisch",
           "Brand"
         ],
         "correctIndex": 2
@@ -77,7 +77,7 @@ CATEGORIES_DATA.push({
         "text": "Gefährliche Stoffe / Güter (CBRN)",
         "options": [
           "Gas",
-          "Gefährliche Stoffe / Güter (CBRN)",
+          "g_stoffe",
           "Grundwasser",
           "Güterstrom"
         ],
@@ -101,9 +101,9 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Öl / Ölschaden",
         "options": [
-          "Öl / Ölschaden",
+          "g_oel",
           "Oberwasser",
-          "Ortung",
+          "thw_o",
           "Osten"
         ],
         "correctIndex": 0
@@ -126,7 +126,7 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Wasser / überschwemmt",
         "options": [
-          "Wasser / überschwemmt",
+          "g_wasser",
           "Warnung",
           "Westen",
           "Wachtel"
@@ -151,8 +151,8 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Explosive Kampfmittel / Explosivstoffe",
         "options": [
-          "Explosive Kampfmittel / Explosivstoffe",
-          "Flächenbrand",
+          "g_kampfmittel",
+          "g_flaechenbrand",
           "Vollbrand",
           "Entstehungsbrand"
         ],
@@ -176,10 +176,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Explosion",
         "options": [
-          "Explosion",
+          "g_explosion",
           "Entstehungsbrand",
           "Vollbrand",
-          "Radioaktivität"
+          "g_radioaktiv"
         ],
         "correctIndex": 0
       }
@@ -201,10 +201,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Vollbrand (3 Flammen)",
         "options": [
-          "Vollbrand (3 Flammen)",
-          "Fortentwickelter Brand (2 Flammen)",
-          "Entstehungsbrand (1 Flamme)",
-          "Flächenbrand"
+          "g_vollbrand",
+          "g_fortentwickelt",
+          "g_entstehungsbrand",
+          "g_flaechenbrand"
         ],
         "correctIndex": 0
       }
@@ -226,10 +226,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Entstehungsbrand (1 Flamme)",
         "options": [
-          "Vollbrand (3 Flammen)",
-          "Fortentwickelter Brand (2 Flammen)",
-          "Flächenbrand",
-          "Entstehungsbrand (1 Flamme)"
+          "g_vollbrand",
+          "g_fortentwickelt",
+          "g_flaechenbrand",
+          "g_entstehungsbrand"
         ],
         "correctIndex": 3
       }
@@ -251,10 +251,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Fortentwickelter Brand (2 Flammen)",
         "options": [
-          "Explosion",
-          "Vollbrand (3 Flammen)",
-          "Fortentwickelter Brand (2 Flammen)",
-          "Entstehungsbrand (1 Flamme)"
+          "g_explosion",
+          "g_vollbrand",
+          "g_fortentwickelt",
+          "g_entstehungsbrand"
         ],
         "correctIndex": 2
       }
@@ -278,8 +278,8 @@ CATEGORIES_DATA.push({
         "options": [
           "Entstehungsbrand",
           "Vollbrand",
-          "Explosion",
-          "Flächenbrand"
+          "g_explosion",
+          "g_flaechenbrand"
         ],
         "correctIndex": 3
       }
@@ -302,9 +302,9 @@ CATEGORIES_DATA.push({
         "text": "Überschwemmtes Gebiet",
         "options": [
           "Wasserrettung",
-          "Flächenbrand",
+          "g_flaechenbrand",
           "Ölschaden",
-          "Überschwemmtes Gebiet"
+          "g_ueberschwemmt"
         ],
         "correctIndex": 3
       }
@@ -328,8 +328,8 @@ CATEGORIES_DATA.push({
         "options": [
           "Total zerstört",
           "Teilzerstört",
-          "Versperrter Raum",
-          "Angeschlagen / beschädigt"
+          "s_versperrt",
+          "s_angeschlagen"
         ],
         "correctIndex": 3
       }
@@ -353,7 +353,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Teilzerstört",
           "Angeschlagen",
-          "Total zerstört / total zusammengebrochen",
+          "s_totalzerstoert",
           "Schichtung"
         ],
         "correctIndex": 2
@@ -376,10 +376,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Versperrter Raum",
         "options": [
-          "Angeschlagener Raum",
-          "Halbierter Raum",
-          "Ausgefüllter Raum",
-          "Versperrter Raum"
+          "s_angeschlagen_raum",
+          "s_halbiert",
+          "s_ausgefuellt",
+          "s_versperrt"
         ],
         "correctIndex": 3
       }
@@ -401,10 +401,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Schichtung (Trümmer)",
         "options": [
-          "Schichtung (Trümmer)",
+          "s_schichtung",
           "Angeschlagen",
-          "Rutschfläche",
-          "Ausgefüllter Raum"
+          "s_rutschflaeche",
+          "s_ausgefuellt"
         ],
         "correctIndex": 0
       }
@@ -426,10 +426,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Teilzerstört / teilweise zusammengebrochen",
         "options": [
-          "Angeschlagen / beschädigt",
-          "Teilzerstört / teilweise zusammengebrochen",
+          "s_angeschlagen",
+          "s_teilzerstoert",
           "Total zerstört",
-          "Versperrter Raum"
+          "s_versperrt"
         ],
         "correctIndex": 1
       }
@@ -451,10 +451,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Angeschlagener Raum",
         "options": [
-          "Angeschlagener Raum",
-          "Versperrter Raum",
-          "Ausgefüllter Raum",
-          "Halbierter Raum"
+          "s_angeschlagen_raum",
+          "s_versperrt",
+          "s_ausgefuellt",
+          "s_halbiert"
         ],
         "correctIndex": 0
       }
@@ -476,10 +476,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Halbierter Raum",
         "options": [
-          "Angeschlagener Raum",
-          "Halbierter Raum",
-          "Ausgefüllter Raum",
-          "Versperrter Raum"
+          "s_angeschlagen_raum",
+          "s_halbiert",
+          "s_ausgefuellt",
+          "s_versperrt"
         ],
         "correctIndex": 1
       }
@@ -501,10 +501,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Ausgefüllter Raum",
         "options": [
-          "Schwalbennest",
-          "Angeschlagener Raum",
-          "Ausgefüllter Raum",
-          "Halbierter Raum"
+          "s_schwalbennest",
+          "s_angeschlagen_raum",
+          "s_ausgefuellt",
+          "s_halbiert"
         ],
         "correctIndex": 2
       }
@@ -526,10 +526,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Schwalbennest",
         "options": [
-          "Schwalbennest",
+          "s_schwalbennest",
           "Schichtung",
-          "Rutschfläche",
-          "Versperrter Raum"
+          "s_rutschflaeche",
+          "s_versperrt"
         ],
         "correctIndex": 0
       }
@@ -551,9 +551,9 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Rutschfläche",
         "options": [
-          "Ausgefüllter Raum",
-          "Schwalbennest",
-          "Rutschfläche",
+          "s_ausgefuellt",
+          "s_schwalbennest",
+          "s_rutschflaeche",
           "Schichtung"
         ],
         "correctIndex": 2
@@ -576,10 +576,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Holzbalkendecke",
         "options": [
-          "Gewölbedecke",
-          "Holzbalkendecke",
-          "Trägerdecke",
-          "Vollplattendecke"
+          "bau_gewoelbedecke",
+          "bau_holzbalkendecke",
+          "bau_traegerdecke",
+          "bau_vollplattendecke"
         ],
         "correctIndex": 1
       }
@@ -601,10 +601,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Trägerdecke",
         "options": [
-          "Holzbalkendecke",
-          "Vollplattendecke",
-          "Stahlskelettbau",
-          "Trägerdecke"
+          "bau_holzbalkendecke",
+          "bau_vollplattendecke",
+          "bau_stahlskelettbau",
+          "bau_traegerdecke"
         ],
         "correctIndex": 3
       }
@@ -626,10 +626,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Gewölbedecke",
         "options": [
-          "Holzbalkendecke",
-          "Hochfachwerk",
-          "Trägerdecke",
-          "Gewölbedecke"
+          "bau_holzbalkendecke",
+          "bau_hochfachwerk",
+          "bau_traegerdecke",
+          "bau_gewoelbedecke"
         ],
         "correctIndex": 3
       }
@@ -651,10 +651,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Vollplattendecke",
         "options": [
-          "Gewölbedecke",
-          "Vollplattendecke",
-          "Trägerdecke",
-          "Skelettbau"
+          "bau_gewoelbedecke",
+          "bau_vollplattendecke",
+          "bau_traegerdecke",
+          "bau_skelettbau"
         ],
         "correctIndex": 1
       }
@@ -676,10 +676,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Freistehendes Haus",
         "options": [
-          "Einseitig angebautes Haus",
-          "Freistehendes Haus",
-          "Beidseitig angebautes Haus",
-          "Skelettbau"
+          "bau_einseitig",
+          "bau_freistehend",
+          "bau_beidseitig",
+          "bau_skelettbau"
         ],
         "correctIndex": 1
       }
@@ -702,9 +702,9 @@ CATEGORIES_DATA.push({
         "text": "Einseitig angebautes Haus",
         "options": [
           "Reihenhaus",
-          "Einseitig angebautes Haus",
-          "Freistehendes Haus",
-          "Beidseitig angebautes Haus"
+          "bau_einseitig",
+          "bau_freistehend",
+          "bau_beidseitig"
         ],
         "correctIndex": 1
       }
@@ -727,9 +727,9 @@ CATEGORIES_DATA.push({
         "text": "Beidseitig angebautes Haus",
         "options": [
           "Hochhaus",
-          "Freistehendes Haus",
-          "Beidseitig angebautes Haus",
-          "Einseitig angebautes Haus"
+          "bau_freistehend",
+          "bau_beidseitig",
+          "bau_einseitig"
         ],
         "correctIndex": 2
       }
@@ -752,9 +752,9 @@ CATEGORIES_DATA.push({
         "text": "Obere Geschosse",
         "options": [
           "Kellergeschoss",
-          "Untere Geschosse",
-          "Mittlere Geschosse",
-          "Obere Geschosse"
+          "bau_untere",
+          "bau_mittlere",
+          "bau_obere"
         ],
         "correctIndex": 3
       }
@@ -776,10 +776,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Mittlere Geschosse",
         "options": [
-          "Obere Geschosse",
-          "Mittlere Geschosse",
+          "bau_obere",
+          "bau_mittlere",
           "Dachgeschoss",
-          "Untere Geschosse"
+          "bau_untere"
         ],
         "correctIndex": 1
       }
@@ -801,10 +801,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Untere Geschosse",
         "options": [
-          "Untere Geschosse",
-          "Obere Geschosse",
+          "bau_untere",
+          "bau_obere",
           "Erdgeschoss",
-          "Mittlere Geschosse"
+          "bau_mittlere"
         ],
         "correctIndex": 0
       }
@@ -826,10 +826,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Skelettbau",
         "options": [
-          "Hochfachwerk",
-          "Holzbalkendecke",
-          "Skelettbau",
-          "Stahlskelettbau"
+          "bau_hochfachwerk",
+          "bau_holzbalkendecke",
+          "bau_skelettbau",
+          "bau_stahlskelettbau"
         ],
         "correctIndex": 2
       }
@@ -851,10 +851,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Stahlskelettbau",
         "options": [
-          "Stahlskelettbau",
-          "Skelettbau",
-          "Trägerdecke",
-          "Hochfachwerk"
+          "bau_stahlskelettbau",
+          "bau_skelettbau",
+          "bau_traegerdecke",
+          "bau_hochfachwerk"
         ],
         "correctIndex": 0
       }
@@ -876,10 +876,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Hochfachwerk",
         "options": [
-          "Hochfachwerk",
-          "Stahlskelettbau",
-          "Gewölbedecke",
-          "Skelettbau"
+          "bau_hochfachwerk",
+          "bau_stahlskelettbau",
+          "bau_gewoelbedecke",
+          "bau_skelettbau"
         ],
         "correctIndex": 0
       }

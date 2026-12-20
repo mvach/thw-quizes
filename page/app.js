@@ -7,8 +7,8 @@
  *     questions: [
  *       { nr: "2.1-1", sign: "groesse_trupp", height: 100,          // sign = Dateiname in signs/
  *         forward: { prompt: "Was bedeutet dieses Zeichen?", options: ["...","...","...","..."], correctIndex: 1 },
- *         reverse: { prompt: "Welches Zeichen steht für diese Bedeutung?", text: "Trupp",   // text = Bedeutung = richtige Option
- *                    options: ["...","...","...","..."], correctIndex: 1 } },
+ *         reverse: { prompt: "Welches Zeichen steht für diese Bedeutung?", text: "Trupp",   // text = Bedeutung = richtige Vorwärtsoption
+ *                    options: ["groesse_zug","groesse_trupp","...","..."], correctIndex: 1 } },  // Optionen = Zeichen-Dateinamen
  *       { nr: "2-1",                                                // Textfrage mit Rueckrichtung
  *         forward: { prompt: "...", text: "Frage?", options: [...], correctIndex: 3 },
  *         reverse: { prompt: "...", text: "...", options: [...], correctIndex: 0 } },
@@ -19,6 +19,8 @@
  * forward und reverse sind symmetrische Bloecke: jeder enthaelt prompt, text
  * (bei forward von Zeichenfragen entfaellt text – das Zeichen ist die Frage),
  * options und correctIndex. Der Modus waehlt nur noch den Block aus.
+ * Bei Zeichenfragen sind die reverse-Optionen Zeichen-Dateinamen (ohne .png);
+ * fehlt das Bild (Legacy-Begriff ohne Zeichen), rendert die App einen Text-Button.
  */
 (function () {
   'use strict';
@@ -72,9 +74,16 @@
       if (qq.reverse) {
         validateBlock(qq.reverse, 'reverse', label, errs);
         if (!qq.reverse.text) errs.push(`${label}: reverse.text fehlt`);
-        // Bei Zeichenfragen muss reverse.text die Bedeutung (= richtige Option) sein
-        if (qq.sign && qq.reverse.text !== qq.reverse.answer) {
-          errs.push(`${label}: reverse.text muss bei Zeichenfragen der richtigen Option entsprechen`);
+        // Bei Zeichenfragen sind die reverse-Optionen Zeichen-Dateinamen:
+        // die richtige Option ist das Zeichen der Frage, der angezeigte Begriff
+        // die richtige Vorwärtsoption.
+        if (qq.sign) {
+          if (qq.reverse.text !== qq.forward.options[qq.forward.correctIndex]) {
+            errs.push(`${label}: reverse.text muss der richtigen Vorwärtsoption entsprechen`);
+          }
+          if (qq.reverse.options[qq.reverse.correctIndex] !== qq.sign) {
+            errs.push(`${label}: richtige reverse-Option muss das Zeichen der Frage sein (${qq.sign})`);
+          }
         }
       }
     });
@@ -88,10 +97,14 @@
       (cat.questions || []).forEach((qq, i) => {
         normalizeBlock(qq.forward);
         if (qq.reverse) normalizeBlock(qq.reverse);
-        if (qq.sign && !qq.sign.startsWith('<')) qq.sign = img(qq.sign, qq.height || 100);
         if (!qq.nr) qq.nr = `${cat.prefix}-${i + 1}`;
       });
+      // Validierung vor der img-Normalisierung: die reverse-Invariante vergleicht
+      // Zeichen-Dateinamen (reverse-Option) mit dem rohen sign-Namen
       loadErrors.push(...validateCategory(cat, `kategorien/${cat.id}.js`));
+      (cat.questions || []).forEach(qq => {
+        if (qq.sign && !qq.sign.startsWith('<')) qq.sign = img(qq.sign, qq.height || 100);
+      });
     });
     sortedCategories = [...CATEGORIES].sort((a, b) => (a.page || 999) - (b.page || 999));
   }
@@ -212,18 +225,6 @@
     const allOptions = [...eff.options];
     const shuffledOptions = allOptions.sort(() => Math.random() - 0.5);
 
-    // Lookup Antworttext -> Zeichenbild (fuer Modus "Bedeutung -> Zeichen").
-    // Ueber alle Kategorien, damit Optionen, die in einer anderen Kategorie
-    // ein Zeichen haben (z. B. "Gefahr" -> Grundzeichen aus Kap. 1), ein Bild bekommen.
-    const signByAnswer = {};
-    if (rev && q.sign) {
-      CATEGORIES.forEach(cat => {
-        (cat.questions || []).forEach(qq => {
-          if (qq.sign && qq.forward && qq.forward.answer) signByAnswer[qq.forward.answer] = qq.sign;
-        });
-      });
-    }
-
     answerOptions.innerHTML = '';
     feedback.className = 'feedback hidden';
     btnNext.classList.add('hidden');
@@ -232,9 +233,18 @@
       const btn = document.createElement('button');
       btn.className = 'answer-btn';
       btn.dataset.answer = opt;
-      if (rev && q.sign && signByAnswer[opt]) {
-        btn.innerHTML = signByAnswer[opt].replace('height:100px', 'height:90px');
+      // Modus "Bedeutung -> Zeichen": Optionswert = Zeichen-Dateiname in signs/,
+      // Button zeigt das Bild direkt. Fehlt das Bild (Legacy-Begriff ohne Zeichen),
+      // faellt der Button auf Text zurueck.
+      if (rev && q.sign) {
+        const im = document.createElement('img');
+        im.src = `signs/${opt}.png`;
+        im.alt = '';
+        im.style.height = '90px';
+        im.style.width = 'auto';
+        im.addEventListener('error', () => { btn.textContent = opt; btn.classList.remove('answer-sign'); });
         btn.classList.add('answer-sign');
+        btn.appendChild(im);
       } else {
         btn.textContent = opt;
       }
@@ -408,20 +418,12 @@
     const options = eff.options;
 
     // Options wie im Quiz: vorwaerts reiner Text (das Zeichen steht nur als
-    // Frage darueber), reverse nur das Zeichenbild ohne Text.
-    let signByAnswer = {};
-    if (rev && q.sign) {
-      CATEGORIES.forEach(c => {
-        (c.questions || []).forEach(qq => {
-          if (qq.sign && qq.forward && qq.forward.answer) signByAnswer[qq.forward.answer] = qq.sign;
-        });
-      });
-    }
+    // Frage darueber), reverse das Zeichenbild direkt aus dem Optionswert
+    // (Dateiname); fehlt das Bild, zeigt der Browser den Alternativtext.
     const optionsHtml = options.map(o => {
       const isCorrect = o === answerText;
       if (rev && q.sign) {
-        const sign = signByAnswer[o];
-        return `<li class="${isCorrect ? 'correct' : ''}">${sign ? sign.replace('height:100px', 'height:90px') : escapeHtml(o)}</li>`;
+        return `<li class="${isCorrect ? 'correct' : ''}"><img src="signs/${o}.png" alt="${escapeHtml(o)}" style="height:90px;width:auto;object-fit:contain;"></li>`;
       }
       return `<li class="${isCorrect ? 'correct' : ''}">${escapeHtml(o)}</li>`;
     }).join('');

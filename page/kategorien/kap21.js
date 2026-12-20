@@ -26,10 +26,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Trupp",
         "options": [
-          "Zug",
-          "Trupp",
-          "Gruppe",
-          "Staffel"
+          "bsp_zug",
+          "groesse_trupp",
+          "groesse_gruppe",
+          "groesse_staffel"
         ],
         "correctIndex": 1
       }
@@ -51,10 +51,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Staffel",
         "options": [
-          "Zug",
-          "Trupp",
-          "Staffel",
-          "Gruppe"
+          "bsp_zug",
+          "bsp_trupp",
+          "groesse_staffel",
+          "groesse_gruppe"
         ],
         "correctIndex": 2
       }
@@ -76,10 +76,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Gruppe",
         "options": [
-          "Gruppe",
-          "Zug",
-          "Trupp",
-          "Verband Stufe I"
+          "groesse_gruppe",
+          "bsp_zug",
+          "bsp_trupp",
+          "groesse_vbd1"
         ],
         "correctIndex": 0
       }
@@ -101,10 +101,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Zug",
         "options": [
-          "Zug",
-          "Trupp",
-          "Verband Stufe II",
-          "Gruppe"
+          "groesse_zug",
+          "bsp_trupp",
+          "groesse_vbd2",
+          "groesse_gruppe"
         ],
         "correctIndex": 0
       }
@@ -126,10 +126,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Verband Stufe I",
         "options": [
-          "Gruppe",
-          "Verband Stufe I",
-          "Zug",
-          "Verband Stufe II"
+          "groesse_gruppe",
+          "groesse_vbd1",
+          "bsp_zug",
+          "groesse_vbd2"
         ],
         "correctIndex": 1
       }
@@ -151,10 +151,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Verband Stufe II",
         "options": [
-          "Verband Stufe II",
-          "Zug",
-          "Verband Stufe III",
-          "Verband Stufe I"
+          "groesse_vbd2",
+          "bsp_zug",
+          "groesse_vbd3",
+          "groesse_vbd1"
         ],
         "correctIndex": 0
       }
@@ -176,10 +176,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Verband Stufe III",
         "options": [
-          "Verband Stufe II",
-          "Verband Stufe III",
-          "Zug",
-          "Verband Stufe I"
+          "groesse_vbd2",
+          "groesse_vbd3",
+          "bsp_zug",
+          "groesse_vbd1"
         ],
         "correctIndex": 1
       }
@@ -476,10 +476,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Richtung / gerichtete Bewegung / Verbindung",
         "options": [
-          "Richtung / gerichtete Bewegung / Verbindung",
-          "Endpunkt einer Bewegung",
-          "Sammeln",
-          "Ausgangspunkt einer Bewegung"
+          "richtung",
+          "endpunkt",
+          "sammeln",
+          "ausgangspunkt"
         ],
         "correctIndex": 0
       }
@@ -501,10 +501,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Ausgangspunkt einer Bewegung",
         "options": [
-          "Sammeln",
-          "Endpunkt einer Bewegung",
-          "Ausgangspunkt einer Bewegung",
-          "Richtung / gerichtete Bewegung / Verbindung"
+          "sammeln",
+          "endpunkt",
+          "ausgangspunkt",
+          "richtung"
         ],
         "correctIndex": 2
       }
@@ -526,10 +526,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Endpunkt einer Bewegung",
         "options": [
-          "Richtung / gerichtete Bewegung / Verbindung",
-          "Sammeln",
-          "Ausgangspunkt einer Bewegung",
-          "Endpunkt einer Bewegung"
+          "richtung",
+          "sammeln",
+          "ausgangspunkt",
+          "endpunkt"
         ],
         "correctIndex": 3
       }
@@ -551,10 +551,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Bewegung in zwei Richtungen",
         "options": [
-          "Bewegung in zwei Richtungen",
-          "Sammeln",
-          "Ausgangspunkt einer Bewegung",
-          "Endpunkt einer Bewegung"
+          "zwei_richtungen",
+          "sammeln",
+          "ausgangspunkt",
+          "endpunkt"
         ],
         "correctIndex": 0
       }
@@ -576,10 +576,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Sammeln",
         "options": [
-          "Sammeln",
-          "Richtung / gerichtete Bewegung / Verbindung",
-          "Maßnahme",
-          "Gefahr"
+          "sammeln",
+          "richtung",
+          "measure",
+          "hazard"
         ],
         "correctIndex": 0
       }
@@ -626,10 +626,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Gemeinde/kreisangehörige Stadt",
         "options": [
-          "Bezirk",
-          "Gemeinde/kreisangehörige Stadt",
-          "Bundesland/Freistaat",
-          "(Land-)Kreis/kreisfreie Stadt"
+          "vs_bezirk",
+          "vs_gemeinde",
+          "vs_bundesland",
+          "vs_kreis"
         ],
         "correctIndex": 1
       }
@@ -651,10 +651,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "(Land-)Kreis/kreisfreie Stadt",
         "options": [
-          "Europäische Union",
-          "Gemeinde/kreisangehörige Stadt",
-          "(Land-)Kreis/kreisfreie Stadt",
-          "Bezirk"
+          "vs_eu",
+          "vs_gemeinde",
+          "vs_kreis",
+          "vs_bezirk"
         ],
         "correctIndex": 2
       }
@@ -676,10 +676,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Bezirk",
         "options": [
-          "Bundesrepublik Deutschland",
-          "Bezirk",
-          "(Land-)Kreis/kreisfreie Stadt",
-          "Bundesland/Freistaat"
+          "vs_brd",
+          "vs_bezirk",
+          "vs_kreis",
+          "vs_bundesland"
         ],
         "correctIndex": 1
       }
@@ -701,10 +701,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Bundesland/Freistaat",
         "options": [
-          "Bundesland/Freistaat",
-          "Bezirk",
-          "Europäische Union",
-          "Bundesrepublik Deutschland"
+          "vs_bundesland",
+          "vs_bezirk",
+          "vs_eu",
+          "vs_brd"
         ],
         "correctIndex": 0
       }
@@ -726,10 +726,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Bundesrepublik Deutschland",
         "options": [
-          "Europäische Union",
-          "Bundesland/Freistaat",
-          "Bundesrepublik Deutschland",
-          "Bezirk"
+          "vs_eu",
+          "vs_bundesland",
+          "vs_brd",
+          "vs_bezirk"
         ],
         "correctIndex": 2
       }
@@ -751,10 +751,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Europäische Union",
         "options": [
-          "Bundesrepublik Deutschland",
-          "Europäische Union",
-          "Bundesland/Freistaat",
-          "Bezirk"
+          "vs_brd",
+          "vs_eu",
+          "vs_bundesland",
+          "vs_bezirk"
         ],
         "correctIndex": 1
       }
@@ -776,10 +776,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches ist die entsprechende taktische Formation?",
         "text": "Trupp",
         "options": [
-          "Zug",
-          "Trupp",
-          "Zugtrupp",
-          "Truppführer/in"
+          "bsp_zug",
+          "bsp_trupp",
+          "bsp_zugtrupp",
+          "bsp_truppfuehrer"
         ],
         "correctIndex": 1
       }
@@ -801,10 +801,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches ist die entsprechende taktische Formation?",
         "text": "Zug",
         "options": [
-          "Zug",
-          "Trupp",
-          "Zugtrupp",
-          "Truppführer/in"
+          "bsp_zug",
+          "bsp_trupp",
+          "bsp_zugtrupp",
+          "bsp_truppfuehrer"
         ],
         "correctIndex": 0
       }
@@ -826,10 +826,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches ist die entsprechende taktische Formation?",
         "text": "Zugtrupp",
         "options": [
-          "Zug",
-          "Trupp",
-          "Zugtrupp",
-          "Truppführer/in"
+          "bsp_zug",
+          "bsp_trupp",
+          "bsp_zugtrupp",
+          "bsp_truppfuehrer"
         ],
         "correctIndex": 2
       }

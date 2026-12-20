@@ -26,10 +26,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Datenübertragung",
         "options": [
-          "Sprechfunkverbindung",
-          "Fernsprechen",
-          "Fax",
-          "Datenübertragung"
+          "tk_sprechfunk",
+          "tk_fernsprechen",
+          "tk_fax",
+          "tk_datenuebertragung"
         ],
         "correctIndex": 3
       }
@@ -51,10 +51,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Fax",
         "options": [
-          "Datenübertragung",
+          "tk_datenuebertragung",
           "E-Mail",
-          "Fax",
-          "Fernsprechen"
+          "tk_fax",
+          "tk_fernsprechen"
         ],
         "correctIndex": 2
       }
@@ -76,10 +76,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Fernsprechen",
         "options": [
-          "Richtbetrieb",
-          "Sprechfunkverbindung",
-          "Fernsprechen",
-          "Fax"
+          "tk_richtbetrieb",
+          "tk_sprechfunk",
+          "tk_fernsprechen",
+          "tk_fax"
         ],
         "correctIndex": 2
       }
@@ -101,10 +101,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Sprechfunkverbindung",
         "options": [
-          "Fernsprechen",
-          "Richtbetrieb",
-          "Relaisfunkbetrieb",
-          "Sprechfunkverbindung"
+          "tk_fernsprechen",
+          "tk_richtbetrieb",
+          "tk_relaisfunk",
+          "tk_sprechfunk"
         ],
         "correctIndex": 3
       }
@@ -126,10 +126,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Relaisfunkbetrieb",
         "options": [
-          "Wechselverkehr",
-          "Richtbetrieb",
-          "Relaisfunkbetrieb",
-          "Sprechfunkverbindung"
+          "tk_wechselverkehr",
+          "tk_richtbetrieb",
+          "tk_relaisfunk",
+          "tk_sprechfunk"
         ],
         "correctIndex": 2
       }
@@ -151,10 +151,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Richtbetrieb",
         "options": [
-          "Kabelbau",
-          "Richtbetrieb",
-          "Relaisfunkbetrieb",
-          "Gegenverkehr"
+          "tk_kabelbau",
+          "tk_richtbetrieb",
+          "tk_relaisfunk",
+          "tk_gegenverkehr"
         ],
         "correctIndex": 1
       }
@@ -176,10 +176,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Wechselverkehr",
         "options": [
-          "Wechselverkehr",
-          "Richtbetrieb",
-          "Kabelbau",
-          "Gegenverkehr"
+          "tk_wechselverkehr",
+          "tk_richtbetrieb",
+          "tk_kabelbau",
+          "tk_gegenverkehr"
         ],
         "correctIndex": 0
       }
@@ -201,10 +201,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Gegenverkehr",
         "options": [
-          "Wechselverkehr",
-          "Antenne",
-          "Richtbetrieb",
-          "Gegenverkehr"
+          "tk_wechselverkehr",
+          "tk_antenne",
+          "tk_richtbetrieb",
+          "tk_gegenverkehr"
         ],
         "correctIndex": 3
       }
@@ -226,10 +226,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Kabelbau",
         "options": [
-          "Kabelbau",
-          "Antenne",
-          "Feldkabel",
-          "Längenverbindung"
+          "tk_kabelbau",
+          "tk_antenne",
+          "tk_feldkabel",
+          "tk_laengenverbindung"
         ],
         "correctIndex": 0
       }
@@ -251,10 +251,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Antenne",
         "options": [
-          "Netzübergang",
-          "Endgerät",
-          "Antenne",
-          "Kabelbau"
+          "tk_netzuebergang",
+          "tk_endgeraet",
+          "tk_antenne",
+          "tk_kabelbau"
         ],
         "correctIndex": 2
       }
@@ -276,10 +276,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Feldkabel",
         "options": [
-          "Verbindungskabel",
-          "Anschlusskabel",
-          "Feldfernkabel",
-          "Feldkabel"
+          "tk_verbindungskabel",
+          "tk_anschlusskabel",
+          "tk_feldfernkabel",
+          "tk_feldkabel"
         ],
         "correctIndex": 3
       }
@@ -301,10 +301,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Feldfernkabel",
         "options": [
-          "Feldkabel",
-          "Feldfernkabel",
-          "Anschlusskabel",
-          "Längenverbindung"
+          "tk_feldkabel",
+          "tk_feldfernkabel",
+          "tk_anschlusskabel",
+          "tk_laengenverbindung"
         ],
         "correctIndex": 1
       }
@@ -326,10 +326,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Anschlusskabel",
         "options": [
-          "Anschlusskabel",
-          "Feldkabel",
-          "Verbindungskabel",
-          "Abholpunkt"
+          "tk_anschlusskabel",
+          "tk_feldkabel",
+          "tk_verbindungskabel",
+          "tk_abholpunkt"
         ],
         "correctIndex": 0
       }
@@ -351,10 +351,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Verbindungskabel",
         "options": [
-          "Verbindungskabel",
-          "Kreuzung von Verbindung",
-          "Feldfernkabel",
-          "Anschlusskabel"
+          "tk_verbindungskabel",
+          "tk_kreuzung",
+          "tk_feldfernkabel",
+          "tk_anschlusskabel"
         ],
         "correctIndex": 0
       }
@@ -376,10 +376,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Längenverbindung",
         "options": [
-          "Kabelbau",
-          "Längenverbindung",
-          "Anschlusspunkt",
-          "Abholpunkt"
+          "tk_kabelbau",
+          "tk_laengenverbindung",
+          "tk_anschlusspunkt",
+          "tk_abholpunkt"
         ],
         "correctIndex": 1
       }
@@ -401,10 +401,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Anschlusspunkt",
         "options": [
-          "Anschlusspunkt",
-          "Längenverbindung",
-          "Abholpunkt",
-          "Netzübergang"
+          "tk_anschlusspunkt",
+          "tk_laengenverbindung",
+          "tk_abholpunkt",
+          "tk_netzuebergang"
         ],
         "correctIndex": 0
       }
@@ -426,10 +426,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Abholpunkt",
         "options": [
-          "Abholpunkt",
-          "Anschlusspunkt",
-          "Kreuzung von Verbindung",
-          "Endgerät"
+          "tk_abholpunkt",
+          "tk_anschlusspunkt",
+          "tk_kreuzung",
+          "tk_endgeraet"
         ],
         "correctIndex": 0
       }
@@ -451,10 +451,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Kreuzung von Verbindung",
         "options": [
-          "Kreuzung von Verbindung",
-          "Verbindungskabel",
-          "Antenne",
-          "Abholpunkt"
+          "tk_kreuzung",
+          "tk_verbindungskabel",
+          "tk_antenne",
+          "tk_abholpunkt"
         ],
         "correctIndex": 0
       }
@@ -476,10 +476,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Netzübergang",
         "options": [
-          "Anschlusspunkt",
-          "Relaisfunkbetrieb",
-          "Endgerät",
-          "Netzübergang"
+          "tk_anschlusspunkt",
+          "tk_relaisfunk",
+          "tk_endgeraet",
+          "tk_netzuebergang"
         ],
         "correctIndex": 3
       }
@@ -501,10 +501,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Endgerät",
         "options": [
-          "Fax",
-          "Endgerät",
-          "Netzübergang",
-          "Antenne"
+          "tk_fax",
+          "tk_endgeraet",
+          "tk_netzuebergang",
+          "tk_antenne"
         ],
         "correctIndex": 1
       }

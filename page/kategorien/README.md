@@ -5,11 +5,15 @@ per `<script src>` in dieser Reihenfolge geladen (neu = Datei anlegen + Script-T
 
 ## Bearbeiten mit Zeichen-Vorschau
 
-`../editor.html` zeigt jede Frage als Formular mit dem Zeichenbild daneben:
-Live-Vorschau beim Tippen des `sign`-Namens (inkl. „Bild fehlt“-Warnung), je Option
-das zugehörige Zeichenbild wie in der Rückrichtung im Quiz („–“ = Distraktor ohne
-Zeichenbild), Validierung wie in der App, und bei Zeichenfragen werden Optionen/
-richtige Antwort der Rückrichtung automatisch mit der Vorwärtsrichtung synchronisiert. „Speichern“ schreibt die Datei im
+`../editor.html` zeigt jede Frage als Formular im gleichen Aufbau wie im Quiz:
+Vorwärtsblock mit dem Zeichen zwischen Fragentitel und Optionen (Optionen als reiner
+Text), Rückwärtsblock mit dem angezeigten Begriff zwischen Titel und Optionen
+(bei Zeichenfragen readonly – ergibt sich aus der richtigen Vorwärtsoption) und
+darunter die Optionen. Bei Zeichenfragen sind die Rückwärts-Optionen Zeichen-Dateinamen
+(ohne `.png`) mit Zeichenbild-Vorschau direkt daneben („–“ = leere Option);
+hat ein Distraktor kein Zeichen, bleibt der Begriff als Text in der Option stehen
+(das Quiz zeigt dann einen Text-Button). Live-Vorschau beim Tippen des `sign`-Namens
+(inkl. „Bild fehlt“-Warnung), Validierung wie in der App. „Speichern“ schreibt die Datei im
 unten beschriebenen Format zurück (File-System-Access-API, sonst Download-Fallback).
 Der Header-Kommentar der Datei bleibt erhalten, wenn der Editor über einen lokalen
 Server läuft (`python3 -m http.server` im `page/`-Verzeichnis); über `file://` wird
@@ -34,8 +38,9 @@ CATEGORIES_DATA.push({
       forward: { prompt: "Was bedeutet dieses Zeichen?",
                  options: ["Zug", "Trupp", "Gruppe", "Staffel"], correctIndex: 1 },
       reverse: { prompt: "Welches Zeichen steht für diese Bedeutung?",
-                 text: "Trupp",              // Bedeutung = richtige Option
-                 options: ["Zug", "Trupp", "Gruppe", "Staffel"], correctIndex: 1 } },
+                 text: "Trupp",              // Bedeutung = richtige Vorwärtsoption (abgeleitet)
+                 options: ["bsp_zug", "groesse_trupp", "groesse_gruppe", "groesse_staffel"], // Zeichen-Dateinamen
+                 correctIndex: 1 } },        // richtige Option = sign der Frage
     { nr: "2-1",                              // Textfrage mit Rückrichtung
       forward: { prompt: "Was ist hier richtig?", text: "Fragetext",
                  options: ["falsch 1", "richtige Antwort", "falsch 2", "falsch 3"], correctIndex: 1 },
@@ -52,10 +57,16 @@ CATEGORIES_DATA.push({
   - `prompt` (Pflicht): Fragentitel dieser Richtung.
   - `text`: bei Textfragen der angezeigte Text (forward: Fragetext, reverse: Begriff/Information).
     Bei Zeichenfragen ist `text` im `forward`-Block unzulässig (das Zeichen ist die Frage),
-    im `reverse`-Block Pflicht und muss exakt der richtigen Option entsprechen (= Bedeutung).
+    im `reverse`-Block Pflicht; es ist abgeleitet und muss exakt der richtigen
+    Vorwärts-Option entsprechen (= Bedeutung).
   - `options`: genau 4 Strings; `correctIndex` (0–3) zeigt auf die richtige Option.
     Fehlt etwas oder liegt außerhalb, gibt es einen Validierungsfehler auf der Startseite.
     Ein separates `answer`-Feld gibt es nicht.
+  - Bei Zeichenfragen sind die `reverse.options` **Zeichen-Dateinamen** (ohne `.png`,
+    wie `sign`); das Quiz rendert jeden Button als Zeichenbild. Die Option an
+    `reverse.correctIndex` muss das `sign` der Frage sein. Hat ein Distraktor kein
+    Handbuch-Zeichen, bleibt sein Begriff als Text in der Option stehen (das Quiz
+    zeigt dann per Bild-Fehlschlag-Fallback einen Text-Button).
 - `sign` verweist auf `../signs/<name>.png`, `height` optional (Standard 100).
 - Ohne `reverse`-Block wird die Frage in beiden Modi vorwärts gestellt (früher:
   `"noReverse": true`), aus zwei Gründen:
@@ -68,5 +79,6 @@ CATEGORIES_DATA.push({
 - `modes`: Labels der beiden Modus-Radios. Pflicht, wenn die Kategorie `sign`-Fragen
   oder `reverse`-Blöcke hat; andernfalls wird der Umschalter ausgeblendet (z. B. Kap. 8/9).
 - Die App validiert: `prompt`/`options`/`correctIndex` je Block, `reverse.text` bei
-  Zeichenfragen = richtige Option, doppelte `nr`, fehlende `modes`.
+  Zeichenfragen = richtige Vorwärts-Option, richtige `reverse`-Option = `sign` der
+  Frage, doppelte `nr`, fehlende `modes`.
 - Vorteil gegenüber JSON/MD: lädt per Script-Tag — funktioniert auch über `file://` ohne Server.
