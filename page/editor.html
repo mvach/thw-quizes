@@ -8,7 +8,9 @@
   <style>
     .toolbar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: 1rem .5rem; }
     /* obere Toolbar (Kategorie/Speichern) bleibt beim Scrollen sichtbar */
-    .toolbar-top { position: sticky; top: 0; z-index: 10; background: #e8ecf2; padding: .5rem 0; margin-top: 0; }
+    .toolbar-top { position: sticky; top: 0; z-index: 10; background: #e8ecf2; padding: .5rem 0; margin-top: 0; flex-wrap: nowrap; }
+    .toolbar-top select { flex: 0 1 auto; min-width: 10rem; max-width: 26rem; overflow: hidden; text-overflow: ellipsis; }
+    .toolbar-top #btn-save { margin-left: auto; margin-right: 0; flex: none; }
     .q-card { background: #fff; border: 1px solid #dde3ee; border-radius: 8px; padding: .75rem; margin: 0 .5rem 2rem; }
     /* Vorwärts- und Rückwärts-Block nebeneinander; ohne reverse-Block bleibt die 2. Spalte leer */
     .q-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-items: start; }
@@ -18,7 +20,6 @@
     .q-head input[type=text] { padding: .25rem .4rem; border: 1px solid #ccd; border-radius: 4px; }
     .q-head input.nr { width: 5rem; }
     .q-head input.sign-name { width: 15rem; }
-    .q-head input.height { width: 4rem; }
     .sign-preview { height: 100px; min-width: 90px; background: repeating-conic-gradient(#f0f0f0 0% 25%, #fff 0% 50%) 50% / 16px 16px; border: 1px dashed #bbb; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
     .sign-preview img { max-height: 96px; max-width: 160px; object-fit: contain; }
     /* Zeichen der Vorwärtsfrage: zwischen Frage und Optionen (wie im Quiz) */
@@ -62,7 +63,6 @@
       <select id="cat-select"></select>
       <span id="dirty" class="badge-dirty hidden">ungespeicherte Änderungen</span>
       <button id="btn-save" class="btn btn-primary">Speichern</button>
-      <button id="btn-download" class="btn btn-secondary">Download</button>
     </div>
     <div id="cat-errors"></div>
     <div id="cat-meta" class="q-card"></div>

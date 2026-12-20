@@ -14,7 +14,8 @@ darunter die Optionen. Bei Zeichenfragen sind die Rückwärts-Optionen Zeichen-D
 hat ein Distraktor kein Zeichen, bleibt der Begriff als Text in der Option stehen
 (das Quiz zeigt dann einen Text-Button). Live-Vorschau beim Tippen des `sign`-Namens
 (inkl. „Bild fehlt“-Warnung), Validierung wie in der App. „Speichern“ schreibt die Datei im
-unten beschriebenen Format zurück (File-System-Access-API, sonst Download-Fallback).
+unten beschriebenen Format zurück (File-System-Access-API – Chrome/Edge;
+Firefox unterstützt das direkte Speichern nicht, der „Speichern“-Button ist dort ausgeblendet).
 Der Header-Kommentar der Datei bleibt erhalten, wenn der Editor über einen lokalen
 Server läuft (`python3 -m http.server` im `page/`-Verzeichnis); über `file://` wird
 ein Standard-Kopf erzeugt.

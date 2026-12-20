@@ -76,7 +76,8 @@ readonly, ergibt sich aus der richtigen Vorwärts-Option). Bei Zeichenfragen sin
 Rückwärts-Optionen Zeichen-Dateinamen (ohne `.png`) mit Live-Bild-Vorschau direkt daneben
 („–“ = leere Option); „Bild fehlt“-Warnung beim Tippen des `sign`-Namens, Validierung
 wie in der App. „Speichern“ schreibt die `kap<NR>.js` im kanonischen Format
-zurück (File-System-Access-API; ohne sie Download-Fallback). Über `file://` kann der
+zurück (File-System-Access-API – Chrome/Edge; Firefox unterstützt das direkte Speichern
+nicht, dort ist der „Speichern“-Button ausgeblendet). Über `file://` kann der
 Datei-Kommentarkopf nicht geladen werden und wird durch einen Standard-Kopf ersetzt –
 empfohlen: `python3 -m http.server` im `page/`-Verzeichnis.
 

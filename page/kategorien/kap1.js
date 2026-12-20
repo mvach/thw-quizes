@@ -1,8 +1,4 @@
-// Kategorie: 1. Grundzeichen (S. 11–13)
-// Die forward-Optionen sind kanonische Namen der 15 Grundzeichen und decken sich exakt
-// mit den reverse-Texten (Bedeutungen) der Zeichenfragen. Die reverse-Optionen sind
-// Zeichen-Dateinamen (signs/<name>.png) – im Modus "Bedeutung -> Zeichen" zeigt so
-// jeder Button ein Zeichen.
+// Kategorie: 1. Grundzeichen
 CATEGORIES_DATA.push({
   "id": "kap1",
   "name": "1. Grundzeichen",

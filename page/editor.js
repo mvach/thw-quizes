@@ -209,7 +209,7 @@
     // Anzeige des Zeichens der Vorwärtsfrage: zwischen Frage und Optionen (wie im Quiz)
     let signImgEl = null;
     if (q.sign) {
-      head.appendChild(el('label', { text: 'Zeichen (signs/<name>.png)' }));
+      head.appendChild(el('label', { text: 'Zeichen' }));
       const miss = el('span', { class: 'missing hidden', text: 'Bild fehlt!' });
       signImgEl = el('img', { alt: '' });
       function refreshPreview() {
@@ -219,26 +219,25 @@
       signImgEl.addEventListener('error', () => { if (q.sign) miss.classList.remove('hidden'); });
       signImgEl.addEventListener('load', () => miss.classList.add('hidden'));
       head.appendChild(textInput(q.sign, v => { q.sign = v; markDirty(); refreshPreview(); refreshCatErrors(); }, { class: 'sign-name', list: 'sign-list' }));
-      head.appendChild(el('label', { text: 'Höhe' }));
-      head.appendChild(textInput(q.height, v => { q.height = v === '' ? undefined : Number(v); markDirty(); }, { class: 'height' }));
       head.appendChild(miss);
       refreshPreview();
     }
+    // Checkbox invertiert: angehakt = NUR vorwärts (kein reverse-Block)
     const revCb = el('input', { type: 'checkbox' });
-    revCb.checked = !!q.reverse;
+    revCb.checked = !q.reverse;
     revCb.addEventListener('change', () => {
       if (revCb.checked) {
+        delete q.reverse;
+      } else {
         q.reverse = q.sign
           ? { prompt: 'Welches Zeichen steht für diese Bedeutung?', text: '', options: [q.sign, '', '', ''], correctIndex: 0 }
           : { prompt: 'Welcher Begriff passt dazu?', text: '', options: ['', '', '', ''], correctIndex: 0 };
         syncSignReverse(q);
-      } else {
-        delete q.reverse;
       }
       markDirty();
       card.replaceWith(questionCard(q, qi));
     });
-    head.appendChild(el('label', {}, revCb, ' Rückrichtung'));
+    head.appendChild(el('label', {}, revCb, ' ohne Rückfrage'));
     head.appendChild(el('button', { class: 'btn btn-secondary btn-mini', text: '↑', onclick: () => moveQuestion(qi, -1) }));
     head.appendChild(el('button', { class: 'btn btn-secondary btn-mini', text: '↓', onclick: () => moveQuestion(qi, 1) }));
     head.appendChild(el('button', { class: 'btn btn-secondary btn-mini', text: 'Löschen', onclick: () => { cat().questions.splice(qi, 1); markDirty(); renderQuestions(); } }));
@@ -452,7 +451,10 @@
   document.body.appendChild(dl);
 
   if (typeof showSaveFilePicker !== 'function') {
-    fsHint.textContent = 'Dieser Browser unterstuetzt direktes Speichern (File-System-Access-API) nicht – „Download" erzeugt die Datei; danach nach page/kategorien/ verschieben bzw. ersetzen.';
+    // Firefox u. a.: ohne File-System-Access-API ist kein direktes Speichern
+    // moeglich (der Download-Fallback entfiel mit dem Download-Button)
+    document.getElementById('btn-save').style.display = 'none';
+    fsHint.textContent = 'Dieser Browser unterstuetzt direktes Speichern (File-System-Access-API) nicht – bitte Chrome oder Edge verwenden.';
   }
 
   renderSelect();
@@ -470,7 +472,6 @@
     renderQuestions();
   });
   document.getElementById('btn-save').addEventListener('click', () => save(false));
-  document.getElementById('btn-download').addEventListener('click', () => save(true));
   document.getElementById('btn-add-sign').addEventListener('click', () => addQuestion('sign'));
   document.getElementById('btn-add-text').addEventListener('click', () => addQuestion('text'));
 
