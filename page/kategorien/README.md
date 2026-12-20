@@ -3,6 +3,18 @@
 Jede Datei (`kap1.js`, `kap2.js`, …) = eine Kategorie. Die Dateien werden in `../index.html`
 per `<script src>` in dieser Reihenfolge geladen (neu = Datei anlegen + Script-Tag ergänzen).
 
+## Bearbeiten mit Zeichen-Vorschau
+
+`../editor.html` zeigt jede Frage als Formular mit dem Zeichenbild daneben:
+Live-Vorschau beim Tippen des `sign`-Namens (inkl. „Bild fehlt“-Warnung), je Option
+das zugehörige Zeichenbild wie in der Rückrichtung im Quiz („–“ = Distraktor ohne
+Zeichenbild), Validierung wie in der App, und bei Zeichenfragen werden Optionen/
+richtige Antwort der Rückrichtung automatisch mit der Vorwärtsrichtung synchronisiert. „Speichern“ schreibt die Datei im
+unten beschriebenen Format zurück (File-System-Access-API, sonst Download-Fallback).
+Der Header-Kommentar der Datei bleibt erhalten, wenn der Editor über einen lokalen
+Server läuft (`python3 -m http.server` im `page/`-Verzeichnis); über `file://` wird
+ein Standard-Kopf erzeugt.
+
 ## Format
 
 Jede Frage besteht aus einem `forward`-Block und – optional – einem `reverse`-Block.

@@ -12,6 +12,7 @@ entstehen. Referenzprojekt: `FüUF26 – Taktische Zeichen Grundlagen` (dieses R
 | Extraktion/Scratch | `gen/` | Zwischenschritte: Text, Seitenrenders, Extraktionsskripte (git-ignored, lokal behalten!) |
 | Quiz-App (Core) | `page/` (app.js, index.html, style.css) | script-agnostisch – für ein neues Script unverändert übernehmbar |
 | Fragen-Daten | `page/kategorien/kap<NR>.js` | pro Kategorie eine Datei, Format: `page/kategorien/README.md` |
+| Fragen-Editor | `page/editor.html` | Fragen mit Zeichen-Vorschau bearbeiten, schreibt die kap-Dateien zurück |
 | Zeichenbilder | `page/signs/<name>.png` | aus dem PDF extrahiert |
 | Fortschritts-Tracking | `kategorien.md` (Repo-Root) | Kapitel des Scripts als Kategorien, Status TODO / IGNORED FOR NOW / DONE |
 
@@ -66,7 +67,19 @@ Gruppen-Präfix statt CamelCase):
 Format und Pflichtfelder: `page/kategorien/README.md` (forward/reverse-Blöcke, modes).
 Jede Frage besteht aus einem `forward`-Block und optional einem `reverse`-Block – beide
 gleich aufgebaut (`prompt`, `text`, `options`, `correctIndex`); der Quiz-Modus wählt nur
-noch den Block aus. Diese Regeln haben wir uns teuer erarbeitet:
+noch den Block aus.
+
+**Fragen-Editor** (`page/editor.html`): zeigt jede Frage als Formular mit dem Zeichenbild
+daneben – Live-Vorschau beim Tippen des `sign`-Namens, „Bild fehlt“-Warnung, je Option das
+zugehörige Zeichenbild wie in der Rückrichtung im Quiz („–“ = Distraktor ohne Zeichenbild,
+erscheint dort als Text-Button), Validierung
+wie in der App; bei Zeichenfragen werden Optionen/richtige Antwort der Rückrichtung
+automatisch synchronisiert. „Speichern“ schreibt die `kap<NR>.js` im kanonischen Format
+zurück (File-System-Access-API; ohne sie Download-Fallback). Über `file://` kann der
+Datei-Kommentarkopf nicht geladen werden und wird durch einen Standard-Kopf ersetzt –
+empfohlen: `python3 -m http.server` im `page/`-Verzeichnis.
+
+Diese Regeln haben wir uns teuer erarbeitet:
 
 1. **Kanonische Namen.** Jedes Zeichen/jeder Begriff bekommt genau einen verbindlichen
    Namen (z. B. `Stelle / Einrichtung`), und **alle** Vorkommen – als richtige Antwort
