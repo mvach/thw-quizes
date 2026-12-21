@@ -31,6 +31,7 @@ fi
 # Alles raus, dann frisch aus page/ synchronisieren (ohne Editor/Manifest/Markdowns)
 find "$WORK" -mindepth 1 -maxdepth 1 -not -name .git -exec rm -rf {} +
 rsync -a --delete \
+    --exclude='.git' \
     --exclude='editor.html' \
     --exclude='editor.js' \
     --exclude='signs-manifest.js' \
