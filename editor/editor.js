@@ -1,5 +1,5 @@
-/* Fragen-Editor (page/editor.html)
- * Laedt die Kategoriedateien (kategorien/*.js) per Script-Tag und zeigt jede
+/* Fragen-Editor (editor/editor.html)
+ * Laedt die Kategoriedateien (../page/kategorien/*.js) per Script-Tag und zeigt jede
  * Frage als Formular – mit Live-Vorschau des Zeichenbilds. "Speichern" schreibt
  * die kap<NR>.js im kanonischen Format zurueck:
  *   <Header-Kommentar der Datei> + CATEGORIES_DATA.push(<JSON, 2-Space-Indent>);\n
@@ -222,7 +222,7 @@
   function makeSignCard(name) {
     const meaning = meaningOf(name);
     const card = el('div', { class: 'sign-pick-card', title: name });
-    card.appendChild(el('img', { alt: name, src: `signs/${name}.png`, loading: 'lazy' }));
+    card.appendChild(el('img', { alt: name, src: `../page/signs/${name}.png`, loading: 'lazy' }));
     if (meaning) card.appendChild(el('div', { class: 'ans', text: meaning }));
     card.appendChild(el('div', { class: 'file', text: name }));
     card.dataset.q = `${name} ${meaning || ''}`.toLowerCase();
@@ -354,7 +354,7 @@
       const miss = el('span', { class: 'missing hidden', text: 'Bild fehlt!' });
       signImgEl = el('img', { alt: '' });
       function refreshPreview() {
-        signImgEl.src = q.sign ? `signs/${q.sign}.png` : '';
+        signImgEl.src = q.sign ? `../page/signs/${q.sign}.png` : '';
         if (!q.sign) miss.classList.add('hidden');
       }
       signImgEl.addEventListener('error', () => { if (q.sign) miss.classList.remove('hidden'); });
@@ -446,7 +446,7 @@
         function refreshPreview() {
           const s = inp.value.trim();
           if (s) {
-            optImg.src = `signs/${s}.png`;
+            optImg.src = `../page/signs/${s}.png`;
             optImg.classList.remove('hidden');
             optNone.classList.add('hidden');
           } else {
@@ -534,13 +534,13 @@
   async function fetchHeader(id) {
     if (id in headers) return headers[id];
     try {
-      const r = await fetch(`kategorien/${id}.js`);
+      const r = await fetch(`../page/kategorien/${id}.js`);
       const t = await r.text();
       const i = t.indexOf('CATEGORIES_DATA.push(');
       headers[id] = i >= 0 ? t.slice(0, i) : '';
     } catch (e) {
       headers[id] = null; // file:// blockiert fetch
-      fsHint.textContent += (fsHint.textContent ? ' ' : '') + 'Hinweis: Der Datei-Kommentarkopf konnte nicht geladen werden (file://) – beim Speichern wird ein Standard-Kopf erzeugt. Empfohlen: python3 -m http.server im page/-Verzeichnis.';
+      fsHint.textContent += (fsHint.textContent ? ' ' : '') + 'Hinweis: Der Datei-Kommentarkopf konnte nicht geladen werden (file://) – beim Speichern wird ein Standard-Kopf erzeugt. Empfohlen: python3 -m http.server im Repo-Root (Editor: /editor/editor.html).';
     }
     return headers[id];
   }

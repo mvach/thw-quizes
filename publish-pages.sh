@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Aktualisiert den gh-pages-Branch mit dem aktuellen Inhalt von page/ und pusht ihn.
 #
-# Veroeffentlicht wird NUR die Quiz-App:
-#   - ohne editor.html / editor.js (internes Werkzeug)
-#   - ohne signs-manifest.js (nur fuer den Editor)
-#   - ohne alle Markdowns (README.md in page/ und kategorien/ wird gefiltert)
+# Veroeffentlicht wird NUR die Quiz-App aus page/:
+#   - ohne signs-manifest.js (nur fuer den Fragen-Editor in editor/)
+#   - ohne alle Markdowns (kategorien/README.md wird gefiltert)
+# Der Editor selbst liegt in editor/ neben page/ und wird nie synchronisiert.
 # Die oeffentliche README kommt aus README.public.md (Repo-Root).
 #
 # Aufruf:  ./publish-pages.sh ["eigene Commit-Nachricht"]
@@ -28,12 +28,10 @@ else
     git -C "$WORK" switch --orphan "$BRANCH"
 fi
 
-# Alles raus, dann frisch aus page/ synchronisieren (ohne Editor/Manifest/Markdowns)
+# Alles raus, dann frisch aus page/ synchronisieren (ohne Manifest/Markdowns)
 find "$WORK" -mindepth 1 -maxdepth 1 -not -name .git -exec rm -rf {} +
 rsync -a --delete \
     --exclude='.git' \
-    --exclude='editor.html' \
-    --exclude='editor.js' \
     --exclude='signs-manifest.js' \
     --exclude='README.md' \
     page/ "$WORK"/

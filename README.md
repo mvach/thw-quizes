@@ -7,18 +7,24 @@ Alle Zeichenbilder wurden direkt aus dem PDF extrahiert (gerendert und zugeschni
 siehe `gen/` – lokal, nicht im Repo). Die App ist komplett statisch (HTML/CSS/JS),
 keine Build-Schritte, kein Backend.
 
-## Inhalt (`page/`)
+## Inhalt
+
+**`page/`** – die Quiz-App (wird 1:1 als GitHub Page veröffentlicht):
 
 - `index.html`, `style.css`, `app.js` – die Quiz-App
 - `kategorien/*.js` – die Fragen pro Kategorie, pro Datei eine Kategorie (per `<script>` geladen,
   dadurch auch über `file://` ohne Server nutzbar; Format siehe `kategorien/README.md`)
 - `signs/*.png` – die aus dem PDF extrahierten Zeichenbilder
-- `editor.html`, `editor.js` – Zeichen-Editor (internes Werkzeug)
 - 11 Kategorien (Kapitel inkl. Unterkapitel 2.1/2.2 des Handbuchs), 223 Fragen
 - Quiz-Setup auf der Startseite: Kategorien per Checkbox wählen (alle vorbelegt),
   Anzahl Fragen angeben (leer = alle) – gestellt werden zufällig gezogene Fragen aus
   den gewählten Kategorien, die Richtung (**Zeichen → Bedeutung** oder
   **Bedeutung → Zeichen**) wird pro Frage zufällig bestimmt
+
+**`editor/`** – Fragen-Editor (internes Werkzeug, liegt neben `page/`):
+
+- `editor.html`, `editor.js` – Fragen bearbeiten, schreibt die kap-Dateien zurück;
+  lädt Kategorien, Zeichen und Manifest per `../page/…`
 
 ## Release-Status
 
@@ -34,26 +40,21 @@ python3 -m http.server 8000
 # → http://localhost:8000
 ```
 
-## Als GitHub Page veröffentlichen
-
-Variante A – eigenes User-Repository (automatisch ohne weitere Einstellungen):
+Für den Fragen-Editor den Server aus dem Repo-Root starten (`../page/`-Pfade):
 
 ```bash
-git remote add origin https://github.com/<DEIN-USERNAME>/<DEIN-USERNAME>.github.io.git
-# page/ in das Repo-Root legen oder Pages auf /page konfigurieren
+python3 -m http.server 8000
+# App:  http://localhost:8000/page/
+# Editor: http://localhost:8000/editor/editor.html
 ```
 
-Variante B – normales Repository:
+## Als GitHub Page veröffentlichen
 
-1. Repo auf GitHub anlegen (z. B. `taktische-zeichen-quiz`), lokal pushen:
-   ```bash
-   git remote add origin https://github.com/<DEIN-USERNAME>/taktische-zeichen-quiz.git
-   git push -u origin main
-   ```
-2. GitHub → Repo → **Settings → Pages** → Source: `main` + `/ (root)`
-   (damit `page/` erreichbar ist, Inhalt von `page/` in den Repo-Root kopieren
-   oder Source auf `/page` stellen)
-3. URL: `https://<DEIN-USERNAME>.github.io/taktische-zeichen-quiz/`
+`./publish-pages.sh` synchronisiert `page/` in den `gh-pages`-Branch
+(ohne Editor, `signs-manifest.js` und Markdowns) und pusht ihn.
+Einmalig auf GitHub aktivieren: **Settings → Pages** → Source: Branch `gh-pages`, `/ (root)`.
+Der `main` (mit Anleitung, intent und kategorien-Tracking) wird nie gepusht.
+URL: `https://mvach.github.io/thw-quizes/`
 
 ## Hinweis
 

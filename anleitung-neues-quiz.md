@@ -12,7 +12,7 @@ entstehen. Referenzprojekt: `FüUF26 – Taktische Zeichen Grundlagen` (dieses R
 | Extraktion/Scratch | `gen/` | Zwischenschritte: Text, Seitenrenders, Extraktionsskripte (git-ignored, lokal behalten!) |
 | Quiz-App (Core) | `page/` (app.js, index.html, style.css) | script-agnostisch – für ein neues Script unverändert übernehmbar |
 | Fragen-Daten | `page/kategorien/kap<NR>.js` | pro Kategorie eine Datei, Format: `page/kategorien/README.md` |
-| Fragen-Editor | `page/editor.html` | Fragen bearbeiten, schreibt die kap-Dateien zurück; Zeichen-Sidebar mit Klick-Übernahme |
+| Fragen-Editor | `editor/editor.html` (neben `page/`) | Fragen bearbeiten, schreibt die kap-Dateien zurück; Zeichen-Sidebar mit Klick-Übernahme |
 | Zeichen-Manifest | `page/signs-manifest.js` | generiert (`gen/build_sign_manifest.py`): alle Zeichen in `page/signs/` für die Editor-Sidebar |
 | Zeichenbilder | `page/signs/<name>.png` | aus dem PDF extrahiert |
 | Fortschritts-Tracking | `kategorien.md` (Repo-Root) | Kapitel des Scripts als Kategorien, Status TODO / IGNORED FOR NOW / DONE |
@@ -72,7 +72,7 @@ Jede Frage besteht aus einem `forward`-Block und optional einem `reverse`-Block 
 gleich aufgebaut (`prompt`, `text`, `options`, `correctIndex`); der Quiz-Modus wählt nur
 noch den Block aus.
 
-**Fragen-Editor** (`page/editor.html`): zeigt jede Frage als Formular im gleichen Aufbau
+**Fragen-Editor** (`editor/editor.html`, liegt neben `page/` und lädt Daten/Zeichen per `../page/…`): zeigt jede Frage als Formular im gleichen Aufbau
 wie im Quiz – Vorwärtsblock mit dem Zeichen zwischen Fragentitel und Optionen,
 Rückwärtsblock mit dem angezeigten Begriff zwischen Titel und Optionen (bei Zeichenfragen
 readonly, ergibt sich aus der richtigen Vorwärts-Option). Bei Zeichenfragen sind die
@@ -89,7 +89,7 @@ möglich. Beide Spalten scrollen unabhängig voneinander. „Speichern“ schrei
 zurück (File-System-Access-API – Chrome/Edge; Firefox unterstützt das direkte Speichern
 nicht, dort ist der „Speichern“-Button ausgeblendet). Über `file://` kann der
 Datei-Kommentarkopf nicht geladen werden und wird durch einen Standard-Kopf ersetzt –
-empfohlen: `python3 -m http.server` im `page/`-Verzeichnis.
+empfohlen: `python3 -m http.server` im Repo-Root (Editor: `/editor/editor.html`).
 
 Diese Regeln haben wir uns teuer erarbeitet:
 
