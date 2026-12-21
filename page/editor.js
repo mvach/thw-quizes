@@ -8,6 +8,13 @@
  * API (showSaveFilePicker); ohne sie gibt es den Download-Fallback.
  * Validierung wie in app.js, je Block. Reine Funktionen hängen an
  * globalThis.EDITOR_LIB (fuer den Test).
+ *
+ * Rechte Spalte ("Sidebar"): Zeichen-Vorschau aus signs-manifest.js (alle
+ * Zeichen, Bedeutungen aus den Fragen). Klick-Workflow: Option/Feld im Editor
+ * anklicken (wird als Ziel markiert), dann Zeichen in der Sidebar anklicken ->
+ * bei Zeichen-Feldern der Dateiname, sonst die bekannte Bedeutung wird ins
+ * Ziel-Feld eingesetzt (per input-Event, damit Modell/Vorschau mitziehen);
+ * Freitext-Eingabe bleibt daneben voll moeglich.
  */
 (function () {
   'use strict';
@@ -141,6 +148,93 @@
   function markDirty() { dirty = true; dirtyEl.classList.remove('hidden'); }
   function markClean() { dirty = false; dirtyEl.classList.add('hidden'); }
 
+  // ---------- Zeichen-Sidebar + Klick-Workflow ----------
+
+  const previewGrid = document.getElementById('preview-grid');
+  const previewFilter = document.getElementById('preview-filter');
+  const pickStatus = document.getElementById('pick-status');
+  const PICK_HINT = 'Feld im Editor anklicken, dann hier ein Zeichen anklicken – der Dateiname (bzw. die Bedeutung) wird eingesetzt. Freitext bleibt möglich.';
+  let pickTarget = null; // { input, kind: 'sign'|'text', label }
+
+  function registerPick(input, kind, label) {
+    input.addEventListener('focus', () => {
+      if (pickTarget && pickTarget.input !== input) pickTarget.input.classList.remove('pick-target');
+      pickTarget = { input, kind, label };
+      input.classList.add('pick-target');
+      pickStatus.textContent = `Ziel: ${label} – jetzt Zeichen anklicken (fügt ${kind === 'sign' ? 'Dateinamen' : 'Bedeutung'} ein).`;
+    });
+  }
+
+  function clearPickTarget() {
+    if (pickTarget) pickTarget.input.classList.remove('pick-target');
+    pickTarget = null;
+    pickStatus.textContent = PICK_HINT;
+  }
+
+  // Bedeutung eines Zeichens = richtige Vorwärtsoption der Frage, die es nutzt
+  function meaningOf(sign) {
+    for (const c of cats) {
+      for (const q of c.questions) {
+        if (q.sign === sign && q.forward && Array.isArray(q.forward.options)) {
+          const a = q.forward.options[q.forward.correctIndex];
+          if (a) return a;
+        }
+      }
+    }
+    return null;
+  }
+
+  function insertFromSign(sign, card) {
+    if (!pickTarget || !pickTarget.input.isConnected) { clearPickTarget(); return; }
+    const value = pickTarget.kind === 'sign' ? sign : (meaningOf(sign) || sign);
+    const inp = pickTarget.input;
+    inp.value = value;
+    inp.dispatchEvent(new Event('input', { bubbles: true })); // Modell + Vorschau aktualisieren
+    inp.focus();
+    card.classList.add('just-picked');
+    setTimeout(() => card.classList.remove('just-picked'), 400);
+  }
+
+  // Sidebar: alle Zeichen aus dem Manifest (Fallback: aus den Fragen), mit
+  // Bedeutung, wenn eine Frage das Zeichen nutzt. Karten sind klickbar.
+  function buildPreview() {
+    let names = (typeof SIGNS_MANIFEST !== 'undefined' && Array.isArray(SIGNS_MANIFEST)) ? SIGNS_MANIFEST.slice() : null;
+    if (!names) {
+      names = [];
+      cats.forEach(c => c.questions.forEach(q => { if (q.sign) names.push(q.sign); }));
+    }
+    previewGrid.innerHTML = '';
+    const seen = new Set();
+    names.forEach(name => {
+      if (seen.has(name)) return;
+      seen.add(name);
+      const meaning = meaningOf(name);
+      const card = el('div', { class: 'sign-pick-card', title: name });
+      card.appendChild(el('img', { alt: name, src: `signs/${name}.png`, loading: 'lazy' }));
+      if (meaning) card.appendChild(el('div', { class: 'ans', text: meaning }));
+      card.appendChild(el('div', { class: 'file', text: name }));
+      card.dataset.q = `${name} ${meaning || ''}`.toLowerCase();
+      card.addEventListener('click', () => insertFromSign(name, card));
+      previewGrid.appendChild(card);
+    });
+  }
+
+  previewFilter.addEventListener('input', () => {
+    const f = previewFilter.value.trim().toLowerCase();
+    let visible = 0;
+    previewGrid.querySelectorAll('.sign-pick-card').forEach(card => {
+      const show = !f || (card.dataset.q || '').includes(f);
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    let empty = previewGrid.querySelector('.preview-empty');
+    if (!visible && !empty) {
+      previewGrid.appendChild(el('div', { class: 'preview-empty', text: 'Kein Zeichen gefunden.' }));
+    } else if (visible && empty) {
+      empty.remove();
+    }
+  });
+
   // Bei Zeichenfragen ist reverse.text (der angezeigte Begriff) abgeleitet:
   // Bedeutung = richtige Vorwärtsoption. Die reverse-Optionen sind Zeichen-Dateinamen
   // (unabhaengig von den Vorwärts-Optionen); die richtige davon ist das Zeichen der Frage.
@@ -182,6 +276,7 @@
   }
 
   function renderQuestions() {
+    clearPickTarget(); // Ziel-Felder werden mit neu gerendert
     listEl.innerHTML = '';
     cat().questions.forEach((q, qi) => listEl.appendChild(questionCard(q, qi)));
     refreshCatErrors();
@@ -218,7 +313,9 @@
       }
       signImgEl.addEventListener('error', () => { if (q.sign) miss.classList.remove('hidden'); });
       signImgEl.addEventListener('load', () => miss.classList.add('hidden'));
-      head.appendChild(textInput(q.sign, v => { q.sign = v; markDirty(); refreshPreview(); refreshCatErrors(); }, { class: 'sign-name', list: 'sign-list' }));
+      const signInp = textInput(q.sign, v => { q.sign = v; markDirty(); refreshPreview(); refreshCatErrors(); }, { class: 'sign-name' });
+      registerPick(signInp, 'sign', `${q.nr || 'Frage'} · Zeichen`);
+      head.appendChild(signInp);
       head.appendChild(miss);
       refreshPreview();
     }
@@ -297,7 +394,8 @@
         const inp = textInput(o, v => {
           b.options[oi] = v;
           markDirty(); refreshErrs(); refreshPreview();
-        }, { list: 'sign-list' });
+        });
+        registerPick(inp, 'sign', `${q.nr || 'Frage'} · Rückrichtung · Option ${oi + 1}`);
         row.appendChild(inp);
         function refreshPreview() {
           const s = inp.value.trim();
@@ -328,11 +426,13 @@
         radio.checked = b.correctIndex === oi;
         row.appendChild(radio);
         row.appendChild(el('div', { class: 'opt-sign-box opt-spacer' }));
-        row.appendChild(textInput(o, v => {
+        const inp = textInput(o, v => {
           b.options[oi] = v;
           if (q.sign) syncSignReverse(q);
           markDirty(); refreshErrs(); refreshDerived();
-        }));
+        });
+        registerPick(inp, 'text', `${q.nr || 'Frage'} · ${which === 'forward' ? 'Vorwärts' : 'Rückrichtung'} · Option ${oi + 1}`);
+        row.appendChild(inp);
         radio.addEventListener('change', () => {
           b.correctIndex = oi;
           if (q.sign) syncSignReverse(q);
@@ -443,12 +543,8 @@
 
   // ---------- Init ----------
 
-  // Dataliste aller bekannten Zeichen (aus den geladenen Fragen)
-  const dl = el('datalist', { id: 'sign-list' });
-  const names = new Set();
-  cats.forEach(c => c.questions.forEach(q => { if (q.sign) names.add(q.sign); }));
-  names.forEach(n => dl.appendChild(el('option', { value: n })));
-  document.body.appendChild(dl);
+  buildPreview();
+  clearPickTarget();
 
   if (typeof showSaveFilePicker !== 'function') {
     // Firefox u. a.: ohne File-System-Access-API ist kein direktes Speichern
@@ -458,6 +554,20 @@
   }
 
   renderSelect();
+
+  // Kategorie aus Query-Parameter wiederherstellen (?cat=<id>, z. B. editor.html?cat=kap21;
+  // auch numerischer Index moeglich). Nach Reload landet man so in der letzten Kategorie.
+  if (typeof location !== 'undefined' && location.search) {
+    const p = new URLSearchParams(location.search).get('cat');
+    if (p !== null && p !== '') {
+      const byId = cats.findIndex(c => c.id === p);
+      const byIdx = /^\d+$/.test(p) ? Number(p) : -1;
+      if (byId >= 0) cur = byId;
+      else if (byIdx >= 0 && byIdx < cats.length) cur = byIdx;
+      sel.value = String(cur);
+    }
+  }
+
   renderMeta();
   renderQuestions();
 
@@ -467,6 +577,10 @@
       return;
     }
     cur = Number(sel.value);
+    // URL aktuell halten, damit ein Reload in derselben Kategorie landet
+    if (typeof history !== 'undefined' && history.replaceState) {
+      try { history.replaceState(null, '', '?cat=' + cats[cur].id); } catch (e) { /* file://-Protokoll o. a.. */ }
+    }
     markClean();
     renderMeta();
     renderQuestions();

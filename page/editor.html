@@ -6,6 +6,21 @@
   <title>THW Taktische Zeichen – Fragen-Editor</title>
   <link rel="stylesheet" href="style.css">
   <style>
+    /* Zweispalter: Editor links, Zeichen-Vorschau rechts – jede Spalte
+       scrollt vertikal unabhängig (Header bleibt fixiert oben). */
+    html, body { height: 100%; }
+    body { overflow: hidden; }
+    header { flex: none; padding: .7rem 1rem; }
+    main.ed-split { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 21rem; }
+    .ed-pane { overflow-y: auto; min-height: 0; padding-bottom: 2rem; }
+    .preview-pane { overflow-y: auto; min-height: 0; background: #edf1f8; border-left: 1px solid #c9d3e4; }
+    @media (max-width: 1100px) {
+      html, body { height: auto; }
+      body { overflow: auto; }
+      main.ed-split { grid-template-columns: 1fr; overflow: visible; }
+      .ed-pane, .preview-pane { overflow: visible; min-height: 0; }
+      .preview-pane { border-left: none; border-top: 1px solid #c9d3e4; }
+    }
     .toolbar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: 1rem .5rem; }
     /* obere Toolbar (Kategorie/Speichern) bleibt beim Scrollen sichtbar */
     .toolbar-top { position: sticky; top: 0; z-index: 10; background: #e8ecf2; padding: .5rem 0; margin-top: 0; flex-wrap: nowrap; }
@@ -49,29 +64,54 @@
     .badge-dirty { color: #b8860b; font-weight: 600; }
     .btn-mini { padding: .15rem .5rem; font-size: .85rem; }
     .backlink { margin: 1rem .5rem; display: inline-block; }
+    /* Ziel-Feld des Klick-Workflows (Option/Feld anklicken, dann Zeichen klicken) */
+    .pick-target { outline: 2px solid var(--thw-blue, #005293); outline-offset: 1px; }
+    /* Zeichen-Sidebar */
+    .preview-head { position: sticky; top: 0; z-index: 5; background: #edf1f8; padding: .6rem .6rem .5rem; border-bottom: 1px solid #dde3ee; }
+    .preview-head h2 { font-size: 1rem; margin: 0 0 .4rem; }
+    .preview-head input[type=text] { width: 100%; padding: .3rem .5rem; border: 1px solid #ccd; border-radius: 4px; box-sizing: border-box; }
+    .pick-status { font-size: .75rem; color: #555; margin-top: .4rem; line-height: 1.35; }
+    .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .5rem; padding: .6rem; }
+    .sign-pick-card { background: #fff; border: 1px solid #dde3ee; border-radius: 6px; padding: .4rem; text-align: center; cursor: pointer; transition: border-color .1s, background .1s; }
+    .sign-pick-card:hover { border-color: var(--thw-blue, #005293); background: var(--thw-blue-light, #e8eef7); }
+    .sign-pick-card img { max-width: 100%; max-height: 72px; object-fit: contain; }
+    .sign-pick-card .ans { font-size: .72rem; color: #333; margin-top: .15rem; }
+    .sign-pick-card .file { font-size: .66rem; color: #777; font-family: monospace; word-break: break-all; margin-top: .15rem; }
+    .sign-pick-card.just-picked { outline: 2px solid var(--color-correct, #4CAF50); outline-offset: 1px; }
+    .preview-empty { grid-column: 1 / -1; color: #777; font-size: .85rem; padding: .5rem; }
   </style>
 </head>
 <body>
   <header>
     <h1>Fragen-Editor</h1>
-    <p class="subtitle">Kategoriedateien bearbeiten – mit Zeichenbildern neben den Fragen</p>
+    <p class="subtitle">Kategoriedateien bearbeiten – Zeichen-Vorschau rechts, unabhängig scrollbar</p>
   </header>
-  <main>
-    <a class="backlink" href="index.html">&larr; Zurück zum Quiz</a>
-    <div class="toolbar toolbar-top">
-      <label for="cat-select">Kategorie:</label>
-      <select id="cat-select"></select>
-      <span id="dirty" class="badge-dirty hidden">ungespeicherte Änderungen</span>
-      <button id="btn-save" class="btn btn-primary">Speichern</button>
+  <main class="ed-split">
+    <div id="editor-pane" class="ed-pane">
+      <a class="backlink" href="index.html">&larr; Zurück zum Quiz</a>
+      <div class="toolbar toolbar-top">
+        <label for="cat-select">Kategorie:</label>
+        <select id="cat-select"></select>
+        <span id="dirty" class="badge-dirty hidden">ungespeicherte Änderungen</span>
+        <button id="btn-save" class="btn btn-primary">Speichern</button>
+      </div>
+      <div id="cat-errors"></div>
+      <div id="cat-meta" class="q-card"></div>
+      <div id="questions"></div>
+      <div class="toolbar">
+        <button id="btn-add-sign" class="btn btn-secondary">+ Zeichenfrage</button>
+        <button id="btn-add-text" class="btn btn-secondary">+ Textfrage</button>
+      </div>
+      <p class="hint" id="fs-hint"></p>
     </div>
-    <div id="cat-errors"></div>
-    <div id="cat-meta" class="q-card"></div>
-    <div id="questions"></div>
-    <div class="toolbar">
-      <button id="btn-add-sign" class="btn btn-secondary">+ Zeichenfrage</button>
-      <button id="btn-add-text" class="btn btn-secondary">+ Textfrage</button>
-    </div>
-    <p class="hint" id="fs-hint"></p>
+    <aside id="preview-pane" class="preview-pane">
+      <div class="preview-head">
+        <h2>Zeichen</h2>
+        <input type="text" id="preview-filter" placeholder="Filter (Bedeutung oder Dateiname)&hellip;">
+        <div id="pick-status" class="pick-status"></div>
+      </div>
+      <div id="preview-grid" class="preview-grid"></div>
+    </aside>
   </main>
   <script>window.CATEGORIES_DATA = [];</script>
   <script src="kategorien/kap1.js"></script>
@@ -85,6 +125,7 @@
   <script src="kategorien/kap7.js"></script>
   <script src="kategorien/kap8.js"></script>
   <script src="kategorien/kap9.js"></script>
+  <script src="signs-manifest.js"></script>
   <script src="editor.js"></script>
 </body>
 </html>

@@ -12,7 +12,8 @@ entstehen. Referenzprojekt: `FüUF26 – Taktische Zeichen Grundlagen` (dieses R
 | Extraktion/Scratch | `gen/` | Zwischenschritte: Text, Seitenrenders, Extraktionsskripte (git-ignored, lokal behalten!) |
 | Quiz-App (Core) | `page/` (app.js, index.html, style.css) | script-agnostisch – für ein neues Script unverändert übernehmbar |
 | Fragen-Daten | `page/kategorien/kap<NR>.js` | pro Kategorie eine Datei, Format: `page/kategorien/README.md` |
-| Fragen-Editor | `page/editor.html` | Fragen mit Zeichen-Vorschau bearbeiten, schreibt die kap-Dateien zurück |
+| Fragen-Editor | `page/editor.html` | Fragen bearbeiten, schreibt die kap-Dateien zurück; Zeichen-Sidebar mit Klick-Übernahme |
+| Zeichen-Manifest | `page/signs-manifest.js` | generiert (`gen/build_sign_manifest.py`): alle Zeichen in `page/signs/` für die Editor-Sidebar |
 | Zeichenbilder | `page/signs/<name>.png` | aus dem PDF extrahiert |
 | Fortschritts-Tracking | `kategorien.md` (Repo-Root) | Kapitel des Scripts als Kategorien, Status TODO / IGNORED FOR NOW / DONE |
 
@@ -39,6 +40,8 @@ Bewährte Technik (Referenz: `gen/extract_todo_signs.py`, `gen/extract_abb5_9.py
    Weißraum trimmen, etwas Padding (≈18 px).
 4. Eingebettete Bilder (Rastergrafiken im PDF, `gen/pdf_images/`) direkt ausschneiden.
 5. Ziel: `page/signs/<name>.png`. Der Dateiname ohne `.png` ist die ID im Fragen-Daten.
+6. Danach `gen/build_sign_manifest.py` ausführen – es erzeugt `page/signs-manifest.js`
+   (Liste aller Zeichen), damit neue Zeichen sofort in der Editor-Sidebar auftauchen.
 
 **Zeichen aus Abbildungen (nicht aus Tabellen)** — Layout-Dump statt Tabellenzeile:
 
@@ -75,7 +78,12 @@ Rückwärtsblock mit dem angezeigten Begriff zwischen Titel und Optionen (bei Ze
 readonly, ergibt sich aus der richtigen Vorwärts-Option). Bei Zeichenfragen sind die
 Rückwärts-Optionen Zeichen-Dateinamen (ohne `.png`) mit Live-Bild-Vorschau direkt daneben
 („–“ = leere Option); „Bild fehlt“-Warnung beim Tippen des `sign`-Namens, Validierung
-wie in der App. „Speichern“ schreibt die `kap<NR>.js` im kanonischen Format
+wie in der App. Rechte Spalte: **Zeichen-Sidebar** mit allen Zeichen aus `signs/`
+(Bedeutung aus der Frage, die das Zeichen nutzt), Filter und **Klick-Übernahme** –
+Optionsfeld bzw. `sign`-Feld im Editor anklicken (wird blau markiert), dann Zeichen in
+der Sidebar anklicken: bei Zeichen-Feldern (Rückwärts-Optionen, `sign`) wird der
+Dateiname eingesetzt, bei Bedeutungs-Optionen die bekannte Bedeutung; Freitext bleibt
+möglich. Beide Spalten scrollen unabhängig voneinander. „Speichern“ schreibt die `kap<NR>.js` im kanonischen Format
 zurück (File-System-Access-API – Chrome/Edge; Firefox unterstützt das direkte Speichern
 nicht, dort ist der „Speichern“-Button ausgeblendet). Über `file://` kann der
 Datei-Kommentarkopf nicht geladen werden und wird durch einen Standard-Kopf ersetzt –
