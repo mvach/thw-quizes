@@ -30,7 +30,7 @@
   'use strict';
 
   // Standard-Anzahl Fragen eines Quiz (leeres Feld = alle verfuegbaren)
-  const DEFAULT_QUESTION_COUNT = 20;
+  const DEFAULT_QUESTION_COUNT = 30;
 
   function img(name, height = 100) {
     return `<img src="signs/${name}.png" alt="" style="height:${height}px;width:auto;">`;
