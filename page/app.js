@@ -2,8 +2,8 @@
  * Fragen liegen als JS-Dateien in kategorien/*.js (pro Kategorie eine Datei, per <script> geladen –
  * funktioniert damit auch ueber file:// ohne Server). Jede Datei pusht ein Objekt auf CATEGORIES_DATA:
  *   CATEGORIES_DATA.push({
- *     id: "kap2", name: "2. ...", icon: "...", page: 14,
- *     modes:   { forward: "Zeichen → Bedeutung", reverse: "Bedeutung → Zeichen" },   // Radio-Labels; Pflicht bei Zeichen-/reverse-Fragen
+ *     id: "kap2", nr: "2.1", name: "...", icon: "...", page: 14,
+ *     modes:   { forward: "Zeichen → Bedeutung", reverse: "Bedeutung → Zeichen" },   // Labels der beiden Richtungen; Pflicht bei Zeichen-/reverse-Fragen
  *     questions: [
  *       { nr: "2.1-1", sign: "groesse_trupp", height: 100,          // sign = Dateiname in signs/
  *         forward: { prompt: "Was bedeutet dieses Zeichen?", options: ["...","...","...","..."], correctIndex: 1 },
@@ -18,15 +18,19 @@
  *   });
  * forward und reverse sind symmetrische Bloecke: jeder enthaelt prompt, text
  * (bei forward von Zeichenfragen entfaellt text – das Zeichen ist die Frage),
- * options und correctIndex. Der Modus waehlt nur noch den Block aus.
+ * options und correctIndex. Die Quiz-Richtung wird pro Frage zufaellig gewaehlt
+ * (Fragen ohne reverse-Block immer vorwaerts).
  * Bei Zeichenfragen sind die reverse-Optionen Zeichen-Dateinamen (ohne .png);
  * fehlt das Bild (Legacy-Begriff ohne Zeichen), rendert die App einen Text-Button.
+ * Quiz-Ablauf: Startseite = Kategorien per Checkbox anwaehlen + Anzahl Fragen
+ * angeben; gestellt werden zufaellig gezogene Fragen aus den gewaehlten
+ * Kategorien, Richtung vorwaerts/rueckwaerts zufaellig.
  */
 (function () {
   'use strict';
 
-  // All questions of the selected category are used, in random order
-  const QUESTIONS_PER_QUIZ = Infinity;
+  // Standard-Anzahl Fragen eines Quiz (leeres Feld = alle verfuegbaren)
+  const DEFAULT_QUESTION_COUNT = 10;
 
   function img(name, height = 100) {
     return `<img src="signs/${name}.png" alt="" style="height:${height}px;width:auto;">`;
@@ -129,7 +133,7 @@
     sortedCategories = [...CATEGORIES].sort((a, b) => compareChapterNr(a, b) || (a.page || 999) - (b.page || 999));
   }
 
-  let currentCategory = null;
+  let currentQuiz = null;   // { categories: [...], count: n } – Konfiguration des laufenden Quiz
   let currentQuestions = [];
   let currentIndex = 0;
   let score = 0;
@@ -142,7 +146,11 @@
     results: document.getElementById('screen-results'),
   };
 
+  const quizSetup = document.getElementById('quiz-setup');
   const categoryList = document.getElementById('category-list');
+  const questionCountInput = document.getElementById('question-count');
+  const countHint = document.getElementById('count-hint');
+  const btnStart = document.getElementById('btn-start');
   const quizCounter = document.getElementById('quiz-counter');
   const progressFill = document.getElementById('progress-fill');
   const scoreEl = document.getElementById('score');
@@ -160,38 +168,58 @@
     screens[name].classList.add('active');
   }
 
-  // ---- Home: render categories sorted by PDF page ----
-  function renderCategories() {
-    categoryList.innerHTML = '';
-    sortedCategories.forEach(cat => {
-      const card = document.createElement('div');
-      card.className = 'category-card';
-      card.innerHTML = `
-        <h3>${cat.name}</h3>
-        <p class="count">${cat.questions.length} Fragen</p>
-      `;
-      card.addEventListener('click', () => startQuiz(cat));
-      categoryList.appendChild(card);
+  // ---- Home: Quiz-Setup – Kategorien per Checkbox, Anzahl Fragen ----
+  function selectedCategories() {
+    return sortedCategories.filter(cat => {
+      const cb = categoryList.querySelector(`input[data-cat="${cat.id}"]`);
+      return cb && cb.checked;
     });
   }
 
-  // ---- Quiz flow ----
-  // Modus-Umschalter: Labels aus der Kategorie (oder Defaults), ausgeblendet,
-  // wenn keine Frage den Modus beeinflusst (weder Zeichen noch reverse).
-  function updateModeToggle(category) {
-    const modes = category.modes || {};
-    document.getElementById('mode-label-forward').textContent = modes.forward || '';
-    document.getElementById('mode-label-reverse').textContent = modes.reverse || '';
-    const relevant = (category.questions || []).some(q => q.sign || q.reverse);
-    document.querySelector('.quiz-mode-toggle').classList.toggle('hidden', !relevant);
+  function availableQuestionCount() {
+    return selectedCategories().reduce((n, cat) => n + (cat.questions || []).length, 0);
   }
 
-  function startQuiz(category) {
-    currentCategory = category;
-    updateModeToggle(category);
-    // Shuffle and pick questions
-    const shuffled = [...category.questions].sort(() => Math.random() - 0.5);
-    currentQuestions = shuffled.slice(0, Math.min(QUESTIONS_PER_QUIZ, shuffled.length));
+  function refreshSetupState() {
+    const available = availableQuestionCount();
+    countHint.textContent = `${available} Fragen verfügbar`;
+    btnStart.disabled = available === 0;
+  }
+
+  function renderCategories() {
+    categoryList.innerHTML = '';
+    sortedCategories.forEach(cat => {
+      const label = document.createElement('label');
+      label.className = 'cat-check';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = true;
+      cb.dataset.cat = cat.id;
+      cb.addEventListener('change', refreshSetupState);
+      label.appendChild(cb);
+      label.appendChild(document.createTextNode(` ${cat.name} (${(cat.questions || []).length} Fragen)`));
+      categoryList.appendChild(label);
+    });
+    questionCountInput.value = Math.min(DEFAULT_QUESTION_COUNT, availableQuestionCount()) || '';
+    refreshSetupState();
+    quizSetup.classList.remove('hidden');
+  }
+
+  // ---- Quiz flow ----
+  function startQuiz(quiz) {
+    currentQuiz = quiz;
+    // Pool: alle Fragen der gewaehlten Kategorien, gemischt, auf die gewuenschte
+    // Anzahl begrenzt. Richtung (vorwaerts/rueckwaerts) wird pro Frage zufaellig
+    // bestimmt; Fragen ohne reverse-Block sind immer vorwaerts.
+    const pool = [];
+    quiz.categories.forEach(cat => (cat.questions || []).forEach(q => pool.push({ cat, q })));
+    const shuffled = pool.sort(() => Math.random() - 0.5);
+    const count = Math.min(quiz.count, shuffled.length);
+    currentQuestions = shuffled.slice(0, count).map(({ cat, q }) => ({
+      cat,
+      q,
+      reverse: !!q.reverse && Math.random() < 0.5,
+    }));
     currentIndex = 0;
     score = 0;
     scoreEl.textContent = '0';
@@ -199,25 +227,19 @@
     renderQuestion();
   }
 
-  function getMode() {
-    const checked = document.querySelector('input[name="mode"]:checked');
-    return checked ? checked.value : 'sign2meaning';
-  }
-
-  // Effektiver Block: Im Modus "Bedeutung -> Zeichen" stellt der reverse-Block
-  // die Rueckrichtung; Fragen ohne reverse-Block gelten in beiden Modi vorwaerts.
-  function effectiveBlock(q, mode) {
-    return (mode === 'meaning2sign' && q.reverse) ? q.reverse : q.forward;
+  function startQuizFromSetup() {
+    const categories = selectedCategories();
+    const available = availableQuestionCount();
+    if (!categories.length || available === 0) return;
+    const raw = parseInt(questionCountInput.value, 10);
+    const count = (Number.isInteger(raw) && raw > 0) ? Math.min(raw, available) : available;
+    startQuiz({ categories, count });
   }
 
   function renderQuestion() {
     answered = false;
-    const q = currentQuestions[currentIndex];
-    const mode = getMode();
-    const eff = effectiveBlock(q, mode);
-    // reverse nur, wenn die Frage einen reverse-Block hat; Fragen ohne
-    // Block werden auch im Modus "Bedeutung -> Zeichen" vorwaerts gestellt.
-    const rev = eff !== q.forward;
+    const { q, reverse } = currentQuestions[currentIndex];
+    const eff = reverse ? q.reverse : q.forward;
 
     // Progress (mit eindeutiger Fragenummer, z. B. 2.1-3)
     quizCounter.textContent = `Frage ${q.nr} · ${currentIndex + 1}/${currentQuestions.length}`;
@@ -228,7 +250,7 @@
 
     // Display: vorwaerts zeigt bei Zeichenfragen das Zeichen, sonst den
     // Fragetext; reverse zeigt immer den text des reverse-Blocks.
-    if (!rev && q.sign) {
+    if (!reverse && q.sign) {
       questionDisplay.innerHTML = q.sign;
     } else {
       questionDisplay.innerHTML = `<div class="text-question">${escapeHtml(eff.text)}</div>`;
@@ -249,7 +271,7 @@
       // Modus "Bedeutung -> Zeichen": Optionswert = Zeichen-Dateiname in signs/,
       // Button zeigt das Bild direkt. Fehlt das Bild (Legacy-Begriff ohne Zeichen),
       // faellt der Button auf Text zurueck.
-      if (rev && q.sign) {
+      if (reverse && q.sign) {
         const im = document.createElement('img');
         im.src = `signs/${opt}.png`;
         im.alt = '';
@@ -339,17 +361,9 @@
   // ---- Event listeners ----
   btnNext.addEventListener('click', nextQuestion);
   btnBack.addEventListener('click', () => { showScreen('home'); });
-  btnRetry.addEventListener('click', () => { if (currentCategory) startQuiz(currentCategory); });
+  btnRetry.addEventListener('click', () => { if (currentQuiz) startQuiz(currentQuiz); });
   btnHome.addEventListener('click', () => { showScreen('home'); });
-
-  // Re-render question when mode changes
-  document.querySelectorAll('input[name="mode"]').forEach(radio => {
-    radio.addEventListener('change', () => {
-      if (screens.quiz.classList.contains('active') && currentQuestions.length > 0 && !answered) {
-        renderQuestion();
-      }
-    });
-  });
+  btnStart.addEventListener('click', startQuizFromSetup);
 
   // Init: Kategorien vorbereiten und Startseite rendern
   const loadingEl = document.getElementById('loading');

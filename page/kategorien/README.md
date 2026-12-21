@@ -24,7 +24,7 @@ ein Standard-Kopf erzeugt.
 
 Jede Frage besteht aus einem `forward`-Block und – optional – einem `reverse`-Block.
 Beide Blöcke sind gleich aufgebaut (vollsymmetrisch): `prompt`, `text`, `options`, `correctIndex`.
-Der Quiz-Modus wählt nur noch den Block aus.
+Die Quiz-Richtung (vorwärts/rückwärts) wird pro Frage zufällig gewählt.
 
 ```js
 // Kategorie: 2.1 Informationen außerhalb des Zeichens (S. 14–22)
@@ -73,7 +73,7 @@ CATEGORIES_DATA.push({
     Handbuch-Zeichen, bleibt sein Begriff als Text in der Option stehen (das Quiz
     zeigt dann per Bild-Fehlschlag-Fallback einen Text-Button).
 - `sign` verweist auf `../signs/<name>.png`, `height` optional (Standard 100).
-- Ohne `reverse`-Block wird die Frage in beiden Modi vorwärts gestellt (früher:
+- Ohne `reverse`-Block wird die Frage immer vorwärts gestellt (früher:
   `"noReverse": true`), aus zwei Gründen:
   - das Zeichen enthält Text (z. B. Herkunfts-/Namens-Label wie „A-STADT“, „WEST“) –
     in der Rückrichtung würde das Bild der richtigen Option die Antwort verraten, oder
@@ -81,7 +81,7 @@ CATEGORIES_DATA.push({
     jede Option ein Bild, sonst mischen sich Bild- und Text-Buttons; vorwärts sind
     Optionen reiner Text).
   Zeichen ohne Text (z. B. reine Formationszeichen wie `bsp_trupp`) bleiben umkehrbar.
-- `modes`: Labels der beiden Modus-Radios. Pflicht, wenn die Kategorie `sign`-Fragen
+- `modes`: Labels der beiden Richtungen (Anzeige im Editor). Pflicht, wenn die Kategorie `sign`-Fragen
   oder `reverse`-Blöcke hat; andernfalls wird der Umschalter ausgeblendet (z. B. Kap. 8/9).
 - Die App validiert: `prompt`/`options`/`correctIndex` je Block, `reverse.text` bei
   Zeichenfragen = richtige Vorwärts-Option, richtige `reverse`-Option = `sign` der

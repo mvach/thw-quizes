@@ -15,7 +15,10 @@ keine Build-Schritte, kein Backend.
 - `signs/*.png` – die aus dem PDF extrahierten Zeichenbilder
 - `editor.html`, `editor.js` – Zeichen-Editor (internes Werkzeug)
 - 11 Kategorien (Kapitel inkl. Unterkapitel 2.1/2.2 des Handbuchs), 223 Fragen
-- Zwei Modi pro Kategorie: **Zeichen → Bedeutung** und **Bedeutung → Zeichen**
+- Quiz-Setup auf der Startseite: Kategorien per Checkbox wählen (alle vorbelegt),
+  Anzahl Fragen angeben (leer = alle) – gestellt werden zufällig gezogene Fragen aus
+  den gewählten Kategorien, die Richtung (**Zeichen → Bedeutung** oder
+  **Bedeutung → Zeichen**) wird pro Frage zufällig bestimmt
 
 ## Release-Status
 
