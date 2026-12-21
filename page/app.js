@@ -171,6 +171,7 @@
         <p class="count">${cat.questions.length} Fragen</p>
       `;
       card.addEventListener('click', () => startQuiz(cat));
+      categoryList.appendChild(card);
     });
   }
 
