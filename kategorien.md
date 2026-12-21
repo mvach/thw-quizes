@@ -10,7 +10,11 @@ Ordne die Fragen den Kategorien zu
 ### 2.2 Informationen innerhalb des Zeichens (S. 22–47)
 teilweise abgedeckt:
 - 2.2.1 Organisationszugehörigkeit/Farbgebung (S. 22–28): Tab. 4 Farbgebung der Organisationen abgedeckt (Fragen 2.2-1..2.2-7, Zeichen farbe_*.png aus Abb.-10-Formation + Tab.-4-Swatchfarben erzeugt, Label entfernt)
-- 2.2.2 Fachaufgabendarstellung (S. 29–47) ⬜ teilweise (nur wenige THW-Abkürzungen)
+- 2.2.2 Fachaufgabendarstellung (S. 29–47) ⬜ teilweise:
+  - Tab. 5 „Darstellung Fachaufgaben" (S. 29–32) abgedeckt (Fragen 2.2-8..2.2-47, 40 Zeichen fa_*.png aus der Tabellen-Darstellungsspalte extrahiert, vorwärts + rückwärts; Lotsen-Zeichen enthält Buchstabe „L" wie THW-Abkürzungszeichen, daher trotzdem umkehrbar)
+  - Tab. 6 „Aufgabendarstellung der Einheiten/Teileinheiten im THW" (S. 34–36) abgedeckt (Fragen 2.2-48..2.2-78, Textfragen mit beiden Richtungen: Fachaufgabe → Abkürzung und Abkürzung → Fachaufgabe, Distraktoren aus derselben Verwechsel-Familie; inhaltlich überschneiden sich die Rückrichtungen mit den älteren Abkürzungsfragen 2.2-127..2.2-159; kanonische Schreibweisen der Tab. 6 dafür in bestehenden Fragen vereinheitlicht: SEEBA/SEEWA mit Bindestrichen, „Wasserschaden/Pumpen" ohne Leerzeichen)
+  - Tab. 7 „Abkürzungen für bestimmte Funktionen im THW" (S. 38–40) abgedeckt (Fragen 2.2-79..2.2-106, Textfragen mit beiden Richtungen: Funktion → Abkürzung und Abkürzung → Funktion, Distraktoren aus derselben Tabelle; PDF-Typo „Ortbeauftragte/r" zu „Ortsbeauftragte/r" kanonisiert)
+  - offen: Beispiele Abb. 17/18/20 (S. 29/32–33/34)
 
 ## IGNORED FOR NOW
 
