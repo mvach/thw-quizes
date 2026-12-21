@@ -1,4 +1,4 @@
-// Kategorie: 2.1 Informationen außerhalb des Zeichens (S. 14–22)
+// Kategorie: 2.1 Informationen außerhalb des Zeichens
 CATEGORIES_DATA.push({
   "id": "kap21",
   "name": "2.1 Informationen außerhalb des Zeichens",
@@ -26,9 +26,9 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Trupp",
         "options": [
-          "bsp_zug",
+          "groesse_vbd1",
           "groesse_trupp",
-          "groesse_gruppe",
+          "vs_gemeinde",
           "groesse_staffel"
         ],
         "correctIndex": 1
@@ -51,8 +51,8 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Staffel",
         "options": [
-          "bsp_zug",
-          "bsp_trupp",
+          "groesse_vbd2",
+          "vs_kreis",
           "groesse_staffel",
           "groesse_gruppe"
         ],
@@ -77,9 +77,9 @@ CATEGORIES_DATA.push({
         "text": "Gruppe",
         "options": [
           "groesse_gruppe",
-          "bsp_zug",
-          "bsp_trupp",
-          "groesse_vbd1"
+          "groesse_zug",
+          "groesse_trupp",
+          "vs_kreis"
         ],
         "correctIndex": 0
       }
@@ -92,7 +92,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Zug",
           "Trupp",
-          "Verband Stufe II",
+          "Verband Stufe III",
           "Gruppe"
         ],
         "correctIndex": 0
@@ -102,8 +102,8 @@ CATEGORIES_DATA.push({
         "text": "Zug",
         "options": [
           "groesse_zug",
-          "bsp_trupp",
-          "groesse_vbd2",
+          "groesse_vbd3",
+          "vs_bezirk",
           "groesse_gruppe"
         ],
         "correctIndex": 0
@@ -118,7 +118,7 @@ CATEGORIES_DATA.push({
           "Gruppe",
           "Verband Stufe I",
           "Zug",
-          "Verband Stufe II"
+          "Trupp"
         ],
         "correctIndex": 1
       },
@@ -128,7 +128,7 @@ CATEGORIES_DATA.push({
         "options": [
           "groesse_gruppe",
           "groesse_vbd1",
-          "bsp_zug",
+          "groesse_trupp",
           "groesse_vbd2"
         ],
         "correctIndex": 1
@@ -142,8 +142,8 @@ CATEGORIES_DATA.push({
         "options": [
           "Verband Stufe II",
           "Zug",
-          "Verband Stufe III",
-          "Verband Stufe I"
+          "Gruppe",
+          "Staffel"
         ],
         "correctIndex": 0
       },
@@ -152,9 +152,9 @@ CATEGORIES_DATA.push({
         "text": "Verband Stufe II",
         "options": [
           "groesse_vbd2",
-          "bsp_zug",
-          "groesse_vbd3",
-          "groesse_vbd1"
+          "groesse_staffel",
+          "groesse_gruppe",
+          "groesse_zug"
         ],
         "correctIndex": 0
       }
@@ -165,10 +165,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Verband Stufe II",
+          "Bezirk",
           "Verband Stufe III",
           "Zug",
-          "Verband Stufe I"
+          "Staffel"
         ],
         "correctIndex": 1
       },
@@ -176,10 +176,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Verband Stufe III",
         "options": [
-          "groesse_vbd2",
+          "groesse_zug",
           "groesse_vbd3",
           "bsp_zug",
-          "groesse_vbd1"
+          "vs_bezirk"
         ],
         "correctIndex": 1
       }
@@ -246,24 +246,13 @@ CATEGORIES_DATA.push({
           "Fünf"
         ],
         "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welcher Begriff passt dazu?",
-        "text": "Drei",
-        "options": [
-          "Verbandsstufen",
-          "Größenordnungen",
-          "Verwaltungsstufen",
-          "Teile der Stärkeangabe"
-        ],
-        "correctIndex": 0
       }
     },
     {
       "nr": "2.1-13",
       "forward": {
         "prompt": "Was ist hier richtig?",
-        "text": "In wie viele Teile wird die Stärke einer Einheit/Teileinheit angegeben?",
+        "text": "In wie vielen Teile wird die Stärke einer Einheit/Teileinheit angegeben?",
         "options": [
           "Fünf Teile",
           "Zwei Teile (Führung und Mannschaft)",
@@ -321,17 +310,6 @@ CATEGORIES_DATA.push({
           "Sie wird als „0“ geschrieben"
         ],
         "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welcher Begriff passt dazu?",
-        "text": "Sie wird gesprochen, aber nicht geschrieben",
-        "options": [
-          "Die Null in der Stärkeangabe",
-          "Die letzte Zahl der Stärkeangabe",
-          "Der Schrägstrich",
-          "Die Gesamtstärke"
-        ],
-        "correctIndex": 0
       }
     },
     {
@@ -348,13 +326,13 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welcher Begriff passt dazu?",
+        "prompt": "Wo nennt die Stärkeangabe folgende Personen?",
         "text": "Verbandsführer/innen, Zugführer/innen, Sachgebietsleiter/innen, Ärzte/Ärztinnen",
         "options": [
-          "1. Zahl der Stärkeangabe: Einheitsführer/innen",
-          "2. Zahl der Stärkeangabe: Unterführer/innen",
-          "3. Zahl der Stärkeangabe: Mannschaft",
-          "Die Gesamtstärke"
+          "1. Zahl der Stärkeangabe",
+          "2. Zahl der Stärkeangabe",
+          "3. Zahl der Stärkeangabe",
+          "4. Zahl der Stärkeangabe"
         ],
         "correctIndex": 0
       }
@@ -373,13 +351,13 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welcher Begriff passt dazu?",
+        "prompt": "Wo nennt die Stärkeangabe folgende Personen?",
         "text": "Zugtruppführer/in, Gruppenführer/in, Staffelführer/in, Truppführer/in",
         "options": [
-          "1. Zahl der Stärkeangabe: Einheitsführer/innen",
-          "2. Zahl der Stärkeangabe: Unterführer/innen",
-          "3. Zahl der Stärkeangabe: Mannschaft",
-          "Die Gesamtstärke"
+          "1. Zahl der Stärkeangabe",
+          "2. Zahl der Stärkeangabe",
+          "3. Zahl der Stärkeangabe",
+          "4. Zahl der Stärkeangabe"
         ],
         "correctIndex": 1
       }
@@ -398,13 +376,13 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Welcher Begriff passt dazu?",
+        "prompt": "Wo nennt die Stärkeangabe folgende Personen?",
         "text": "Helfer/in, Truppführer/in unselbstständiger FW-Trupps, Truppmänner",
         "options": [
-          "1. Zahl der Stärkeangabe: Einheitsführer/innen",
-          "2. Zahl der Stärkeangabe: Unterführer/innen",
-          "3. Zahl der Stärkeangabe: Mannschaft",
-          "Die Gesamtstärke"
+          "1. Zahl der Stärkeangabe",
+          "2. Zahl der Stärkeangabe",
+          "3. Zahl der Stärkeangabe",
+          "4. Zahl der Stärkeangabe"
         ],
         "correctIndex": 2
       }
@@ -440,7 +418,7 @@ CATEGORIES_DATA.push({
         "prompt": "Was ist hier richtig?",
         "text": "Welche Verwaltungsstufen gibt es?",
         "options": [
-          "A, B, C, D, E",
+          "Bezirk, Bundesland/Freistaat, Bundesrepublik Deutschland, Europäische Union",
           "Gemeinde/kreisangehörige Stadt, (Land-)Kreis/kreisfreie Stadt, Bezirk, Bundesland/Freistaat, Bundesrepublik Deutschland, Europäische Union",
           "Trupp, Staffel, Gruppe, Zug, Verband Stufe I–III",
           "Ortsverband, Regionalstelle, Landesverband, Bund"
@@ -546,17 +524,6 @@ CATEGORIES_DATA.push({
           "Endpunkt einer Bewegung"
         ],
         "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Bewegung in zwei Richtungen",
-        "options": [
-          "zwei_richtungen",
-          "sammeln",
-          "ausgangspunkt",
-          "endpunkt"
-        ],
-        "correctIndex": 0
       }
     },
     {
@@ -577,8 +544,8 @@ CATEGORIES_DATA.push({
         "text": "Sammeln",
         "options": [
           "sammeln",
-          "richtung",
-          "measure",
+          "stelle",
+          "endpunkt",
           "hazard"
         ],
         "correctIndex": 0
@@ -596,17 +563,6 @@ CATEGORIES_DATA.push({
           "Über dem Taktischen Zeichen"
         ],
         "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welcher Begriff passt dazu?",
-        "text": "Unter dem Taktischen Zeichen",
-        "options": [
-          "Herkunft und Name",
-          "Größenordnung",
-          "Organisationszugehörigkeit",
-          "Fachaufgabe"
-        ],
-        "correctIndex": 0
       }
     },
     {
@@ -883,7 +839,7 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
           "Gruppe aus A-STADT",
-          "Stelle aus A-STADT",
+          "Stelle in A-STADT",
           "Trupp aus A-STADT",
           "landgebundenes Fahrzeug aus A-STADT"
         ],
@@ -910,10 +866,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Führungsstelle namens WEST",
-          "Stelle namens WEST",
+          "Führungsstelle WEST",
+          "Stelle WEST",
           "Gebäude namens WEST",
-          "landgebundenes Fahrzeug namens WEST"
+          "Gebiet namens WEST"
         ],
         "correctIndex": 1
       }
@@ -924,8 +880,8 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Stelle aus A-DORF",
-          "Gruppe aus A-DORF",
+          "Stelle in A-DORF",
+          "Gruppe in A-DORF",
           "Trupp aus A-DORF",
           "landgebundenes Fahrzeug aus A-DORF"
         ],
@@ -939,9 +895,9 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
           "Gebäude HALLE A",
-          "Stelle namens HALLE A",
-          "Führungsstelle namens HALLE A",
-          "landgebundenes Fahrzeug namens HALLE A"
+          "Stelle in HALLE A",
+          "Führungsstelle in HALLE A",
+          "Taktische Formation namens HALLE A"
         ],
         "correctIndex": 0
       }
@@ -952,7 +908,7 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Trupp namens Hund",
+          "Trupp mit Hund",
           "Person namens Hund",
           "Tier - Hund",
           "Stelle namens Hund"
@@ -981,8 +937,8 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
           "Person bewegt sich von Deich-km 13 aus",
-          "Gruppe bewegt sich von Deich-km 13 aus",
-          "Tier bewegt sich von Deich-km 13 aus",
+          "Person bewegt sich zu Deich-km 13",
+          "Person bewegt sich zum Deich in 13km Entfernung",
           "Fahrzeug bewegt sich von Deich-km 13 aus"
         ],
         "correctIndex": 0
@@ -1008,9 +964,9 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Person wurde zum VETERINÄR gebracht",
-          "Tier wurde zum VETERINÄR gebracht",
-          "Fahrzeug wurde zum VETERINÄR gebracht",
+          "Gefahr breitet sich zum VETERINÄR aus",
+          "Tier wird zum VETERINÄR gebracht",
+          "Fahrzeug wird zum VETERINÄR gebracht",
           "Tier bewegt sich vom VETERINÄR weg"
         ],
         "correctIndex": 1

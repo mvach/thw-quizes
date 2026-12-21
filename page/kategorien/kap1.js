@@ -18,7 +18,7 @@ CATEGORIES_DATA.push({
           "Person",
           "Taktische Formation (Einheit/Teileinheit)",
           "Landgebundenes Fahrzeug",
-          "Stelle / Einrichtung"
+          "Führungseinheit"
         ],
         "correctIndex": 1
       },
@@ -104,7 +104,7 @@ CATEGORIES_DATA.push({
           "water_vehicle",
           "land_vehicle",
           "hazard",
-          "building"
+          "formation"
         ],
         "correctIndex": 1
       }
