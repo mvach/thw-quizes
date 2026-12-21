@@ -78,8 +78,10 @@ Rückwärtsblock mit dem angezeigten Begriff zwischen Titel und Optionen (bei Ze
 readonly, ergibt sich aus der richtigen Vorwärts-Option). Bei Zeichenfragen sind die
 Rückwärts-Optionen Zeichen-Dateinamen (ohne `.png`) mit Live-Bild-Vorschau direkt daneben
 („–“ = leere Option); „Bild fehlt“-Warnung beim Tippen des `sign`-Namens, Validierung
-wie in der App. Rechte Spalte: **Zeichen-Sidebar** mit allen Zeichen aus `signs/`
-(Bedeutung aus der Frage, die das Zeichen nutzt), Filter und **Klick-Übernahme** –
+wie in der App. Rechte Spalte: **Zeichen-Sidebar** – nach Kategorien gruppiert
+(Sortierung wie `vorschau.html`, nach PDF-Seite; genutzte Zeichen je Kategorie,
+ungenutzte Manifest-Zeichen in einer Gruppe am Ende), mit Filter und
+**Klick-Übernahme** –
 Optionsfeld bzw. `sign`-Feld im Editor anklicken (wird blau markiert), dann Zeichen in
 der Sidebar anklicken: bei Zeichen-Feldern (Rückwärts-Optionen, `sign`) wird der
 Dateiname eingesetzt, bei Bedeutungs-Optionen die bekannte Bedeutung; Freitext bleibt

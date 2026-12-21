@@ -150,7 +150,7 @@
 
   // ---------- Zeichen-Sidebar + Klick-Workflow ----------
 
-  const previewGrid = document.getElementById('preview-grid');
+  const previewList = document.getElementById('preview-list');
   const previewFilter = document.getElementById('preview-filter');
   const pickStatus = document.getElementById('pick-status');
   const PICK_HINT = 'Feld im Editor anklicken, dann hier ein Zeichen anklicken – der Dateiname (bzw. die Bedeutung) wird eingesetzt. Freitext bleibt möglich.';
@@ -195,41 +195,64 @@
     setTimeout(() => card.classList.remove('just-picked'), 400);
   }
 
-  // Sidebar: alle Zeichen aus dem Manifest (Fallback: aus den Fragen), mit
-  // Bedeutung, wenn eine Frage das Zeichen nutzt. Karten sind klickbar.
+  // Zeichenkarte fuer die Sidebar: Bild, Bedeutung (wenn bekannt), Dateiname;
+  // Klick fuegt den Wert ins Ziel-Feld ein (siehe insertFromSign).
+  function makeSignCard(name) {
+    const meaning = meaningOf(name);
+    const card = el('div', { class: 'sign-pick-card', title: name });
+    card.appendChild(el('img', { alt: name, src: `signs/${name}.png`, loading: 'lazy' }));
+    if (meaning) card.appendChild(el('div', { class: 'ans', text: meaning }));
+    card.appendChild(el('div', { class: 'file', text: name }));
+    card.dataset.q = `${name} ${meaning || ''}`.toLowerCase();
+    card.addEventListener('click', () => insertFromSign(name, card));
+    return card;
+  }
+
+  // Sidebar: wie vorschau.html nach Kategorien gruppiert (Sortierung nach
+  // PDF-Seite), darin die in den Fragen genutzten Zeichen; Manifest-Zeichen
+  // ohne Frage landen in einer eigenen Gruppe am Ende.
   function buildPreview() {
-    let names = (typeof SIGNS_MANIFEST !== 'undefined' && Array.isArray(SIGNS_MANIFEST)) ? SIGNS_MANIFEST.slice() : null;
-    if (!names) {
-      names = [];
-      cats.forEach(c => c.questions.forEach(q => { if (q.sign) names.push(q.sign); }));
-    }
-    previewGrid.innerHTML = '';
-    const seen = new Set();
-    names.forEach(name => {
-      if (seen.has(name)) return;
-      seen.add(name);
-      const meaning = meaningOf(name);
-      const card = el('div', { class: 'sign-pick-card', title: name });
-      card.appendChild(el('img', { alt: name, src: `signs/${name}.png`, loading: 'lazy' }));
-      if (meaning) card.appendChild(el('div', { class: 'ans', text: meaning }));
-      card.appendChild(el('div', { class: 'file', text: name }));
-      card.dataset.q = `${name} ${meaning || ''}`.toLowerCase();
-      card.addEventListener('click', () => insertFromSign(name, card));
-      previewGrid.appendChild(card);
+    previewList.innerHTML = '';
+    const manifest = (typeof SIGNS_MANIFEST !== 'undefined' && Array.isArray(SIGNS_MANIFEST)) ? SIGNS_MANIFEST.slice() : null;
+    const groups = [];
+    const used = new Set();
+    cats.slice().sort((a, b) => (a.page || 999) - (b.page || 999)).forEach(c => {
+      const names = [];
+      const seen = new Set();
+      (c.questions || []).forEach(q => {
+        if (q.sign && !seen.has(q.sign)) { seen.add(q.sign); names.push(q.sign); }
+      });
+      if (names.length) {
+        groups.push({ name: c.name, names });
+        names.forEach(n => used.add(n));
+      }
+    });
+    const rest = (manifest || [...used]).filter(n => !used.has(n));
+    if (rest.length) groups.push({ name: 'Nicht in Fragen verwendet', names: rest });
+    groups.forEach(g => {
+      const sec = el('div', { class: 'preview-group' });
+      sec.appendChild(el('h3', {}, g.name + ' ', el('span', { class: 'count', text: `(${g.names.length})` })));
+      const grid = el('div', { class: 'preview-cards' });
+      g.names.forEach(n => grid.appendChild(makeSignCard(n)));
+      sec.appendChild(grid);
+      previewList.appendChild(sec);
     });
   }
 
   previewFilter.addEventListener('input', () => {
     const f = previewFilter.value.trim().toLowerCase();
     let visible = 0;
-    previewGrid.querySelectorAll('.sign-pick-card').forEach(card => {
+    previewList.querySelectorAll('.sign-pick-card').forEach(card => {
       const show = !f || (card.dataset.q || '').includes(f);
       card.classList.toggle('hidden', !show);
       if (show) visible++;
     });
-    let empty = previewGrid.querySelector('.preview-empty');
+    previewList.querySelectorAll('.preview-group').forEach(g => {
+      g.classList.toggle('hidden', !g.querySelector('.sign-pick-card:not(.hidden)'));
+    });
+    let empty = previewList.querySelector('.preview-empty');
     if (!visible && !empty) {
-      previewGrid.appendChild(el('div', { class: 'preview-empty', text: 'Kein Zeichen gefunden.' }));
+      previewList.appendChild(el('div', { class: 'preview-empty', text: 'Kein Zeichen gefunden.' }));
     } else if (visible && empty) {
       empty.remove();
     }
