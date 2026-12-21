@@ -57,11 +57,29 @@ Bewährte Technik (Referenz: `gen/extract_todo_signs.py`, `gen/extract_abb5_9.py
 - Ohne Bildansicht prüfbar: erwartete Inhaltsgröße aus den PDF-Vektordaten (pt × 400/72)
   gegen die getrimmte PNG vergleichen — weicht sie ab, ist der Crop falsch.
 
+**Zeichen aus Tabellen mit farbigen Zellhintergründen** (Referenz: `gen/extract_fachaufgaben.py`,
+Tab. 5 „Darstellung Fachaufgaben"):
+
+- Sind die Tabellenzellen eingefärbt (z. B. blau-zebra im Zeilenwechsel) und läuft über
+  der ersten Zeile je Seite eine farbige Kopflinie, dürfen Zeichnungen **nicht** über
+  Zeilen-Mittelpunkte der Tabelle zugeordnet werden — die Zuordnung reißt Kopflinie,
+  Zellstreifen und Nachbar-Zellen in den Crop (Symbole ragen optisch nicht über die
+  Zelle hinaus, auch wenn die Zeichnungs-BBoxes es suggerieren).
+- Stattdessen den Crop exakt auf die Zelle begrenzen: Zellgrenzen aus den (weißen)
+  Trennlinien der Zeichenspalte ableiten (`get_drawings`: Strichfarbe weiß, Höhe > 10 pt,
+  je Zeile ein Segment) und die ganze Zelle rendern. Der Hintergrund ist dann pro Zelle
+  einheitlich, und die Eckfarben-Transparenz greift sauber.
+- Ohne Bildansicht prüfbar: ASCII-Render — die PDF-Region mit Farbklassen ausgeben
+  (`gen/ascii_render.py`, erkennt Zellhintergrund/Kopflinien), die fertigen PNGs über
+  den Alpha-Kanal (`gen/preview_fachaufgaben.py`); Hintergrundreste und Crop-Fehler
+  fallen sofort auf.
+
 **Namenskonventionen für Zeichen-IDs** (kleingeschrieben, Umlaute ausgeschrieben,
 Gruppen-Präfix statt CamelCase):
 
 - `fz_*` Fahrzeuge, `tk_*` Telekommunikation, `g_*` Gefahren, `bau_*` Bauarten,
-  `groesse_*` Größenordnungen, `grenze_*` Grenzen, `thw_*` THW-spezifisch
+  `groesse_*` Größenordnungen, `grenze_*` Grenzen, `thw_*` THW-spezifisch,
+  `fa_*` Fachaufgaben(-Symbole)
 - Umlaute: `ue/oe/ae/ss` (z. B. `fz_wechselbruecke`), keine Umlaut-/Sonderzeichen in Dateinamen
 - Einprägsame, sprechende Namen – die IDs stehen in Debug-Ansicht und Fehlertexten
 
@@ -130,6 +148,25 @@ Diese Regeln haben wir uns teuer erarbeitet:
    Block einen Titel hat.
 7. **Fragennummer** `nr`: Kapitelpräfix + laufende Nr. (`1-1`, `2.1-3`), eindeutig pro
    Kategorie.
+8. **Abkürzungs-Tabellen** (Darstellung = Abkürzung statt Symbol, Referenz: Tab. 6
+   „Aufgabendarstellung THW" und Tab. 7 „Funktionen im THW" in kap22.js): Textfragen in
+   **beide Richtungen** – forward „Welche Abkürzung verwendet das THW für diese
+   <Fachaufgabe/Funktion>?" (Begriff ohne Präfix, z. B. `Bergung`), reverse „Was bedeutet
+   diese <Fachaufgaben/Funktionen>-Abkürzung?" (Begriff = nackte Abkürzung, z. B. `B`).
+   Distraktoren sind echte Abkürzungen derselben Tabelle in Verwechsel-Familien
+   (z. B. B/BrB/SB/Sp, AB/BA-Buchstabentausch, OB/stv. OB/OJB); die Rückrichtung nutzt
+   die zugehörigen Begriffe derselben Familie. Existiert die Gegenrichtung schon als
+   eigene Frage, vorher entscheiden: reverse-Block ergänzen (doppelt der Fakt) oder
+   alte Frage entfernen – nicht beides unkoordiniert.
+9. **Nachträgliches Einfügen in eine bestehende Kategorie** (damit die Reihenfolge der
+   Script-Seiten erhalten bleibt): Folgefragen per Skript in **einem** Regex-Durchlauf
+   um N hochzählen (`"nr": "…-N"`, sonst doppelte Vergabe), einfügen vor der eindeutigen
+   Marke der nun ersten verschobenen Frage, danach auf doppelte `nr` validieren. Dabei
+   die Begriffe der neuen Tabelle vorher gegen bestehende Fragen greppen und
+   Schreibweisen vereinheitlichen (Regel 1) – Quell-PDFs nutzen in verschiedenen
+   Tabellen gern abweichende Schreibweisen und enthalten Typos (z. B.
+   „Ortbeauftragte/r" → kanonisch „Ortsbeauftragte/r"); alle Vorkommen auf die
+   kanonische Form bringen.
 
 ## Schritt 4 – In die App einbinden
 
@@ -146,17 +183,21 @@ Diese Regeln haben wir uns teuer erarbeitet:
 1. **Startseite:** die Validierungsbox zeigt fehlerhafte Kategorien/Zeilen an – muss leer sein.
    Geprüft wird u. a.: 4 Optionen, gültiger `correctIndex`, doppelte `nr`, fehlende
    `modes` und pro Block `prompt`/`options`/`correctIndex`.
-2. **Debug-Modus** (Button auf der Kategorie-Karte): Frage in Script-Reihenfolge mit
+2. **CLI-Vorabcheck ohne Browser:** `python3 gen/validate_kategorien.py` – bildet die
+   App-Validierung ab (Syntax des `CATEGORIES_DATA.push`-JSON, 4 Optionen, `correctIndex`,
+   doppelte `nr`, reverse-Invarianten) und sollte vor jedem Commit fehlerfrei laufen;
+   das Skript liegt wie alle gen/-Skripte lokal, pro neues Quiz mitkopieren.
+3. **Debug-Modus** (Button auf der Kategorie-Karte): Frage in Script-Reihenfolge mit
    Fragentitel, Dateiname, richtiger Antwort und Optionen durchgehen – Fehler in den
    Daten (falsches Bild, falsche Zuordnung) fallen hier am schnellsten auf. Per
    Umschalter (oder Taste `M`) zwischen den Richtungen wechseln: Die Darstellung
    entspricht exakt dem Quiz (vorwärts Zeichen + Text-Optionen, rückwärts Antworttext +
    Bild-Optionen). Fragen ohne `reverse`-Block haben keine Rückrichtung (Button deaktiviert).
-3. **`vorschau.html`:** alle Fragen mit Bildern auf einen Blick (Layout/Fehlerbilder).
-4. **Beide Modi durchklicken.** Warnsignal: Buttons, die innerhalb einer Frage teils
+4. **`vorschau.html`:** alle Fragen mit Bildern auf einen Blick (Layout/Fehlerbilder).
+5. **Beide Modi durchklicken.** Warnsignal: Buttons, die innerhalb einer Frage teils
    Bild, teils Text zeigen → Ursache ist fast immer ein Distraktor ohne Zeichen
    (Regel 2 aus Schritt 3) oder ein Tippfehler im Dateinamen.
-5. Lokal testen: `cd page && python3 -m http.server 8000`.
+6. Lokal testen: `cd page && python3 -m http.server 8000`.
 
 ## Lessons Learned (Fehler aus diesem Projekt nicht wiederholen)
 
@@ -173,7 +214,12 @@ Diese Regeln haben wir uns teuer erarbeitet:
 | Zusammengesetzte Distraktor-Zeichen (Grundzeichen-Teile + gezeichneter Text, `synth_*`) wurden gebaut und wieder entfernt | Handbuch-fremdes Material – nicht im Script vorhanden (Non-negotiable: nur PDF-Extrakte), Schrift weicht ab, und die Rückrichtung hätte pro Distraktor ein Bild gebraucht (App-Mapping kennt nur echte Antworten) | keine Komposit-Zeichen; Distraktor ohne echtes PDF-Zeichen → Frage ohne `reverse`-Block (Optionen vorwärts = reiner Text) |
 | Distraktor „Truppführer/in namens MAIER“ bei „Welche Führungskraft …?“ war eine Spitzfindigkeit statt Prüfstoff | Verwechslung über Wortspiel statt über Zeichenmerkmale | Distraktoren müssen sich im Zeichen unterscheiden (Punkt-Anzahl/-Anordnung, Balken, Grundzeichen), nicht im Text |
 | Per-Frage-`prompt` zeigte in beiden Richtungen denselben Titel, Debug zeigte ihn doppelt | Titel-Override galt richtungsunabhängig | jede Richtung hat ihren eigenen Titel im Block (`forward.prompt`/`reverse.prompt`) – Format ist vollsymmetrisch |
-| Debug-Ansicht zeigte nicht, was der Lernende sieht (kein Titel, keine Richtungs-Darstellung) | Debug war nur Daten-Dump | Debug zeigt Fragentitel und stellt per Umschalter/Taste `M` beide Richtungen quiz-identisch dar (Schritt 5.2) |
+| Debug-Ansicht zeigte nicht, was der Lernende sieht (kein Titel, keine Richtungs-Darstellung) | Debug war nur Daten-Dump | Debug zeigt Fragentitel und stellt per Umschalter/Taste `M` beide Richtungen quiz-identisch dar (Schritt 5.3) |
+| Fachaufgaben-Symbole (Tab. 5) enthielten halben Zellhintergrund, Crops reichten über mehrere Zeilen (z. B. „Lotsen" 69 pt statt 25 pt Zellhöhe) | Zeichenspalte mit blau-zebra-Zellhintergrund + dunkelblaue Kopflinie je Seite; Zuordnung der Zeichnungen über Zeilen-Mittelpunkte riss Linie und Nachbar-Zellen in den Crop; Eckfarben-Transparenz entfernt nur eine Hintergrundfarbe | bei gefärbten Zellen: Crop exakt auf die Zelle (Grenzen aus den weißen Trennlinien der Zeichenspalte), Hintergrund ist dann pro Zelle einheitlich (Schritt 2) |
+| Formen der extrahierten PNGs nicht prüfbar ohne Bildansicht | Größen-/Tintenstatistik sagt nichts über das Aussehen aus | ASCII-Render als Prüfhilfe: PDF-Regionen mit Farbklassen (`gen/ascii_render.py`), PNGs über den Alpha-Kanal (`gen/preview_fachaufgaben.py`) |
+| Einfügen neuer Fragen mitten in eine Kategorie brachte die laufenden Nummern aus der Reihe | `nr` = Kapitelpräfix + laufende Nr., Position im `questions`-Array soll der Script-Reihenfolge folgen | Einfüge-Skript: Folgefragen in einem Regex-Durchlauf um N hochzählen, eindeutige Einfügemarke (erste verschobene Frage), Validierung auf doppelte `nr` (Schritt 3.9) |
+| Gleiche Begriffe nach Neu-Autorierung doppelt geschrieben („Schnell-Einsatz-Einheit Bergung Ausland" vs. „…-Bergung-Ausland", „Wasserschaden / Pumpen" vs. „Wasserschaden/Pumpen") | Quell-PDF nutzt in verschiedenen Tabellen abweichende Schreibweisen; Regel „kanonische Namen" verlangt exakt eine | vor dem Autorieren Begriffe der neuen Tabelle gegen bestehende Fragen greppen, alle Vorkommen vereinheitlichen; PDF-Tyos zur kanonischen Form korrigieren (Schritt 3.9) |
+| Abkürzungs-Tabellen (Tab. 6/7: Darstellung = Text statt Symbol) | Tabellen des THW listen für Fachaufgaben/Funktionen Abkürzungen statt Zeichen | Textfragen in beide Richtungen (Begriff → Abkürzung, Abkürzung → Begriff), Distraktoren = echte Abkürzungen derselben Tabelle in Verwechsel-Familien (Schritt 3.8) |
 
 ## Werkzeuge
 
