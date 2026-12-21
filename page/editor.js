@@ -31,7 +31,7 @@
 
   // Kanonische Datei-Repraesentation: Schluesselreihenfolge wie in den kap-Dateien.
   function serializeCategory(cat) {
-    const out = { id: cat.id, name: cat.name, icon: cat.icon, page: cat.page };
+    const out = { id: cat.id, nr: cat.nr, name: cat.name, icon: cat.icon, page: cat.page };
     if (cat.modes) out.modes = { forward: cat.modes.forward, reverse: cat.modes.reverse };
     out.questions = cat.questions.map(q => {
       const nq = { nr: q.nr };
@@ -81,6 +81,7 @@
   function validateCategoryMeta(cat) {
     const errs = [];
     if (!(cat.name || '').trim()) errs.push('Kategorie: name fehlt');
+    if (/^\d+(\.\d+)?\.?\s/.test((cat.name || '').trim())) errs.push('Kategorie: name beginnt mit einer Kapitelnummer – diese gehört ins Feld "nr"');
     const needsModes = (cat.questions || []).some(q => q.sign || q.reverse);
     if (needsModes) {
       const m = cat.modes || {};
@@ -150,6 +151,27 @@
 
   // ---------- Zeichen-Sidebar + Klick-Workflow ----------
 
+  // Kapitelnummer ("nr", z. B. "2.1") numerisch vergleichen: "2" < "2.1" < "2.2" < "10".
+  // Kategorien ohne nr sortieren ans Ende.
+  function compareChapterNr(a, b) {
+    const na = a.nr, nb = b.nr;
+    if (!na && !nb) return 0;
+    if (!na) return 1;
+    if (!nb) return -1;
+    const sa = na.split('.');
+    const sb = nb.split('.');
+    for (let i = 0; i < Math.max(sa.length, sb.length); i++) {
+      const d = (Number(sa[i]) || 0) - (Number(sb[i]) || 0);
+      if (d) return d;
+    }
+    return 0;
+  }
+
+  // Anzeigetitel: Kapitelnummer + Name
+  function catTitle(c) {
+    return c.nr ? `${c.nr} ${c.name}` : c.name;
+  }
+
   const previewList = document.getElementById('preview-list');
   const previewFilter = document.getElementById('preview-filter');
   const pickStatus = document.getElementById('pick-status');
@@ -216,14 +238,14 @@
     const manifest = (typeof SIGNS_MANIFEST !== 'undefined' && Array.isArray(SIGNS_MANIFEST)) ? SIGNS_MANIFEST.slice() : null;
     const groups = [];
     const used = new Set();
-    cats.slice().sort((a, b) => (a.page || 999) - (b.page || 999)).forEach(c => {
+    cats.slice().sort(compareChapterNr).forEach(c => {
       const names = [];
       const seen = new Set();
       (c.questions || []).forEach(q => {
         if (q.sign && !seen.has(q.sign)) { seen.add(q.sign); names.push(q.sign); }
       });
       if (names.length) {
-        groups.push({ name: c.name, names });
+        groups.push({ name: catTitle(c), names });
         names.forEach(n => used.add(n));
       }
     });
@@ -275,7 +297,7 @@
     sel.innerHTML = '';
     cats.forEach((c, i) => {
       const o = el('option', { value: String(i) });
-      o.textContent = c.name;
+      o.textContent = catTitle(c);
       sel.appendChild(o);
     });
   }
@@ -290,6 +312,7 @@
       box.appendChild(textInput(value, oninput));
       return box;
     };
+    grid.appendChild(metaField('Nr (Kapitel)', c.nr, v => { c.nr = v; markDirty(); }));
     grid.appendChild(metaField('Name', c.name, v => { c.name = v; markDirty(); refreshCatErrors(); }));
     grid.appendChild(metaField('Icon', c.icon, v => { c.icon = v; markDirty(); }));
     grid.appendChild(metaField('PDF-Seite', c.page, v => { c.page = v === '' ? undefined : Number(v); markDirty(); }));
@@ -477,7 +500,7 @@
   }
 
   function nextNr(c) {
-    const prefix = (/^(\d+(?:\.\d+)?)/.exec(c.name || '') || [null, c.id])[1];
+    const prefix = c.nr || c.id;
     let max = 0;
     c.questions.forEach(q => {
       const m = /-(\d+)$/.exec(q.nr || '');
@@ -523,7 +546,7 @@
   }
 
   function fileContent(header, c) {
-    const head = header !== null ? header : `// Kategorie: ${c.name}\n`;
+    const head = header !== null ? header : `// Kategorie: ${catTitle(c)}\n`;
     return head + 'CATEGORIES_DATA.push(' + serializeCategory(c) + ');\n';
   }
 

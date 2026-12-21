@@ -1,7 +1,8 @@
 // Kategorie: 2.1 Informationen außerhalb des Zeichens
 CATEGORIES_DATA.push({
   "id": "kap21",
-  "name": "2.1 Informationen außerhalb des Zeichens",
+  "nr": "2.1",
+  "name": "Informationen außerhalb des Zeichens",
   "icon": "📋",
   "page": 14,
   "modes": {

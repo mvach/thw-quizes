@@ -1,7 +1,8 @@
 // Kategorie: 3. Personen (Tiere) (S. 48–49)
 CATEGORIES_DATA.push({
   "id": "kap3",
-  "name": "3. Personen (Tiere) (S. 48–49)",
+  "nr": "3",
+  "name": "Personen (Tiere) (S. 48–49)",
   "icon": "👤",
   "page": 48,
   "modes": {

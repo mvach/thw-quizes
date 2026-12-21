@@ -1,7 +1,8 @@
 // Kategorie: 2.2 Informationen innerhalb des Zeichens (S. 22–47)
 CATEGORIES_DATA.push({
   "id": "kap22",
-  "name": "2.2 Informationen innerhalb des Zeichens (S. 22–47)",
+  "nr": "2.2",
+  "name": "Informationen innerhalb des Zeichens (S. 22–47)",
   "icon": "🎨",
   "page": 22,
   "modes": {

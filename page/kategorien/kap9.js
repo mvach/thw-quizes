@@ -1,7 +1,8 @@
 // Kategorie: 9. Anwendung (S. 77–82)
 CATEGORIES_DATA.push({
   "id": "kap9",
-  "name": "9. Anwendung (S. 77–82)",
+  "nr": "9",
+  "name": "Anwendung (S. 77–82)",
   "icon": "🧭",
   "page": 77,
   "questions": [

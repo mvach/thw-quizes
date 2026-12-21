@@ -1,7 +1,8 @@
 // Kategorie: 5. Gefahren/Schäden/Kennzeichnung (S. 56–65)
 CATEGORIES_DATA.push({
   "id": "kap5",
-  "name": "5. Gefahren/Schäden/Kennzeichnung (S. 56–65)",
+  "nr": "5",
+  "name": "Gefahren/Schäden/Kennzeichnung (S. 56–65)",
   "icon": "⚠️",
   "page": 56,
   "modes": {

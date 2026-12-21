@@ -1,7 +1,8 @@
 // Kategorie: 1. Grundzeichen
 CATEGORIES_DATA.push({
   "id": "kap1",
-  "name": "1. Grundzeichen",
+  "nr": "1",
+  "name": "Grundzeichen",
   "icon": "▣",
   "page": 11,
   "modes": {

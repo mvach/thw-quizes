@@ -1,7 +1,8 @@
 // Kategorie: 7. Telekommunikationszeichen (S. 70–74)
 CATEGORIES_DATA.push({
   "id": "kap7",
-  "name": "7. Telekommunikationszeichen (S. 70–74)",
+  "nr": "7",
+  "name": "Telekommunikationszeichen (S. 70–74)",
   "icon": "📡",
   "page": 70,
   "modes": {

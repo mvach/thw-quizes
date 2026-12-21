@@ -1,7 +1,8 @@
 // Kategorie: 6. Sonstiges (S. 66–69)
 CATEGORIES_DATA.push({
   "id": "kap6",
-  "name": "6. Sonstiges (S. 66–69)",
+  "nr": "6",
+  "name": "Sonstiges (S. 66–69)",
   "icon": "🗺️",
   "page": 66,
   "modes": {

@@ -5,7 +5,8 @@
 // allgemeine Theoriefrage ohne Rückrichtung.
 CATEGORIES_DATA.push({
   "id": "kap2",
-  "name": "2. Informationsanordnung",
+  "nr": "2",
+  "name": "Informationsanordnung",
   "icon": "📋",
   "page": 14,
   "modes": {

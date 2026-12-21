@@ -1,7 +1,8 @@
 // Kategorie: 4. Fahrzeuge (Land, Wasser, Luft) (S. 50–55)
 CATEGORIES_DATA.push({
   "id": "kap4",
-  "name": "4. Fahrzeuge (Land, Wasser, Luft) (S. 50–55)",
+  "nr": "4",
+  "name": "Fahrzeuge (Land, Wasser, Luft) (S. 50–55)",
   "icon": "🚗",
   "page": 50,
   "modes": {

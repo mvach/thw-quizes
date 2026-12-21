@@ -30,9 +30,10 @@ Der Quiz-Modus wählt nur noch den Block aus.
 // Kategorie: 2.1 Informationen außerhalb des Zeichens (S. 14–22)
 CATEGORIES_DATA.push({
   id: "kap21",
-  name: "2.1 Informationen außerhalb des Zeichens",
+  nr: "2.1",                  // Kapitelnummer (Sortierung und Anzeige)
+  name: "Informationen außerhalb des Zeichens",
   icon: "📋",
-  page: 14,                  // PDF-Seite (Sortierung/Anzeige)
+  page: 14,                    // PDF-Seite (Anzeige im Debug-Modus)
   modes: { forward: "Zeichen → Bedeutung", reverse: "Bedeutung → Zeichen" },
   questions: [
     { nr: "2.1-1", sign: "groesse_trupp",    // sign = Dateiname in ../signs/ (ohne .png); height optional (Standard 100)
@@ -54,6 +55,9 @@ CATEGORIES_DATA.push({
 ```
 
 - Neue Frage = neues Objekt in `questions` mit eigener `nr` (Kapitelpräfix + laufende Nr., z. B. `2-7`).
+- `nr`: Kapitelnummer der Kategorie (z. B. `"2.1"`), getrennt vom `name`. Die App sortiert
+  die Kategorien danach (numerisch, `"2" < "2.1" < "2.2"`) und zeigt `nr` und `name`
+  zusammen an; der Editor pflegt beide Felder getrennt.
 - `forward` (Pflicht) und `reverse` (optional) sind gleich aufgebaut:
   - `prompt` (Pflicht): Fragentitel dieser Richtung.
   - `text`: bei Textfragen der angezeigte Text (forward: Fragetext, reverse: Begriff/Information).

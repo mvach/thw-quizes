@@ -95,10 +95,30 @@
     return errs.map(e => `${fileName}: ${e}`);
   }
 
+  // Kapitelnummer ("nr", z. B. "2.1") numerisch vergleichen: "2" < "2.1" < "2.2" < "10".
+  // Kategorien ohne nr sortieren ans Ende.
+  function compareChapterNr(a, b) {
+    const na = a.nr, nb = b.nr;
+    if (!na && !nb) return 0;
+    if (!na) return 1;
+    if (!nb) return -1;
+    const sa = na.split('.');
+    const sb = nb.split('.');
+    for (let i = 0; i < Math.max(sa.length, sb.length); i++) {
+      const d = (Number(sa[i]) || 0) - (Number(sb[i]) || 0);
+      if (d) return d;
+    }
+    return 0;
+  }
+
+  // Anzeigetitel: Kapitelnummer + Name
+  function catTitle(cat) {
+    return cat.nr ? `${cat.nr} ${cat.name}` : cat.name;
+  }
+
   function prepareCategories() {
     CATEGORIES.forEach(cat => {
-      const pm = /^(\d+(?:\.\d+)?)/.exec(cat.name || '');
-      cat.prefix = pm ? pm[1] : cat.id;
+      cat.prefix = cat.nr || cat.id;
       (cat.questions || []).forEach((qq, i) => {
         normalizeBlock(qq.forward);
         if (qq.reverse) normalizeBlock(qq.reverse);
@@ -111,7 +131,7 @@
         if (qq.sign && !qq.sign.startsWith('<')) qq.sign = img(qq.sign, qq.height || 100);
       });
     });
-    sortedCategories = [...CATEGORIES].sort((a, b) => (a.page || 999) - (b.page || 999));
+    sortedCategories = [...CATEGORIES].sort((a, b) => compareChapterNr(a, b) || (a.page || 999) - (b.page || 999));
   }
 
   let currentCategory = null;
@@ -153,7 +173,7 @@
       const card = document.createElement('div');
       card.className = 'category-card';
       card.innerHTML = `
-        <h3>${cat.name}</h3>
+        <h3>${catTitle(cat)}</h3>
         <p class="count">${cat.questions.length} Fragen</p>
       `;
       card.addEventListener('click', () => startQuiz(cat));
@@ -435,7 +455,7 @@
 
     debugContent.innerHTML = `
       <div class="debug-meta">
-        <span class="debug-cat">${escapeHtml(cat.name)}</span>
+        <span class="debug-cat">${escapeHtml(catTitle(cat))}</span>
         <span class="debug-page">PDF S. ${cat.page}</span>
         <span class="debug-nr">Nr. ${q.nr || nr} in dieser Kategorie</span>
       </div>
