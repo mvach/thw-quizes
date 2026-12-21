@@ -795,7 +795,7 @@ CATEGORIES_DATA.push({
       "nr": "2.1-37",
       "sign": "bsp_truppfuehrer",
       "forward": {
-        "prompt": "Welche Führungskraft ist hier dargestellt?",
+        "prompt": "Welche Kraft ist hier dargestellt?",
         "options": [
           "Verbandsführer/in Stufe I",
           "Truppführer/in",
@@ -809,7 +809,7 @@ CATEGORIES_DATA.push({
       "nr": "2.1-38",
       "sign": "bsp_verbandsfuehrer1",
       "forward": {
-        "prompt": "Welche Führungskraft ist hier dargestellt?",
+        "prompt": "Welche Kraft ist hier dargestellt?",
         "options": [
           "Verbandsführer/in Stufe I",
           "Truppführer/in",
@@ -823,7 +823,7 @@ CATEGORIES_DATA.push({
       "nr": "2.1-39",
       "sign": "bsp_fuehrungskraft_kreis",
       "forward": {
-        "prompt": "Welche Führungskraft ist hier dargestellt?",
+        "prompt": "Welche Kraft ist hier dargestellt?",
         "options": [
           "Verbandsführer/in Stufe I",
           "Truppführer/in",
