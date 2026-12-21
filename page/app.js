@@ -111,11 +111,6 @@
     return 0;
   }
 
-  // Anzeigetitel: Kapitelnummer + Name
-  function catTitle(cat) {
-    return cat.nr ? `${cat.nr} ${cat.name}` : cat.name;
-  }
-
   function prepareCategories() {
     CATEGORIES.forEach(cat => {
       cat.prefix = cat.nr || cat.id;
@@ -145,7 +140,6 @@
     home: document.getElementById('screen-home'),
     quiz: document.getElementById('screen-quiz'),
     results: document.getElementById('screen-results'),
-    debug: document.getElementById('screen-debug'),
   };
 
   const categoryList = document.getElementById('category-list');
@@ -169,7 +163,7 @@
   // ---- Home: render categories sorted by PDF page ----
   function renderCategories() {
     categoryList.innerHTML = '';
-    sortedCategories.forEach((cat, i) => {
+    sortedCategories.forEach(cat => {
       const card = document.createElement('div');
       card.className = 'category-card';
       card.innerHTML = `
@@ -177,13 +171,6 @@
         <p class="count">${cat.questions.length} Fragen</p>
       `;
       card.addEventListener('click', () => startQuiz(cat));
-      // Debug-Button pro Kategorie: Karte oeffnet weiterhin das Quiz, Button den Debug-Modus
-      const dbgBtn = document.createElement('button');
-      dbgBtn.className = 'btn btn-debug';
-      dbgBtn.textContent = 'Debug';
-      dbgBtn.addEventListener('click', (e) => { e.stopPropagation(); startDebug(i); });
-      card.appendChild(dbgBtn);
-      categoryList.appendChild(card);
     });
   }
 
@@ -361,146 +348,6 @@
         renderQuestion();
       }
     });
-  });
-
-  // ---- Debug-Modus: einzelne Kategorie in fester PDF-Reihenfolge durchgehen ----
-  // Pro Frage: Kategorie, PDF-Seite, Bild-Datei, richtige Antwort, Optionen.
-  // Umschalter forward/reverse: zeigt die Frage so, wie sie im jeweiligen
-  // Modus gestellt wuerde (Zeichen/Text, Antworttext, Optionsbilder).
-  let debugCatIndex = 0;
-  let debugIndex = 0;
-  let debugMode = 'forward';
-
-  const debugCounter = document.getElementById('debug-counter');
-  const debugContent = document.getElementById('debug-content');
-  const btnDebugPrev = document.getElementById('btn-debug-prev');
-  const btnDebugNext = document.getElementById('btn-debug-next');
-  const btnDebugExit = document.getElementById('btn-debug-exit');
-  const btnDebugCatPrev = document.getElementById('btn-debug-cat-prev');
-  const btnDebugCatNext = document.getElementById('btn-debug-cat-next');
-  const btnDebugFwd = document.getElementById('btn-debug-fwd');
-  const btnDebugRev = document.getElementById('btn-debug-rev');
-
-  function setDebugMode(mode) {
-    debugMode = mode;
-    renderDebug();
-  }
-
-  function signFileName(q) {
-    const m = /src="signs\/([^"]+)"/.exec(q.sign || '');
-    return m ? m[1] : null;
-  }
-
-  function startDebug(catIndex) {
-    debugCatIndex = catIndex;
-    debugIndex = 0;
-    renderDebug();
-    showScreen('debug');
-  }
-
-  // Fragentitel fuer die Debug-Ansicht: Titel der aktiven Richtung; weicht
-  // die andere Richtung ab, steht sie in einer zweiten Zeile. Fragen ohne
-  // reverse-Block haben keine Rueckrichtung.
-  function debugPromptLines(q, rev) {
-    const fwd = q.forward ? q.forward.prompt : '';
-    const revTitle = q.reverse ? q.reverse.prompt : null;
-    if (rev) {
-      const primary = revTitle || fwd;
-      const other = (revTitle && fwd !== revTitle) ? fwd : null;
-      let html = `<p class="debug-answer">Fragentitel: <strong>${escapeHtml(primary)}</strong></p>`;
-      if (other) html += `<p class="debug-answer">Fragentitel (Vorwärtsrichtung): <strong>${escapeHtml(other)}</strong></p>`;
-      return html;
-    }
-    let html = `<p class="debug-answer">Fragentitel: <strong>${escapeHtml(fwd)}</strong></p>`;
-    if (revTitle && revTitle !== fwd) html += `<p class="debug-answer">Fragentitel (Rückrichtung): <strong>${escapeHtml(revTitle)}</strong></p>`;
-    return html;
-  }
-
-  function renderDebug() {
-    const cat = sortedCategories[debugCatIndex];
-    const q = cat.questions[debugIndex];
-    const nr = debugIndex + 1;
-    debugCounter.textContent = `Frage ${q.nr || nr} / ${cat.questions.length} · Kategorie ${debugCatIndex + 1} / ${sortedCategories.length}`;
-
-    // Richtung: reverse nur, wenn die Frage einen reverse-Block hat
-    const canReverse = !!q.reverse;
-    const rev = debugMode === 'reverse' && canReverse;
-    const eff = rev ? q.reverse : q.forward;
-
-    btnDebugFwd.textContent = (cat.modes && cat.modes.forward) || 'Vorwärts';
-    btnDebugRev.textContent = (cat.modes && cat.modes.reverse) || 'Rückrichtung';
-    btnDebugFwd.classList.toggle('active', !rev);
-    btnDebugRev.classList.toggle('active', rev);
-    btnDebugRev.disabled = !canReverse;
-
-    const file = signFileName(q);
-
-    // Darstellung wie im Quiz: vorwaerts zeigt bei Zeichenfragen das Zeichen,
-    // sonst den Fragetext; reverse zeigt den text des reverse-Blocks.
-    const displayHtml = (!rev && q.sign) ? q.sign
-      : `<div class="text-question">${escapeHtml(eff.text || '(kein Text)')}</div>`;
-    const answerText = eff.answer;
-    const options = eff.options;
-
-    // Options wie im Quiz: vorwaerts reiner Text (das Zeichen steht nur als
-    // Frage darueber), reverse das Zeichenbild direkt aus dem Optionswert
-    // (Dateiname); fehlt das Bild, zeigt der Browser den Alternativtext.
-    const optionsHtml = options.map(o => {
-      const isCorrect = o === answerText;
-      if (rev && q.sign) {
-        return `<li class="${isCorrect ? 'correct' : ''}"><img src="signs/${o}.png" alt="${escapeHtml(o)}" style="height:90px;width:auto;object-fit:contain;"></li>`;
-      }
-      return `<li class="${isCorrect ? 'correct' : ''}">${escapeHtml(o)}</li>`;
-    }).join('');
-
-    debugContent.innerHTML = `
-      <div class="debug-meta">
-        <span class="debug-cat">${escapeHtml(catTitle(cat))}</span>
-        <span class="debug-page">PDF S. ${cat.page}</span>
-        <span class="debug-nr">Nr. ${q.nr || nr} in dieser Kategorie</span>
-      </div>
-      ${debugPromptLines(q, rev)}
-      <div class="debug-sign">
-        ${displayHtml}
-      </div>
-      <p class="debug-file">${file ? `Datei: <code>signs/${file}</code>` : '(Textfrage – kein Bild aus dem PDF)'}</p>
-      <p class="debug-answer">Richtige Antwort: <strong>${escapeHtml(answerText)}</strong></p>
-      ${(!rev && q.reverse) ? `<p class="debug-answer">Rückrichtung: <strong>${escapeHtml(q.reverse.text)}</strong> – richtig: <strong>${escapeHtml(q.reverse.answer)}</strong></p>` : ''}
-      <ul class="debug-options">${optionsHtml}</ul>
-    `;
-
-    btnDebugPrev.disabled = debugIndex === 0;
-    btnDebugNext.disabled = debugIndex === cat.questions.length - 1;
-    btnDebugCatPrev.disabled = debugCatIndex === 0;
-    btnDebugCatNext.disabled = debugCatIndex === sortedCategories.length - 1;
-  }
-
-  function debugStep(delta) {
-    const cat = sortedCategories[debugCatIndex];
-    const next = debugIndex + delta;
-    if (next >= 0 && next < cat.questions.length) {
-      debugIndex = next;
-      renderDebug();
-    }
-  }
-
-  function debugCatStep(delta) {
-    const next = debugCatIndex + delta;
-    if (next >= 0 && next < sortedCategories.length) startDebug(next);
-  }
-
-  btnDebugPrev.addEventListener('click', () => debugStep(-1));
-  btnDebugNext.addEventListener('click', () => debugStep(1));
-  btnDebugCatPrev.addEventListener('click', () => debugCatStep(-1));
-  btnDebugCatNext.addEventListener('click', () => debugCatStep(1));
-  btnDebugFwd.addEventListener('click', () => setDebugMode('forward'));
-  btnDebugRev.addEventListener('click', () => setDebugMode('reverse'));
-  btnDebugExit.addEventListener('click', () => showScreen('home'));
-  document.addEventListener('keydown', e => {
-    if (!screens.debug.classList.contains('active')) return;
-    if (e.key === 'ArrowRight') debugStep(1);
-    if (e.key === 'ArrowLeft') debugStep(-1);
-    if (e.key === 'm' || e.key === 'M') setDebugMode(debugMode === 'forward' ? 'reverse' : 'forward');
   });
 
   // Init: Kategorien vorbereiten und Startseite rendern
