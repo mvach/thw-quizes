@@ -9,7 +9,7 @@ Ordne die Fragen den Kategorien zu
 
 ### 2.2 Informationen innerhalb des Zeichens (S. 22–47)
 teilweise abgedeckt:
-- 2.2.1 Organisationszugehörigkeit/Farbgebung (S. 22–28) 
+- 2.2.1 Organisationszugehörigkeit/Farbgebung (S. 22–28): Tab. 4 Farbgebung der Organisationen abgedeckt (Fragen 2.2-1..2.2-7, Zeichen farbe_*.png aus Abb.-10-Formation + Tab.-4-Swatchfarben erzeugt, Label entfernt)
 - 2.2.2 Fachaufgabendarstellung (S. 29–47) ⬜ teilweise (nur wenige THW-Abkürzungen)
 
 ## IGNORED FOR NOW

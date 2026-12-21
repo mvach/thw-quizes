@@ -1,8 +1,8 @@
-// Kategorie: 2.2 Informationen innerhalb des Zeichens (S. 22–47)
+// Kategorie: 2.2 Informationen innerhalb des Zeichens
 CATEGORIES_DATA.push({
   "id": "kap22",
   "nr": "2.2",
-  "name": "Informationen innerhalb des Zeichens (S. 22–47)",
+  "name": "Informationen innerhalb des Zeichens",
   "icon": "🎨",
   "page": 22,
   "modes": {
@@ -12,6 +12,181 @@ CATEGORIES_DATA.push({
   "questions": [
     {
       "nr": "2.2-1",
+      "sign": "farbe_rot",
+      "forward": {
+        "prompt": "Zu welcher Organisation gehört diese taktische Formation?",
+        "options": [
+          "Technisches Hilfswerk",
+          "Polizeien / Zoll",
+          "Feuerwehr",
+          "Hilfsorganisationen"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Welche Farbgebung kennzeichnet diese Organisation?",
+        "text": "Feuerwehr",
+        "options": [
+          "farbe_rot",
+          "farbe_orange",
+          "farbe_braun",
+          "farbe_weiss"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "nr": "2.2-2",
+      "sign": "farbe_blau",
+      "forward": {
+        "prompt": "Zu welcher Organisation gehört diese taktische Formation?",
+        "options": [
+          "Feuerwehr",
+          "Technisches Hilfswerk",
+          "Polizeien / Zoll",
+          "Bundeswehr"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welche Farbgebung kennzeichnet diese Organisation?",
+        "text": "Technisches Hilfswerk",
+        "options": [
+          "farbe_gelb",
+          "farbe_blau",
+          "farbe_gruen",
+          "farbe_braun"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "2.2-3",
+      "sign": "farbe_gruen",
+      "forward": {
+        "prompt": "Zu welcher Organisation gehört diese taktische Formation?",
+        "options": [
+          "Bundeswehr",
+          "Polizeien / Zoll",
+          "Technisches Hilfswerk",
+          "Feuerwehr"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welche Farbgebung kennzeichnet diese Organisation?",
+        "text": "Polizeien / Zoll",
+        "options": [
+          "farbe_braun",
+          "farbe_blau",
+          "farbe_rot",
+          "farbe_gruen"
+        ],
+        "correctIndex": 3
+      }
+    },
+    {
+      "nr": "2.2-4",
+      "sign": "farbe_braun",
+      "forward": {
+        "prompt": "Zu welcher Organisation gehört diese taktische Formation?",
+        "options": [
+          "Bundeswehr",
+          "Polizeien / Zoll",
+          "Technisches Hilfswerk",
+          "Sonstige Einrichtungen der Gefahrenabwehr"
+        ],
+        "correctIndex": 0
+      },
+      "reverse": {
+        "prompt": "Welche Farbgebung kennzeichnet diese Organisation?",
+        "text": "Bundeswehr",
+        "options": [
+          "farbe_gruen",
+          "farbe_braun",
+          "farbe_orange",
+          "farbe_rot"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "2.2-5",
+      "sign": "farbe_weiss",
+      "forward": {
+        "prompt": "Zu welcher Organisation gehört diese taktische Formation?",
+        "options": [
+          "Feuerwehr",
+          "Hilfsorganisationen",
+          "Technisches Hilfswerk",
+          "Einrichtungen der Führung"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welche Farbgebung kennzeichnet diese Organisation?",
+        "text": "Hilfsorganisationen",
+        "options": [
+          "farbe_weiss",
+          "farbe_gelb",
+          "farbe_orange",
+          "farbe_braun"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "nr": "2.2-6",
+      "sign": "farbe_gelb",
+      "forward": {
+        "prompt": "Zu welcher Organisation gehört diese taktische Formation?",
+        "options": [
+          "Hilfsorganisationen",
+          "Sonstige Einrichtungen der Gefahrenabwehr",
+          "Feuerwehr",
+          "Einrichtungen der Führung"
+        ],
+        "correctIndex": 3
+      },
+      "reverse": {
+        "prompt": "Welche Farbgebung kennzeichnet diese Organisation?",
+        "text": "Einrichtungen der Führung",
+        "options": [
+          "farbe_orange",
+          "farbe_weiss",
+          "farbe_gelb",
+          "farbe_braun"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "2.2-7",
+      "sign": "farbe_orange",
+      "forward": {
+        "prompt": "Zu welcher Organisation gehört diese taktische Formation?",
+        "options": [
+          "Einrichtungen der Führung",
+          "Sonstige Einrichtungen der Gefahrenabwehr",
+          "Feuerwehr",
+          "Bundeswehr"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welche Farbgebung kennzeichnet diese Organisation?",
+        "text": "Sonstige Einrichtungen der Gefahrenabwehr",
+        "options": [
+          "farbe_gelb",
+          "farbe_orange",
+          "farbe_rot",
+          "farbe_weiss"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "2.2-8",
       "sign": "org_fw",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -36,7 +211,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-2",
+      "nr": "2.2-9",
       "sign": "org_thw",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -61,7 +236,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-3",
+      "nr": "2.2-10",
       "sign": "org_pol",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -86,7 +261,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-4",
+      "nr": "2.2-11",
       "sign": "org_hiorg",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -111,7 +286,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-5",
+      "nr": "2.2-12",
       "sign": "org_fuehrung",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -136,7 +311,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-6",
+      "nr": "2.2-13",
       "sign": "org_sonstige",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -161,7 +336,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-7",
+      "nr": "2.2-14",
       "sign": "fuehrung",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -186,7 +361,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-8",
+      "nr": "2.2-15",
       "sign": "logistik",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -211,7 +386,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-9",
+      "nr": "2.2-16",
       "sign": "thw_b",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -236,7 +411,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-10",
+      "nr": "2.2-17",
       "sign": "thw_o",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -261,7 +436,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-11",
+      "nr": "2.2-18",
       "sign": "thw_o_a",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -286,7 +461,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-12",
+      "nr": "2.2-19",
       "sign": "thw_i",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -311,7 +486,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-13",
+      "nr": "2.2-20",
       "sign": "thw_f",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -336,7 +511,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-14",
+      "nr": "2.2-21",
       "sign": "thw_logv",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -361,7 +536,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-15",
+      "nr": "2.2-22",
       "sign": "pers_el",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -386,7 +561,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-16",
+      "nr": "2.2-23",
       "sign": "pers_orgl",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -411,7 +586,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-17",
+      "nr": "2.2-24",
       "sign": "pers_sgl",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -436,7 +611,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-18",
+      "nr": "2.2-25",
       "sign": "pers_ob",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -461,7 +636,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-19",
+      "nr": "2.2-26",
       "sign": "pers_tebe",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -486,7 +661,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-20",
+      "nr": "2.2-27",
       "sign": "pers_verp",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -511,7 +686,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-21",
+      "nr": "2.2-28",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: B",
@@ -525,7 +700,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-22",
+      "nr": "2.2-29",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: BrB",
@@ -539,7 +714,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-23",
+      "nr": "2.2-30",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: ENT",
@@ -553,7 +728,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-24",
+      "nr": "2.2-31",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: ESS",
@@ -567,7 +742,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-25",
+      "nr": "2.2-32",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: E",
@@ -581,7 +756,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-26",
+      "nr": "2.2-33",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: FZ",
@@ -595,7 +770,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-27",
+      "nr": "2.2-34",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: FK",
@@ -609,7 +784,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-28",
+      "nr": "2.2-35",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: I",
@@ -623,7 +798,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-29",
+      "nr": "2.2-36",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: Log",
@@ -637,7 +812,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-30",
+      "nr": "2.2-37",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: Log-M",
@@ -651,7 +826,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-31",
+      "nr": "2.2-38",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: Log-MW",
@@ -665,7 +840,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-32",
+      "nr": "2.2-39",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: Log-VG",
@@ -679,7 +854,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-33",
+      "nr": "2.2-40",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: Log-V",
@@ -693,7 +868,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-34",
+      "nr": "2.2-41",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: MHP",
@@ -707,7 +882,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-35",
+      "nr": "2.2-42",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: N",
@@ -721,7 +896,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-36",
+      "nr": "2.2-43",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: O",
@@ -735,7 +910,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-37",
+      "nr": "2.2-44",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: Öl",
@@ -749,7 +924,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-38",
+      "nr": "2.2-45",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: R",
@@ -763,7 +938,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-39",
+      "nr": "2.2-46",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: SEEBA",
@@ -777,7 +952,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-40",
+      "nr": "2.2-47",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: SEElift",
@@ -791,7 +966,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-41",
+      "nr": "2.2-48",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: SEEWA",
@@ -805,7 +980,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-42",
+      "nr": "2.2-49",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: SB",
@@ -819,7 +994,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-43",
+      "nr": "2.2-50",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: TS",
@@ -833,7 +1008,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-44",
+      "nr": "2.2-51",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: Sp",
@@ -847,7 +1022,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-45",
+      "nr": "2.2-52",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: SysBR",
@@ -861,7 +1036,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-46",
+      "nr": "2.2-53",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: TZ",
@@ -875,7 +1050,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-47",
+      "nr": "2.2-54",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: TW",
@@ -889,7 +1064,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-48",
+      "nr": "2.2-55",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: UL",
@@ -903,7 +1078,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-49",
+      "nr": "2.2-56",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: FLgr",
@@ -917,7 +1092,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-50",
+      "nr": "2.2-57",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: W",
@@ -931,7 +1106,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-51",
+      "nr": "2.2-58",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: WP",
@@ -945,7 +1120,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-52",
+      "nr": "2.2-59",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: AGT",
@@ -959,7 +1134,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2.2-53",
+      "nr": "2.2-60",
       "forward": {
         "prompt": "Was bedeutet diese Abkürzung?",
         "text": "THW-Abkürzung: FmFü",
