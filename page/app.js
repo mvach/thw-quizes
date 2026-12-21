@@ -173,7 +173,7 @@
       const card = document.createElement('div');
       card.className = 'category-card';
       card.innerHTML = `
-        <h3>${catTitle(cat)}</h3>
+        <h3>${cat.name}</h3>
         <p class="count">${cat.questions.length} Fragen</p>
       `;
       card.addEventListener('click', () => startQuiz(cat));

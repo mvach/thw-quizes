@@ -56,8 +56,8 @@ CATEGORIES_DATA.push({
 
 - Neue Frage = neues Objekt in `questions` mit eigener `nr` (Kapitelpräfix + laufende Nr., z. B. `2-7`).
 - `nr`: Kapitelnummer der Kategorie (z. B. `"2.1"`), getrennt vom `name`. Die App sortiert
-  die Kategorien danach (numerisch, `"2" < "2.1" < "2.2"`) und zeigt `nr` und `name`
-  zusammen an; der Editor pflegt beide Felder getrennt.
+  die Kategorien danach (numerisch, `"2" < "2.1" < "2.2"`); im Quiz wird nur der `name`
+  angezeigt, die Nummer steht im Debug-Modus und im Editor.
 - `forward` (Pflicht) und `reverse` (optional) sind gleich aufgebaut:
   - `prompt` (Pflicht): Fragentitel dieser Richtung.
   - `text`: bei Textfragen der angezeigte Text (forward: Fragetext, reverse: Begriff/Information).
