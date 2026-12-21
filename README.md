@@ -13,8 +13,15 @@ keine Build-Schritte, kein Backend.
 - `kategorien/*.js` – die Fragen pro Kategorie, pro Datei eine Kategorie (per `<script>` geladen,
   dadurch auch über `file://` ohne Server nutzbar; Format siehe `kategorien/README.md`)
 - `signs/*.png` – die aus dem PDF extrahierten Zeichenbilder
+- `editor.html`, `editor.js` – Zeichen-Editor (internes Werkzeug)
 - 11 Kategorien (Kapitel inkl. Unterkapitel 2.1/2.2 des Handbuchs), 223 Fragen
 - Zwei Modi pro Kategorie: **Zeichen → Bedeutung** und **Bedeutung → Zeichen**
+
+## Release-Status
+
+Veroeffentlicht (ohne Query-Parameter sichtbar) sind die Kategorien **1**, **2** und **2.1**.
+Alle weiteren Kategorien sind in Arbeit und erscheinen nur mit dem Query-Parameter `dev`
+(z. B. `http://localhost:8000/?dev`).
 
 ## Lokal starten
 

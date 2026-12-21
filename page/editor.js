@@ -208,7 +208,7 @@
     return card;
   }
 
-  // Sidebar: wie vorschau.html nach Kategorien gruppiert (Sortierung nach
+  // Sidebar: nach Kategorien gruppiert (Sortierung nach
   // PDF-Seite), darin die in den Fragen genutzten Zeichen; Manifest-Zeichen
   // ohne Frage landen in einer eigenen Gruppe am Ende.
   function buildPreview() {
