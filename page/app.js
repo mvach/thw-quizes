@@ -30,7 +30,7 @@
   'use strict';
 
   // Standard-Anzahl Fragen eines Quiz (leeres Feld = alle verfuegbaren)
-  const DEFAULT_QUESTION_COUNT = 10;
+  const DEFAULT_QUESTION_COUNT = 20;
 
   function img(name, height = 100) {
     return `<img src="signs/${name}.png" alt="" style="height:${height}px;width:auto;">`;
@@ -197,7 +197,7 @@
       cb.dataset.cat = cat.id;
       cb.addEventListener('change', refreshSetupState);
       label.appendChild(cb);
-      label.appendChild(document.createTextNode(` ${cat.name} (${(cat.questions || []).length} Fragen)`));
+      label.appendChild(document.createTextNode(` ${cat.name}`));
       categoryList.appendChild(label);
     });
     questionCountInput.value = Math.min(DEFAULT_QUESTION_COUNT, availableQuestionCount()) || '';
