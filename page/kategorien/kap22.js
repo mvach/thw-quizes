@@ -2809,6 +2809,12 @@ CATEGORIES_DATA.push({
       "sign": "bsp_meldekopf",
       "example": true,
       "text": "Beispiel eines Meldekopfs als Teil der Führungsorganisation"
+    },
+    {
+      "nr": "2.2-141",
+      "sign": "bsp_leitstelle_fw",
+      "example": true,
+      "text": "Beispiel einer Leitstelle der Feuerwehr, ortsfest"
     }
   ]
 });
