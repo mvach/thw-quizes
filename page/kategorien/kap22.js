@@ -2815,6 +2815,12 @@ CATEGORIES_DATA.push({
       "sign": "bsp_leitstelle_fw",
       "example": true,
       "text": "Beispiel einer Leitstelle der Feuerwehr, ortsfest"
+    },
+    {
+      "nr": "2.2-142",
+      "sign": "bsp_stelle_entsorgung",
+      "example": true,
+      "text": "Beispiel einer Entsorgungsstelle"
     }
   ]
 });
