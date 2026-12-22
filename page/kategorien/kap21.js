@@ -1000,6 +1000,20 @@ CATEGORIES_DATA.push({
         ],
         "correctIndex": 0
       }
+    },
+    {
+      "nr": "2.1-52",
+      "sign": "bsp_zugtrupp_a_stadt",
+      "forward": {
+        "prompt": "Was bedeutet dieses Zeichen?",
+        "options": [
+          "Zug des THW aus A-STADT",
+          "Trupp des THW aus A-STADT",
+          "Zugtrupp (Trupp des Zuges) eines Technischen Zuges des THW aus A-STADT",
+          "Zugbefehlsstelle eines Technischen Zuges des THW aus A-STADT"
+        ],
+        "correctIndex": 2
+      }
     }
   ]
 });
