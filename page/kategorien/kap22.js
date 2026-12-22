@@ -2814,13 +2814,19 @@ CATEGORIES_DATA.push({
       "nr": "2.2-141",
       "sign": "bsp_leitstelle_fw",
       "example": true,
-      "text": "Beispiel einer Leitstelle der Feuerwehr, ortsfest"
+      "text": "Beispiel einer ortsfesten Leitstelle der Feuerwehr"
     },
     {
       "nr": "2.2-142",
       "sign": "bsp_stelle_entsorgung",
       "example": true,
       "text": "Beispiel einer Entsorgungsstelle"
+    },
+    {
+      "nr": "2.2-143",
+      "sign": "bsp_krankenhaus",
+      "example": true,
+      "text": "Beispiel eines Krankenhauses"
     }
   ]
 });

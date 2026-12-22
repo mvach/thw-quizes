@@ -16,6 +16,7 @@ teilweise abgedeckt:
   - Tab. 7 „Abkürzungen für bestimmte Funktionen im THW" (S. 38–40) abgedeckt (Fragen 2.2-79..2.2-106, Textfragen mit beiden Richtungen: Funktion → Abkürzung und Abkürzung → Funktion, Distraktoren aus derselben Tabelle; PDF-Typo „Ortbeauftragte/r" zu „Ortsbeauftragte/r" kanonisiert)
   - offen: Beispiele Abb. 17/18/20 (S. 29/32–33/34)
 - Abb. 27 „Beispiel Stellen" (S. 42): Meldekopf (2.2-140, `bsp_meldekopf.png`), ortsfeste Leitstelle der Feuerwehr (2.2-141, `bsp_leitstelle_fw.png`) und Stelle Entsorgung (2.2-142, `bsp_stelle_entsorgung.png`, Flood-Fill – eingeschlossenes Weiß im Kreis bleibt opak) abgedeckt (je 400-DPI-Extraktion); übrige Abb.-27-Stellen (LSt THW, Lotsenstelle, Tankstelle, Bereitstellungsraum, Hubschrauberlandeplatz, Rettungsmittelhalteplatz, Behandlungsplatz DRK, Stelle Gasflaschenlager/Sanitär) offen
+- Abb. 31 „Beispiel Gebäude" (S. 46, Abschn. 2.2.2.3): Krankenhaus als Beispiel 2.2-143 abgedeckt (`bsp_krankenhaus.png`, reine Strichzeichnung, Flood-Fill); Landratsamt, Feuerwehrhaus, Regionalstelle des THW sowie Abb. 29/30 „Stellen Logistik (SysBR)" (S. 45–46) offen
 
 ## IGNORED FOR NOW
 
