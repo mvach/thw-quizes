@@ -193,6 +193,23 @@ header h1 {
   line-height: 1.5;
 }
 
+/* Beispiel: Erklaerungstext unter dem question-display, formatiert wie
+   die Antwort-Buttons der answer-options (weiss, gleiche Hoehe) */
+.example-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
 /* Answer Options */
 .answer-options {
   display: grid;

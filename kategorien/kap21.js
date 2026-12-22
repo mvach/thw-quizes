@@ -545,9 +545,9 @@ CATEGORIES_DATA.push({
         "text": "Sammeln",
         "options": [
           "sammeln",
-          "stelle",
+          "gz_stelle",
           "endpunkt",
-          "hazard"
+          "gz_hazard"
         ],
         "correctIndex": 0
       }
@@ -999,6 +999,20 @@ CATEGORIES_DATA.push({
           "Gruppe pendelt zwischen A-DORF und B-STADT"
         ],
         "correctIndex": 0
+      }
+    },
+    {
+      "nr": "2.1-52",
+      "sign": "bsp_zugtrupp_a_stadt",
+      "forward": {
+        "prompt": "Was bedeutet dieses Zeichen?",
+        "options": [
+          "Zug des THW aus A-STADT",
+          "Trupp des THW aus A-STADT",
+          "Zugtrupp des THW aus A-STADT",
+          "Zugbefehlsstelle eines Technischen Zuges des THW aus A-STADT"
+        ],
+        "correctIndex": 2
       }
     }
   ]

@@ -20,6 +20,10 @@
  * (bei forward von Zeichenfragen entfaellt text – das Zeichen ist die Frage),
  * options und correctIndex. Die Quiz-Richtung wird pro Frage zufaellig gewaehlt
  * (Fragen ohne reverse-Block immer vorwaerts).
+ * Beispiel-Fragen ({ nr, sign, example: true, text }) sind keine Fragen im
+ * engeren Sinn: sie zeigen nur ein Zeichen plus Erklärung an, ohne Antwort-
+ * Optionen und ohne Rückfrage; im Quiz laeuft der "Weiter"-Button
+ * sofort. Sie zaehlen nicht in die Punktwertung.
  * Bei Zeichenfragen sind die reverse-Optionen Zeichen-Dateinamen (ohne .png);
  * fehlt das Bild (Legacy-Begriff ohne Zeichen), rendert die App einen Text-Button.
  * Quiz-Ablauf: Startseite = Kategorien per Checkbox anwaehlen + Anzahl Fragen
@@ -30,7 +34,7 @@
   'use strict';
 
   // Standard-Anzahl Fragen eines Quiz (leeres Feld = alle verfuegbaren)
-  const DEFAULT_QUESTION_COUNT = 20;
+  const DEFAULT_QUESTION_COUNT = 30;
 
   function img(name, height = 100) {
     return `<img src="signs/${name}.png" alt="" style="height:${height}px;width:auto;">`;
@@ -41,8 +45,11 @@
   // Release-Modus: ohne den Query-Parameter "?dev" werden nur die fuer die
   // Veroeffentlichung freigegebenen Kategorien angezeigt, mit "?dev" alle.
   const IS_DEV = new URLSearchParams(window.location.search).has('dev');
-  const RELEASED_CATEGORIES = ['kap1', 'kap2', 'kap21'];
+  const RELEASED_CATEGORIES = ['kap1', 'kap2', 'kap21', 'kap22'];
   if (!IS_DEV) CATEGORIES = CATEGORIES.filter(c => RELEASED_CATEGORIES.includes(c.id));
+  // Nur-Beispiel-Modus: der Query-Parameter "eg" (exempli gratia) beschraenkt
+  // den Fragen-Pool auf die Beispiel-Fragen (example: true) – reine Anzeige.
+  const EXAMPLES_ONLY = new URLSearchParams(window.location.search).has('eg');
   let sortedCategories = [];
   let loadErrors = [];
 
@@ -65,9 +72,10 @@
   function validateCategory(cat, fileName) {
     const errs = [];
     if (!cat.name) errs.push('fehlender name');
-    // Modus-Labels muessen die Kategorien selbst mitbringen
-    const hasSign = (cat.questions || []).some(q => q.sign);
-    const hasReverse = (cat.questions || []).some(q => q.reverse);
+    // Modus-Labels muessen die Kategorien selbst mitbringen (Beispiele haben
+    // keine Richtung und loesen modes nicht aus)
+    const hasSign = (cat.questions || []).some(q => q.sign && !q.example);
+    const hasReverse = (cat.questions || []).some(q => q.reverse && !q.example);
     if ((hasSign || hasReverse) && !cat.modes) errs.push('fehlender modes (noetig bei Zeichen- oder reverse-Fragen)');
     const seen = new Set();
     (cat.questions || []).forEach((qq, i) => {
@@ -75,6 +83,13 @@
       if (qq.nr) {
         if (seen.has(qq.nr)) errs.push(`${label}: doppelte nr`);
         seen.add(qq.nr);
+      }
+      // Beispiel: nur Zeichen + Erklärung, weder forward- noch reverse-Block
+      if (qq.example) {
+        if (typeof qq.text !== 'string' || !qq.text.trim()) errs.push(`${label}: text (Erklärung) fehlt beim Beispiel`);
+        if (qq.forward) errs.push(`${label}: forward-Block unzulaessig bei Beispiel`);
+        if (qq.reverse) errs.push(`${label}: Beispiel hat nie eine Rueckfrage`);
+        return;
       }
       if (!qq.forward) { errs.push(`${label}: kein forward-Block`); return; }
       validateBlock(qq.forward, 'forward', label, errs);
@@ -119,6 +134,10 @@
     CATEGORIES.forEach(cat => {
       cat.prefix = cat.nr || cat.id;
       (cat.questions || []).forEach((qq, i) => {
+        if (qq.example) {
+          if (!qq.nr) qq.nr = `${cat.prefix}-${i + 1}`;
+          return; // Beispiele haben keine forward-/reverse-Bloecke
+        }
         normalizeBlock(qq.forward);
         if (qq.reverse) normalizeBlock(qq.reverse);
         if (!qq.nr) qq.nr = `${cat.prefix}-${i + 1}`;
@@ -158,6 +177,7 @@
   const questionDisplay = document.getElementById('question-display');
   const answerOptions = document.getElementById('answer-options');
   const feedback = document.getElementById('feedback');
+  const exampleText = document.getElementById('example-text');
   const btnNext = document.getElementById('btn-next');
   const btnBack = document.getElementById('btn-back');
   const btnRetry = document.getElementById('btn-retry');
@@ -177,12 +197,13 @@
   }
 
   function availableQuestionCount() {
-    return selectedCategories().reduce((n, cat) => n + (cat.questions || []).length, 0);
+    return selectedCategories().reduce((n, cat) =>
+      n + (cat.questions || []).filter(q => !EXAMPLES_ONLY || q.example).length, 0);
   }
 
   function refreshSetupState() {
     const available = availableQuestionCount();
-    countHint.textContent = `${available} Fragen verfügbar`;
+    countHint.textContent = `${available} ${EXAMPLES_ONLY ? 'Beispiele' : 'Fragen'} verfügbar`;
     btnStart.disabled = available === 0;
   }
 
@@ -212,7 +233,9 @@
     // Anzahl begrenzt. Richtung (vorwaerts/rueckwaerts) wird pro Frage zufaellig
     // bestimmt; Fragen ohne reverse-Block sind immer vorwaerts.
     const pool = [];
-    quiz.categories.forEach(cat => (cat.questions || []).forEach(q => pool.push({ cat, q })));
+    quiz.categories.forEach(cat => (cat.questions || []).forEach(q => {
+      if (!EXAMPLES_ONLY || q.example) pool.push({ cat, q });
+    }));
     const shuffled = pool.sort(() => Math.random() - 0.5);
     const count = Math.min(quiz.count, shuffled.length);
     currentQuestions = shuffled.slice(0, count).map(({ cat, q }) => ({
@@ -239,6 +262,30 @@
   function renderQuestion() {
     answered = false;
     const { q, reverse } = currentQuestions[currentIndex];
+
+    // Beispiel: nur anzeigen, nicht beantworten – direkt "Weiter".
+    if (q.example) {
+      quizCounter.textContent = `Beispiel ${q.nr} · ${currentIndex + 1}/${currentQuestions.length}`;
+      progressFill.style.width = `${((currentIndex + 1) / currentQuestions.length) * 100}%`;
+      questionPrompt.textContent = 'Beispiel';
+      // Zeichen allein im question-display (wie bei Zeichenfragen), die
+      // Erklaerung steht darunter in einer eigenen Textbox. Hat ein Beispiel
+      // kein Zeichen, faellt die Erklaerung ins question-display zurueck.
+      if (q.sign) {
+        questionDisplay.innerHTML = q.sign;
+        exampleText.textContent = q.text;
+        exampleText.classList.remove('hidden');
+      } else {
+        questionDisplay.innerHTML = `<div class="text-question">${escapeHtml(q.text)}</div>`;
+        exampleText.classList.add('hidden');
+      }
+      answerOptions.innerHTML = '';
+      feedback.className = 'feedback hidden';
+      btnNext.classList.remove('hidden');
+      return;
+    }
+    exampleText.classList.add('hidden');
+
     const eff = reverse ? q.reverse : q.forward;
 
     // Progress (mit eindeutiger Fragenummer, z. B. 2.1-3)
@@ -330,7 +377,8 @@
 
   function showResults() {
     showScreen('results');
-    const total = currentQuestions.length;
+    // Beispiele sind nicht beantwortbar und zaehlen nicht in die Wertung
+    const total = currentQuestions.filter(cq => !cq.q.example).length;
     const pct = total > 0 ? (score / total) * 100 : 0;
 
     document.getElementById('results-score').textContent = score;
@@ -344,7 +392,8 @@
     arc.style.stroke = pct >= 70 ? '#4CAF50' : pct >= 40 ? '#ff9800' : '#f44336';
 
     let msg;
-    if (pct === 100) msg = 'Perfekt! Du kennst die taktischen Zeichen im Schlaf.';
+    if (total === 0) msg = 'Nur Beispiele betrachtet – hier gibt es nichts zu werten.';
+    else if (pct === 100) msg = 'Perfekt! Du kennst die taktischen Zeichen im Schlaf.';
     else if (pct >= 80) msg = 'Sehr gut! Fast alle Zeichen sitzen.';
     else if (pct >= 60) msg = 'Gut! Noch ein bisschen üben und es klappt.';
     else if (pct >= 40) msg = 'Ausbaufähig – weiterlernen lohnt sich!';
