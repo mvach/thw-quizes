@@ -22,7 +22,7 @@
  * (Fragen ohne reverse-Block immer vorwaerts).
  * Beispiel-Fragen ({ nr, sign, example: true, text }) sind keine Fragen im
  * engeren Sinn: sie zeigen nur ein Zeichen plus Erklärung an, ohne Antwort-
- * Optionen und ohne Rückfrage; im Quiz laeuft der "Nächste Frage"-Button
+ * Optionen und ohne Rückfrage; im Quiz laeuft der "Weiter"-Button
  * sofort. Sie zaehlen nicht in die Punktwertung.
  * Bei Zeichenfragen sind die reverse-Optionen Zeichen-Dateinamen (ohne .png);
  * fehlt das Bild (Legacy-Begriff ohne Zeichen), rendert die App einen Text-Button.
@@ -263,7 +263,7 @@
     answered = false;
     const { q, reverse } = currentQuestions[currentIndex];
 
-    // Beispiel: nur anzeigen, nicht beantworten – direkt "Nächste Frage".
+    // Beispiel: nur anzeigen, nicht beantworten – direkt "Weiter".
     if (q.example) {
       quizCounter.textContent = `Beispiel ${q.nr} · ${currentIndex + 1}/${currentQuestions.length}`;
       progressFill.style.width = `${((currentIndex + 1) / currentQuestions.length) * 100}%`;

@@ -93,7 +93,7 @@ Jede Frage besteht aus einem `forward`-Block und optional einem `reverse`-Block 
 gleich aufgebaut (`prompt`, `text`, `options`, `correctIndex`); der Quiz-Modus wählt nur
 noch den Block aus. Ausnahme **Beispiel-Fragen** (`"example": true`): nur `sign` und ein
 `text` mit der Erklärung, ohne Blöcke – sie werden im Quiz nur angezeigt (sofortiger
-„Nächste Frage“-Button, keine Rückfrage, keine Punkte) und im Editor per Checkbox
+„Weiter“-Button, keine Rückfrage, keine Punkte) und im Editor per Checkbox
 „Beispiel“ markiert.
 
 **Fragen-Editor** (`editor/editor.html`, liegt neben `page/` und lädt Daten/Zeichen per `../page/…`): zeigt jede Frage als Formular im gleichen Aufbau
