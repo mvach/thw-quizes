@@ -2742,7 +2742,7 @@ CATEGORIES_DATA.push({
       "nr": "2.2-120",
       "sign": "pers_orgl",
       "example": true,
-      "text": "Beispiel eines Organisatorischen Leiters/in des Arbeiter- Samariter-Bundes"
+      "text": "Beispiel eines Organisatorischen Leiters/in des Arbeiter-Samariter-Bundes"
     },
     {
       "nr": "2.2-121",
@@ -2833,6 +2833,12 @@ CATEGORIES_DATA.push({
       "sign": "bsp_fz_nef",
       "example": true,
       "text": "Beispiel eines Notarzteinsatzfahrzeugs"
+    },
+    {
+      "nr": "2.2-145",
+      "sign": "bsp_seg_asb_a_stadt",
+      "example": true,
+      "text": "Beispiel einer Schnelle-Einsatz-Gruppe Sanitätsdienst des Arbeiter-Samariter-Bundes aus A-STADT"
     }
   ]
 });
