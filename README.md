@@ -32,6 +32,9 @@ Veroeffentlicht (ohne Query-Parameter sichtbar) sind die Kategorien **1**, **2**
 Alle weiteren Kategorien sind in Arbeit und erscheinen nur mit dem Query-Parameter `dev`
 (z. B. `http://localhost:8000/?dev`).
 
+Mit dem Query-Parameter `eg` (z. B. `http://localhost:8000/?eg`) zeigt
+das Quiz nur die Beispiel-Fragen der gewählten Kategorien – reine Anzeige ohne Wertung.
+
 ## Lokal starten
 
 ```bash

@@ -47,6 +47,9 @@
   const IS_DEV = new URLSearchParams(window.location.search).has('dev');
   const RELEASED_CATEGORIES = ['kap1', 'kap2', 'kap21', 'kap22'];
   if (!IS_DEV) CATEGORIES = CATEGORIES.filter(c => RELEASED_CATEGORIES.includes(c.id));
+  // Nur-Beispiel-Modus: der Query-Parameter "eg" (exempli gratia) beschraenkt
+  // den Fragen-Pool auf die Beispiel-Fragen (example: true) – reine Anzeige.
+  const EXAMPLES_ONLY = new URLSearchParams(window.location.search).has('eg');
   let sortedCategories = [];
   let loadErrors = [];
 
@@ -174,6 +177,7 @@
   const questionDisplay = document.getElementById('question-display');
   const answerOptions = document.getElementById('answer-options');
   const feedback = document.getElementById('feedback');
+  const exampleText = document.getElementById('example-text');
   const btnNext = document.getElementById('btn-next');
   const btnBack = document.getElementById('btn-back');
   const btnRetry = document.getElementById('btn-retry');
@@ -193,12 +197,13 @@
   }
 
   function availableQuestionCount() {
-    return selectedCategories().reduce((n, cat) => n + (cat.questions || []).length, 0);
+    return selectedCategories().reduce((n, cat) =>
+      n + (cat.questions || []).filter(q => !EXAMPLES_ONLY || q.example).length, 0);
   }
 
   function refreshSetupState() {
     const available = availableQuestionCount();
-    countHint.textContent = `${available} Fragen verfügbar`;
+    countHint.textContent = `${available} ${EXAMPLES_ONLY ? 'Beispiele' : 'Fragen'} verfügbar`;
     btnStart.disabled = available === 0;
   }
 
@@ -228,7 +233,9 @@
     // Anzahl begrenzt. Richtung (vorwaerts/rueckwaerts) wird pro Frage zufaellig
     // bestimmt; Fragen ohne reverse-Block sind immer vorwaerts.
     const pool = [];
-    quiz.categories.forEach(cat => (cat.questions || []).forEach(q => pool.push({ cat, q })));
+    quiz.categories.forEach(cat => (cat.questions || []).forEach(q => {
+      if (!EXAMPLES_ONLY || q.example) pool.push({ cat, q });
+    }));
     const shuffled = pool.sort(() => Math.random() - 0.5);
     const count = Math.min(quiz.count, shuffled.length);
     currentQuestions = shuffled.slice(0, count).map(({ cat, q }) => ({
@@ -261,13 +268,23 @@
       quizCounter.textContent = `Beispiel ${q.nr} · ${currentIndex + 1}/${currentQuestions.length}`;
       progressFill.style.width = `${((currentIndex + 1) / currentQuestions.length) * 100}%`;
       questionPrompt.textContent = 'Beispiel';
-      questionDisplay.innerHTML = (q.sign ? q.sign : '')
-        + `<div class="text-question">${escapeHtml(q.text)}</div>`;
+      // Zeichen allein im question-display (wie bei Zeichenfragen), die
+      // Erklaerung steht darunter in einer eigenen Textbox. Hat ein Beispiel
+      // kein Zeichen, faellt die Erklaerung ins question-display zurueck.
+      if (q.sign) {
+        questionDisplay.innerHTML = q.sign;
+        exampleText.textContent = q.text;
+        exampleText.classList.remove('hidden');
+      } else {
+        questionDisplay.innerHTML = `<div class="text-question">${escapeHtml(q.text)}</div>`;
+        exampleText.classList.add('hidden');
+      }
       answerOptions.innerHTML = '';
       feedback.className = 'feedback hidden';
       btnNext.classList.remove('hidden');
       return;
     }
+    exampleText.classList.add('hidden');
 
     const eff = reverse ? q.reverse : q.forward;
 
@@ -375,7 +392,8 @@
     arc.style.stroke = pct >= 70 ? '#4CAF50' : pct >= 40 ? '#ff9800' : '#f44336';
 
     let msg;
-    if (pct === 100) msg = 'Perfekt! Du kennst die taktischen Zeichen im Schlaf.';
+    if (total === 0) msg = 'Nur Beispiele betrachtet – hier gibt es nichts zu werten.';
+    else if (pct === 100) msg = 'Perfekt! Du kennst die taktischen Zeichen im Schlaf.';
     else if (pct >= 80) msg = 'Sehr gut! Fast alle Zeichen sitzen.';
     else if (pct >= 60) msg = 'Gut! Noch ein bisschen üben und es klappt.';
     else if (pct >= 40) msg = 'Ausbaufähig – weiterlernen lohnt sich!';
