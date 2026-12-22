@@ -37,7 +37,10 @@ Bewährte Technik (Referenz: `gen/extract_todo_signs.py`, `gen/extract_abb5_9.py
 1. Tabellenzeile über den Label-Text lokalisieren (`get_text('dict')`).
 2. Vektorzeichnungen in der Zeichen-Spalte gruppieren (`get_drawings`) → Crop-Rechteck.
 3. Region mit hoher Auflösung rendern (400 DPI), Hintergrund mit PIL transparent machen,
-   Weißraum trimmen, etwas Padding (≈18 px).
+   Weißraum trimmen, etwas Padding (≈18 px). **Nur den von außen erreichbaren Hintergrund
+   transparent machen** (Flood-Fill vom Bildrand über die Hintergrundfarben-Kandidaten):
+   Weiß innerhalb eines taktischen Zeichens – weiße Schrift auf blauem Grund, weiße
+   Innenflächen, Symbole – **darf nie transparent werden.**
 4. Eingebettete Bilder (Rastergrafiken im PDF, `gen/pdf_images/`) direkt ausschneiden.
 5. Ziel: `page/signs/<name>.png`. Der Dateiname ohne `.png` ist die ID im Fragen-Daten.
 6. Danach `gen/build_sign_manifest.py` ausführen – es erzeugt `page/signs-manifest.js`
@@ -223,6 +226,7 @@ Diese Regeln haben wir uns teuer erarbeitet:
 | Einfügen neuer Fragen mitten in eine Kategorie brachte die laufenden Nummern aus der Reihe | `nr` = Kapitelpräfix + laufende Nr., Position im `questions`-Array soll der Script-Reihenfolge folgen | Einfüge-Skript: Folgefragen in einem Regex-Durchlauf um N hochzählen, eindeutige Einfügemarke (erste verschobene Frage), Validierung auf doppelte `nr` (Schritt 3.9) |
 | Gleiche Begriffe nach Neu-Autorierung doppelt geschrieben („Schnell-Einsatz-Einheit Bergung Ausland" vs. „…-Bergung-Ausland", „Wasserschaden / Pumpen" vs. „Wasserschaden/Pumpen") | Quell-PDF nutzt in verschiedenen Tabellen abweichende Schreibweisen; Regel „kanonische Namen" verlangt exakt eine | vor dem Autorieren Begriffe der neuen Tabelle gegen bestehende Fragen greppen, alle Vorkommen vereinheitlichen; PDF-Tyos zur kanonischen Form korrigieren (Schritt 3.9) |
 | Abkürzungs-Tabellen (Tab. 6/7: Darstellung = Text statt Symbol) | Tabellen des THW listen für Fachaufgaben/Funktionen Abkürzungen statt Zeichen | Textfragen in beide Richtungen (Begriff → Abkürzung, Abkürzung → Begriff), Distraktoren = echte Abkürzungen derselben Tabelle in Verwechsel-Familien (Schritt 3.8) |
+| Weiße Flächen innerhalb des Zeichens wurden transparent (z. B. weiße Schrift auf blauem Grund, weiße Innenräume) – auf weißem Quiz-Hintergrund unsichtbar, auf farbigem Grund Löcher im Zeichen | Eckfarben-Transparenz entfernt JEDES Pixel in Hintergrundfarbe, auch eingeschlossene Innenflächen | Weiß innerhalb eines Zeichens nie transparent: Hintergrund nur per Flood-Fill vom Bildrand entfernen, eingeschlossene Flächen bleiben opak weiß (Schritt 2.3; Reparaturbestand `gen/fix_enclosed_white.py`) |
 
 ## Werkzeuge
 

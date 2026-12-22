@@ -2668,478 +2668,141 @@ CATEGORIES_DATA.push({
     },
     {
       "nr": "2.2-108",
-      "sign": "org_thw",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Hilfsorganisationen",
-          "Technisches Hilfswerk",
-          "Einrichtungen der Führung",
-          "Feuerwehr"
-        ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Technisches Hilfswerk",
-        "options": [
-          "org_hiorg",
-          "org_thw",
-          "org_fuehrung",
-          "org_fw"
-        ],
-        "correctIndex": 1
-      }
-    },
-    {
-      "nr": "2.2-109",
-      "sign": "org_pol",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Technisches Hilfswerk",
-          "Bundeswehr",
-          "Feuerwehr",
-          "Polizeien / Zoll"
-        ],
-        "correctIndex": 3
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Polizeien / Zoll",
-        "options": [
-          "org_thw",
-          "Bundeswehr",
-          "org_fw",
-          "org_pol"
-        ],
-        "correctIndex": 3
-      }
+      "sign": "bsp_zugbefehlsstelle_tz",
+      "example": true,
+      "text": "Beispiel einer Zugbefehlsstelle eines Technischen Zuges des Technischen Hilfswerks"
     },
     {
       "nr": "2.2-110",
       "sign": "org_hiorg",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Feuerwehr",
-          "Einrichtungen der Führung",
-          "Technisches Hilfswerk",
-          "Hilfsorganisationen"
-        ],
-        "correctIndex": 3
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Hilfsorganisationen",
-        "options": [
-          "org_fw",
-          "org_fuehrung",
-          "org_thw",
-          "org_hiorg"
-        ],
-        "correctIndex": 3
-      }
+      "example": true,
+      "text": "Beispiel einer Führungsperson des Deutschen Roten Kreuzes"
+    },
+    {
+      "nr": "2.2-109",
+      "sign": "bsp_fz_wasser_bpol",
+      "example": true,
+      "text": "Beispiel eines wassergebundenen Fahrzeugs der Bundespolizei"
     },
     {
       "nr": "2.2-111",
       "sign": "org_fuehrung",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Technisches Hilfswerk",
-          "Einrichtungen der Führung",
-          "Hilfsorganisationen",
-          "Feuerwehr"
-        ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Einrichtungen der Führung",
-        "options": [
-          "org_thw",
-          "org_fuehrung",
-          "org_hiorg",
-          "org_fw"
-        ],
-        "correctIndex": 1
-      }
+      "example": true,
+      "text": "Beispiel eine Führungsstelle der Bundeswehr"
     },
     {
       "nr": "2.2-112",
       "sign": "org_sonstige",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Bundeswehr",
-          "Einrichtungen der Führung",
-          "Sonstige Einrichtungen der Gefahrenabwehr",
-          "Polizeien / Zoll"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Sonstige Einrichtungen der Gefahrenabwehr",
-        "options": [
-          "Bundeswehr",
-          "org_fuehrung",
-          "org_sonstige",
-          "org_pol"
-        ],
-        "correctIndex": 2
-      }
+      "example": true,
+      "text": "Beispiel eines Landratsamt als Sonstige Einrichtung der Gefahrenabwehr"
     },
     {
       "nr": "2.2-113",
-      "sign": "gz_fuehrung",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Logistik",
-          "Ortsfest",
-          "Unterstellung",
-          "Führung"
-        ],
-        "correctIndex": 3
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Führung",
-        "options": [
-          "gz_logistik",
-          "Ortsfest",
-          "gz_unterstellung",
-          "gz_fuehrung"
-        ],
-        "correctIndex": 3
-      }
+      "sign": "bsp_versorgungsstelle_verpflegung",
+      "example": true,
+      "text": "Beispiel einer Versorgungsstelle Verpflegung als Teil der Führungsorganisation"
     },
     {
       "nr": "2.2-114",
-      "sign": "gz_logistik",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Gefahr",
-          "Führung",
-          "Befehlsstelle",
-          "Logistik"
-        ],
-        "correctIndex": 3
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Logistik",
-        "options": [
-          "gz_hazard",
-          "gz_fuehrung",
-          "gz_befehlsstelle",
-          "gz_logistik"
-        ],
-        "correctIndex": 3
-      }
+      "sign": "bsp_versorgungsstelle_materialerhaltung",
+      "example": true,
+      "text": "Beispiel einer Versorgungsstelle Materialerhaltung"
     },
     {
       "nr": "2.2-115",
-      "sign": "thw_b",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Ortung",
-          "Räumen",
-          "Bergung",
-          "Brückenbau"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Bergung",
-        "options": [
-          "thw_o",
-          "Räumen",
-          "thw_b",
-          "Brückenbau"
-        ],
-        "correctIndex": 2
-      }
+      "sign": "bsp_gliederung_logistik_drk",
+      "example": true,
+      "text": "Beispiel einer Einheit der Logistik des Deutschen Roten Kreuzes"
     },
     {
       "nr": "2.2-116",
-      "sign": "thw_o",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Ortung",
-          "Infrastruktur",
-          "Ölschaden",
-          "Logistik"
-        ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Ortung",
-        "options": [
-          "thw_o",
-          "Infrastruktur",
-          "Ölschaden",
-          "gz_logistik"
-        ],
-        "correctIndex": 0
-      }
+      "sign": "bsp_hoehenrettungsgruppe_fw",
+      "example": true,
+      "text": "Beispiel einer Höhenrettungsgruppe der Feuerwehr (Invertzeichen)"
     },
     {
       "nr": "2.2-117",
-      "sign": "thw_o_a",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Fachgruppe Infrastruktur",
-          "Fachgruppe Ortung, Typ A",
-          "Fachgruppe Logistik",
-          "Ortsbeauftragte/r"
-        ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Fachgruppe Ortung, Typ A",
-        "options": [
-          "thw_i",
-          "thw_o_a",
-          "Fachgruppe Logistik",
-          "Ortsbeauftragte/r"
-        ],
-        "correctIndex": 1
-      }
+      "sign": "bsp_gkw_thw_invert",
+      "example": true,
+      "text": "Beispiel eines Gerätekraftwagens des Technischen Hilfswerks (Invertzeichen)"
     },
     {
       "nr": "2.2-118",
-      "sign": "thw_i",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Instandsetzung",
-          "Logistik",
-          "Fachgruppe Infrastruktur",
-          "Fachgruppe Ortung"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Fachgruppe Infrastruktur",
-        "options": [
-          "Instandsetzung",
-          "gz_logistik",
-          "thw_i",
-          "Fachgruppe Ortung"
-        ],
-        "correctIndex": 2
-      }
+      "sign": "bsp_bergungsgruppe_thw_invert",
+      "example": true,
+      "text": "Beispiel einer Bergungsgruppe des Technischen Hilfswerks (Invertzeichen)"
     },
     {
       "nr": "2.2-119",
-      "sign": "thw_f",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Feldlager",
-          "Fernmeldekraftwagen",
-          "Fachgruppe Führungsunterstützung",
-          "Fachzug"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Fachgruppe Führungsunterstützung",
-        "options": [
-          "Feldlager",
-          "Fernmeldekraftwagen",
-          "thw_f",
-          "Fachzug"
-        ],
-        "correctIndex": 2
-      }
+      "sign": "pers_el",
+      "example": true,
+      "text": "Beispiel einer Einsatzleiter/in der Feuerwehr"
     },
     {
       "nr": "2.2-120",
-      "sign": "thw_logv",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Führung",
-          "Logistik-Materialerhaltung",
-          "Logistik-Verpflegung",
-          "Bergung"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Logistik-Verpflegung",
-        "options": [
-          "gz_fuehrung",
-          "Logistik-Materialerhaltung",
-          "thw_logv",
-          "thw_b"
-        ],
-        "correctIndex": 2
-      }
+      "sign": "pers_orgl",
+      "example": true,
+      "text": "Beispiel eines Organisatorischen Leiters/in des Arbeiter- Samariter-Bundes"
     },
     {
       "nr": "2.2-121",
-      "sign": "pers_el",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Ortsbeauftragte/r",
-          "Einsatzleiter/in",
-          "Sachgebietsleiter/in",
-          "Organisatorische/r Leiter/in"
-        ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Einsatzleiter/in",
-        "options": [
-          "Ortsbeauftragte/r",
-          "pers_el",
-          "pers_sgl",
-          "pers_orgl"
-        ],
-        "correctIndex": 1
-      }
+      "sign": "pers_sgl",
+      "example": true,
+      "text": "Beispiel eines Sachgebietsleiter/in des THW"
     },
     {
       "nr": "2.2-122",
-      "sign": "pers_orgl",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Organisationsleiter/in",
-          "Organisatorische/r Leiter/in",
-          "Ortsleiter/in",
-          "Ortsbeauftragte/r"
-        ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Organisatorische/r Leiter/in",
-        "options": [
-          "Organisationsleiter/in",
-          "pers_orgl",
-          "Ortsleiter/in",
-          "Ortsbeauftragte/r"
-        ],
-        "correctIndex": 1
-      }
+      "sign": "bsp_zugfuehrer_fachzug_logistik",
+      "example": true,
+      "text": "Beispiel Zugführer/in eines Fachzuges Logistik des Technischen Hilfswerks"
     },
     {
       "nr": "2.2-123",
-      "sign": "pers_sgl",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Sicherheitsgetline/in",
-          "Sachbearbeiter/in",
-          "Stabsgruppenleiter/in",
-          "Sachgebietsleiter/in"
-        ],
-        "correctIndex": 3
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Sachgebietsleiter/in",
-        "options": [
-          "Sicherheitsgetline/in",
-          "Sachbearbeiter/in",
-          "Stabsgruppenleiter/in",
-          "pers_sgl"
-        ],
-        "correctIndex": 3
-      }
+      "sign": "bsp_massnahme_retten_hoehen_tiefen",
+      "example": true,
+      "text": "Beispiel Maßnahme Retten aus Höhen u. Tiefen"
     },
     {
       "nr": "2.2-124",
-      "sign": "pers_ob",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Zugführer/in",
-          "Gruppenführer/in",
-          "Ortsbeauftragte/r (THW)",
-          "Einsatzleiter/in"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Ortsbeauftragte/r (THW)",
-        "options": [
-          "Zugführer/in",
-          "Gruppenführer/in",
-          "pers_ob",
-          "pers_el"
-        ],
-        "correctIndex": 2
-      }
+      "sign": "bsp_trupp_verpflegung_mhd",
+      "example": true,
+      "text": "Beispiel eines Verpflegungstrupps des Malteser Hilfsdienstes"
     },
     {
       "nr": "2.2-125",
-      "sign": "pers_tebe",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Technische/r Berater/in (Baufachberater)",
-          "Verbindungsperson",
-          "Gruppenführer/in",
-          "Fachberater/in"
-        ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Technische/r Berater/in (Baufachberater)",
-        "options": [
-          "pers_tebe",
-          "pers_verp",
-          "Gruppenführer/in",
-          "Fachberater/in"
-        ],
-        "correctIndex": 0
-      }
+      "sign": "bsp_massnahme_zeltbau",
+      "example": true,
+      "text": "Beispiel Maßnahme Zeltbau"
     },
     {
       "nr": "2.2-126",
+      "sign": "bsp_anhaenger_zelte",
+      "example": true,
+      "text": "Beispiel eines Anhängers mit Zelten"
+    },
+    {
+      "nr": "2.2-127",
+      "sign": "bsp_brauchwasserstelle",
+      "example": true,
+      "text": "Beispiel einer Brauchwasserstelle"
+    },
+    {
+      "nr": "2.2-128",
+      "sign": "bsp_fahrzeug_trinkwasser",
+      "example": true,
+      "text": "Beispiel eines Fahrzeugs mit Trinkwasser"
+    },
+    {
+      "nr": "2.2-138",
+      "sign": "pers_tebe",
+      "example": true,
+      "text": "Beispiel eines Baufachberaters des THW"
+    },
+    {
+      "nr": "2.2-139",
       "sign": "pers_verp",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Verantwortliche Person",
-          "Versorgungspunkt",
-          "Verpflegungsstelle",
-          "Verbindungsperson"
-        ],
-        "correctIndex": 3
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Verbindungsperson",
-        "options": [
-          "Verantwortliche Person",
-          "Versorgungspunkt",
-          "Verpflegungsstelle",
-          "pers_verp"
-        ],
-        "correctIndex": 3
-      }
+      "example": true,
+      "text": "Beispiel einer Verbindungsperson der Polizei"
     }
   ]
 });

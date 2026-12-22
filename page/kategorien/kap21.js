@@ -1009,7 +1009,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Zug des THW aus A-STADT",
           "Trupp des THW aus A-STADT",
-          "Zugtrupp (Trupp des Zuges) eines Technischen Zuges des THW aus A-STADT",
+          "Zugtrupp des THW aus A-STADT",
           "Zugbefehlsstelle eines Technischen Zuges des THW aus A-STADT"
         ],
         "correctIndex": 2
