@@ -172,7 +172,6 @@
   const btnStart = document.getElementById('btn-start');
   const quizCounter = document.getElementById('quiz-counter');
   const progressFill = document.getElementById('progress-fill');
-  const scoreEl = document.getElementById('score');
   const questionPrompt = document.getElementById('question-prompt');
   const questionDisplay = document.getElementById('question-display');
   const answerOptions = document.getElementById('answer-options');
@@ -245,7 +244,6 @@
     }));
     currentIndex = 0;
     score = 0;
-    scoreEl.textContent = '0';
     showScreen('quiz');
     renderQuestion();
   }
@@ -265,7 +263,7 @@
 
     // Beispiel: nur anzeigen, nicht beantworten – direkt "Weiter".
     if (q.example) {
-      quizCounter.textContent = `Beispiel ${q.nr} · ${currentIndex + 1}/${currentQuestions.length}`;
+      quizCounter.textContent = `${currentIndex + 1}/${currentQuestions.length}`;
       progressFill.style.width = `${((currentIndex + 1) / currentQuestions.length) * 100}%`;
       questionPrompt.textContent = 'Beispiel';
       // Zeichen allein im question-display (wie bei Zeichenfragen), die
@@ -288,8 +286,8 @@
 
     const eff = reverse ? q.reverse : q.forward;
 
-    // Progress (mit eindeutiger Fragenummer, z. B. 2.1-3)
-    quizCounter.textContent = `Frage ${q.nr} · ${currentIndex + 1}/${currentQuestions.length}`;
+    // Progress (Positionszaehler)
+    quizCounter.textContent = `${currentIndex + 1}/${currentQuestions.length}`;
     progressFill.style.width = `${(currentIndex / currentQuestions.length) * 100}%`;
 
     // Fragentitel steht im Block
@@ -353,7 +351,6 @@
     if (isCorrect) {
       btn.classList.add('correct');
       score++;
-      scoreEl.textContent = score;
       feedback.textContent = 'Richtig!';
       feedback.className = 'feedback correct';
     } else {

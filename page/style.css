@@ -143,11 +143,6 @@ header h1 {
   transition: width 0.3s;
 }
 
-.quiz-score {
-  font-weight: 600;
-  color: var(--thw-blue);
-}
-
 /* Question Area */
 .question-area {
   background: var(--color-card);
