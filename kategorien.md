@@ -15,6 +15,7 @@ teilweise abgedeckt:
   - Tab. 6 „Aufgabendarstellung der Einheiten/Teileinheiten im THW" (S. 34–36) abgedeckt (Fragen 2.2-48..2.2-78, Textfragen mit beiden Richtungen: Fachaufgabe → Abkürzung und Abkürzung → Fachaufgabe, Distraktoren aus derselben Verwechsel-Familie; inhaltlich überschneiden sich die Rückrichtungen mit den älteren Abkürzungsfragen 2.2-127..2.2-159; kanonische Schreibweisen der Tab. 6 dafür in bestehenden Fragen vereinheitlicht: SEEBA/SEEWA mit Bindestrichen, „Wasserschaden/Pumpen" ohne Leerzeichen)
   - Tab. 7 „Abkürzungen für bestimmte Funktionen im THW" (S. 38–40) abgedeckt (Fragen 2.2-79..2.2-106, Textfragen mit beiden Richtungen: Funktion → Abkürzung und Abkürzung → Funktion, Distraktoren aus derselben Tabelle; PDF-Typo „Ortbeauftragte/r" zu „Ortsbeauftragte/r" kanonisiert)
   - offen: Beispiele Abb. 17/18/20 (S. 29/32–33/34)
+- Abb. 27 „Beispiel Stellen" (S. 42): Meldekopf als Beispiel 2.2-140 abgedeckt (`bsp_meldekopf.png`, 400-DPI-Extraktion); übrige Abb.-27-Stellen (LSt THW, Lotsenstelle, Tankstelle, Leitstelle Fw, Bereitstellungsraum, Hubschrauberlandeplatz, Rettungsmittelhalteplatz, Behandlungsplatz DRK, Stelle Entsorgung/Gasflaschenlager/Sanitär) offen
 
 ## IGNORED FOR NOW
 

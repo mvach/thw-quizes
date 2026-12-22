@@ -2803,6 +2803,12 @@ CATEGORIES_DATA.push({
       "sign": "pers_verp",
       "example": true,
       "text": "Beispiel einer Verbindungsperson der Polizei"
+    },
+    {
+      "nr": "2.2-140",
+      "sign": "bsp_meldekopf",
+      "example": true,
+      "text": "Beispiel eines Meldekopfs als Teil der Führungsorganisation"
     }
   ]
 });
