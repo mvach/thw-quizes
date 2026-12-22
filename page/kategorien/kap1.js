@@ -12,7 +12,7 @@ CATEGORIES_DATA.push({
   "questions": [
     {
       "nr": "1-1",
-      "sign": "formation",
+      "sign": "gz_formation",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -27,17 +27,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Taktische Formation (Einheit/Teileinheit)",
         "options": [
-          "person",
-          "formation",
-          "land_vehicle",
-          "stelle"
+          "gz_person",
+          "gz_formation",
+          "gz_land_vehicle",
+          "gz_stelle"
         ],
         "correctIndex": 1
       }
     },
     {
       "nr": "1-2",
-      "sign": "person",
+      "sign": "gz_person",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -52,17 +52,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Person",
         "options": [
-          "hazard",
-          "tier",
-          "person",
-          "measure"
+          "gz_hazard",
+          "gz_tier",
+          "gz_person",
+          "gz_measure"
         ],
         "correctIndex": 2
       }
     },
     {
       "nr": "1-3",
-      "sign": "tier",
+      "sign": "gz_tier",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -77,17 +77,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Tier",
         "options": [
-          "building",
-          "water_vehicle",
-          "tier",
-          "person"
+          "gz_building",
+          "gz_water_vehicle",
+          "gz_tier",
+          "gz_person"
         ],
         "correctIndex": 2
       }
     },
     {
       "nr": "1-4",
-      "sign": "land_vehicle",
+      "sign": "gz_land_vehicle",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -102,17 +102,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Landgebundenes Fahrzeug",
         "options": [
-          "water_vehicle",
-          "land_vehicle",
-          "hazard",
-          "formation"
+          "gz_water_vehicle",
+          "gz_land_vehicle",
+          "gz_hazard",
+          "gz_formation"
         ],
         "correctIndex": 1
       }
     },
     {
       "nr": "1-5",
-      "sign": "water_vehicle",
+      "sign": "gz_water_vehicle",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -127,17 +127,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Wassergebundenes Fahrzeug",
         "options": [
-          "measure",
-          "hazard",
-          "water_vehicle",
-          "land_vehicle"
+          "gz_measure",
+          "gz_hazard",
+          "gz_water_vehicle",
+          "gz_land_vehicle"
         ],
         "correctIndex": 2
       }
     },
     {
       "nr": "1-6",
-      "sign": "hazard",
+      "sign": "gz_hazard",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -152,17 +152,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Gefahr",
         "options": [
-          "measure",
-          "hazard",
-          "stelle",
-          "person"
+          "gz_measure",
+          "gz_hazard",
+          "gz_stelle",
+          "gz_person"
         ],
         "correctIndex": 1
       }
     },
     {
       "nr": "1-7",
-      "sign": "measure",
+      "sign": "gz_measure",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -177,17 +177,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Maßnahme",
         "options": [
-          "measure",
-          "flaeche",
-          "stelle",
-          "hazard"
+          "gz_measure",
+          "gz_flaeche",
+          "gz_stelle",
+          "gz_hazard"
         ],
         "correctIndex": 0
       }
     },
     {
       "nr": "1-8",
-      "sign": "stelle",
+      "sign": "gz_stelle",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -202,17 +202,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Stelle / Einrichtung",
         "options": [
-          "hazard",
-          "person",
-          "stelle",
-          "formation"
+          "gz_hazard",
+          "gz_person",
+          "gz_stelle",
+          "gz_formation"
         ],
         "correctIndex": 2
       }
     },
     {
       "nr": "1-9",
-      "sign": "flaeche",
+      "sign": "gz_flaeche",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -227,17 +227,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Fläche / Gebiet",
         "options": [
-          "measure",
-          "flaeche",
-          "stelle",
-          "building"
+          "gz_measure",
+          "gz_flaeche",
+          "gz_stelle",
+          "gz_building"
         ],
         "correctIndex": 1
       }
     },
     {
       "nr": "1-10",
-      "sign": "building",
+      "sign": "gz_building",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -252,17 +252,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Ortsfest / Gebäude",
         "options": [
-          "stelle",
-          "flaeche",
-          "building",
-          "befehlsstelle"
+          "gz_stelle",
+          "gz_flaeche",
+          "gz_building",
+          "gz_befehlsstelle"
         ],
         "correctIndex": 2
       }
     },
     {
       "nr": "1-11",
-      "sign": "befehlsstelle",
+      "sign": "gz_befehlsstelle",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -277,17 +277,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Befehlsstelle",
         "options": [
-          "stelle",
-          "fuehrung",
-          "befehlsstelle",
-          "building"
+          "gz_stelle",
+          "gz_fuehrung",
+          "gz_befehlsstelle",
+          "gz_building"
         ],
         "correctIndex": 2
       }
     },
     {
       "nr": "1-12",
-      "sign": "fuehrung",
+      "sign": "gz_fuehrung",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -302,17 +302,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Führungseinheit",
         "options": [
-          "unterstellung",
-          "befehlsstelle",
-          "fuehrung",
-          "logistik"
+          "gz_unterstellung",
+          "gz_befehlsstelle",
+          "gz_fuehrung",
+          "gz_logistik"
         ],
         "correctIndex": 2
       }
     },
     {
       "nr": "1-13",
-      "sign": "logistik",
+      "sign": "gz_logistik",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -327,17 +327,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Logistikeinheit",
         "options": [
-          "unterstellung",
-          "fuehrung",
-          "logistik",
-          "hazard"
+          "gz_unterstellung",
+          "gz_fuehrung",
+          "gz_logistik",
+          "gz_hazard"
         ],
         "correctIndex": 2
       }
     },
     {
       "nr": "1-14",
-      "sign": "unterstellung",
+      "sign": "gz_unterstellung",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -352,17 +352,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Unterstellung",
         "options": [
-          "fuehrung",
-          "unterstellung",
-          "zusammenarbeit",
-          "logistik"
+          "gz_fuehrung",
+          "gz_unterstellung",
+          "gz_zusammenarbeit",
+          "gz_logistik"
         ],
         "correctIndex": 1
       }
     },
     {
       "nr": "1-15",
-      "sign": "zusammenarbeit",
+      "sign": "gz_zusammenarbeit",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -377,10 +377,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Auf Zusammenarbeit angewiesen",
         "options": [
-          "measure",
-          "unterstellung",
-          "zusammenarbeit",
-          "hazard"
+          "gz_measure",
+          "gz_unterstellung",
+          "gz_zusammenarbeit",
+          "gz_hazard"
         ],
         "correctIndex": 2
       }

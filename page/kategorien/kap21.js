@@ -545,9 +545,9 @@ CATEGORIES_DATA.push({
         "text": "Sammeln",
         "options": [
           "sammeln",
-          "stelle",
+          "gz_stelle",
           "endpunkt",
-          "hazard"
+          "gz_hazard"
         ],
         "correctIndex": 0
       }

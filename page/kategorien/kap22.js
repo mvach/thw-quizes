@@ -2812,7 +2812,7 @@ CATEGORIES_DATA.push({
     },
     {
       "nr": "2.2-113",
-      "sign": "fuehrung",
+      "sign": "gz_fuehrung",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -2827,17 +2827,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Führung",
         "options": [
-          "logistik",
+          "gz_logistik",
           "Ortsfest",
-          "unterstellung",
-          "fuehrung"
+          "gz_unterstellung",
+          "gz_fuehrung"
         ],
         "correctIndex": 3
       }
     },
     {
       "nr": "2.2-114",
-      "sign": "logistik",
+      "sign": "gz_logistik",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -2852,10 +2852,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Logistik",
         "options": [
-          "hazard",
-          "fuehrung",
-          "befehlsstelle",
-          "logistik"
+          "gz_hazard",
+          "gz_fuehrung",
+          "gz_befehlsstelle",
+          "gz_logistik"
         ],
         "correctIndex": 3
       }
@@ -2905,7 +2905,7 @@ CATEGORIES_DATA.push({
           "thw_o",
           "Infrastruktur",
           "Ölschaden",
-          "logistik"
+          "gz_logistik"
         ],
         "correctIndex": 0
       }
@@ -2953,7 +2953,7 @@ CATEGORIES_DATA.push({
         "text": "Fachgruppe Infrastruktur",
         "options": [
           "Instandsetzung",
-          "logistik",
+          "gz_logistik",
           "thw_i",
           "Fachgruppe Ortung"
         ],
@@ -3002,7 +3002,7 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Logistik-Verpflegung",
         "options": [
-          "fuehrung",
+          "gz_fuehrung",
           "Logistik-Materialerhaltung",
           "thw_logv",
           "thw_b"
