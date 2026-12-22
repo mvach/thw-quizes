@@ -17,6 +17,7 @@ teilweise abgedeckt:
   - offen: Beispiele Abb. 17/18/20 (S. 29/32–33/34)
 - Abb. 27 „Beispiel Stellen" (S. 42): Meldekopf (2.2-140, `bsp_meldekopf.png`), ortsfeste Leitstelle der Feuerwehr (2.2-141, `bsp_leitstelle_fw.png`) und Stelle Entsorgung (2.2-142, `bsp_stelle_entsorgung.png`, Flood-Fill – eingeschlossenes Weiß im Kreis bleibt opak) abgedeckt (je 400-DPI-Extraktion); übrige Abb.-27-Stellen (LSt THW, Lotsenstelle, Tankstelle, Bereitstellungsraum, Hubschrauberlandeplatz, Rettungsmittelhalteplatz, Behandlungsplatz DRK, Stelle Gasflaschenlager/Sanitär) offen
 - Abb. 31 „Beispiel Gebäude" (S. 46, Abschn. 2.2.2.3): Krankenhaus als Beispiel 2.2-143 abgedeckt (`bsp_krankenhaus.png`, reine Strichzeichnung, Flood-Fill); Landratsamt, Feuerwehrhaus, Regionalstelle des THW sowie Abb. 29/30 „Stellen Logistik (SysBR)" (S. 45–46) offen
+- Abb. 32 „Beispiel Zusatzinformationen" (S. 47, Abschn. 2.2.2.4): Notarzteinsatzfahrzeug als Beispiel 2.2-144 abgedeckt (`bsp_fz_nef.png`, Strichzeichnung, Flood-Fill); Technischer Zug Typ B mit Fachgruppe Wassergefahren (TZ-W) und SEG Sanitätsdienst des ASB offen
 
 ## IGNORED FOR NOW
 

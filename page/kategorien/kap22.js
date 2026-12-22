@@ -2827,6 +2827,12 @@ CATEGORIES_DATA.push({
       "sign": "bsp_krankenhaus",
       "example": true,
       "text": "Beispiel eines Krankenhauses"
+    },
+    {
+      "nr": "2.2-144",
+      "sign": "bsp_fz_nef",
+      "example": true,
+      "text": "Beispiel eines Notarzteinsatzfahrzeugs"
     }
   ]
 });
