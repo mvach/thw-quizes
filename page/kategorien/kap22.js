@@ -2838,7 +2838,7 @@ CATEGORIES_DATA.push({
       "nr": "2.2-145",
       "sign": "bsp_seg_asb_a_stadt",
       "example": true,
-      "text": "Beispiel einer Schnelle-Einsatz-Gruppe Sanitätsdienst des Arbeiter-Samariter-Bundes aus A-STADT"
+      "text": "Beispiel einer Schnellen Einsatzgruppe des Arbeiter-Samariter-Bundes aus A-STADT"
     }
   ]
 });
