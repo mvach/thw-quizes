@@ -27,8 +27,11 @@
     .toolbar-top select { flex: 0 1 auto; min-width: 10rem; max-width: 26rem; overflow: hidden; text-overflow: ellipsis; }
     .toolbar-top #btn-save { margin-left: auto; margin-right: 0; flex: none; }
     .q-card { background: #fff; border: 1px solid #dde3ee; border-radius: 8px; padding: .75rem; margin: 0 .5rem 2rem; }
-    /* Vorwärts- und Rückwärts-Block nebeneinander; ohne reverse-Block bleibt die 2. Spalte leer */
+    /* Vorwärts- und Rückwärts-Block nebeneinander (2 Spalten) */
     .q-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-items: start; }
+    /* Nur-vorwärts-Fragen und Beispiele: ein einzelner Block nutzt die volle Breite
+       (so breit wie Vorwärts + Rückwärts zusammen) */
+    .q-blocks fieldset:only-child { grid-column: 1 / -1; }
     @media (max-width: 900px) { .q-blocks { grid-template-columns: 1fr; } }
     .q-head { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: .5rem; }
     .q-head label { font-size: .8rem; color: #555; }

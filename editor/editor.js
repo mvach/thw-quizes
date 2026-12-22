@@ -39,6 +39,12 @@
         nq.sign = q.sign;
         if (q.height !== undefined && q.height !== null) nq.height = q.height;
       }
+      if (q.example) {
+        // Beispiel: nur Zeichen + Erklärung, keine Bloecke
+        nq.example = true;
+        nq.text = q.text;
+        return nq;
+      }
       nq.forward = blockJson(q.forward, !q.sign);
       if (q.reverse) nq.reverse = blockJson(q.reverse, true);
       return nq;
@@ -49,6 +55,13 @@
   function validateQuestion(q, i) {
     const label = (q.nr || '').trim() || `Frage ${i + 1}`;
     const errs = [];
+    // Beispiel: nur Zeichen + Erklärung, weder forward- noch reverse-Block
+    if (q.example) {
+      if (!(q.text || '').trim()) errs.push(`${label}: text (Erklärung) fehlt beim Beispiel`);
+      if (q.forward) errs.push(`${label}: forward-Block unzulaessig bei Beispiel`);
+      if (q.reverse) errs.push(`${label}: Beispiel hat nie eine Rückfrage`);
+      return errs;
+    }
     const check = (b, name, needText) => {
       if (!(b.prompt || '').trim()) errs.push(`${label}: ${name}.prompt fehlt`);
       if (needText && !(b.text || '').trim()) errs.push(`${label}: ${name}.text fehlt`);
@@ -82,7 +95,7 @@
     const errs = [];
     if (!(cat.name || '').trim()) errs.push('Kategorie: name fehlt');
     if (/^\d+(\.\d+)?\.?\s/.test((cat.name || '').trim())) errs.push('Kategorie: name beginnt mit einer Kapitelnummer – diese gehört ins Feld "nr"');
-    const needsModes = (cat.questions || []).some(q => q.sign || q.reverse);
+    const needsModes = (cat.questions || []).some(q => !q.example && (q.sign || q.reverse));
     if (needsModes) {
       const m = cat.modes || {};
       if (!(m.forward || '').trim() || !(m.reverse || '').trim()) {
@@ -347,9 +360,10 @@
     const head = el('div', { class: 'q-head' });
     head.appendChild(el('label', { text: 'Nr' }));
     head.appendChild(textInput(q.nr, v => { q.nr = v; markDirty(); refreshErrs(); refreshCatErrors(); }, { class: 'nr' }));
-    // Anzeige des Zeichens der Vorwärtsfrage: zwischen Frage und Optionen (wie im Quiz)
+    // Anzeige des Zeichens: zwischen Frage und Optionen (wie im Quiz).
+    // Bei Beispielen steht das Zeichen-Feld immer bereit (auch leer).
     let signImgEl = null;
-    if (q.sign) {
+    if (q.sign || q.example) {
       head.appendChild(el('label', { text: 'Zeichen' }));
       const miss = el('span', { class: 'missing hidden', text: 'Bild fehlt!' });
       signImgEl = el('img', { alt: '' });
@@ -365,33 +379,68 @@
       head.appendChild(miss);
       refreshPreview();
     }
-    // Checkbox invertiert: angehakt = NUR vorwärts (kein reverse-Block)
-    const revCb = el('input', { type: 'checkbox' });
-    revCb.checked = !q.reverse;
-    revCb.addEventListener('change', () => {
-      if (revCb.checked) {
+    // Checkbox "Beispiel": markiert die Frage als nur-anzuzeigendes Beispiel
+    // (kein forward-/reverse-Block, nur Zeichen + Erklärung)
+    const exCb = el('input', { type: 'checkbox' });
+    exCb.checked = !!q.example;
+    exCb.addEventListener('change', () => {
+      if (exCb.checked) {
+        delete q.forward;
         delete q.reverse;
+        q.example = true;
+        if (q.text === undefined) q.text = '';
       } else {
-        q.reverse = q.sign
-          ? { prompt: 'Welches Zeichen steht für diese Bedeutung?', text: '', options: [q.sign, '', '', ''], correctIndex: 0 }
-          : { prompt: 'Welcher Begriff passt dazu?', text: '', options: ['', '', '', ''], correctIndex: 0 };
-        syncSignReverse(q);
+        delete q.example;
+        delete q.text; // war die Beispiel-Erklärung, nicht der Fragetext
+        q.forward = q.sign
+          ? { prompt: 'Was bedeutet dieses Zeichen?', options: ['', '', '', ''], correctIndex: 0 }
+          : { prompt: 'Was ist hier richtig?', text: '', options: ['', '', '', ''], correctIndex: 0 };
       }
       markDirty();
       card.replaceWith(questionCard(q, qi));
     });
-    head.appendChild(el('label', {}, revCb, ' ohne Rückfrage'));
+    head.appendChild(el('label', {}, exCb, ' Beispiel'));
+    // Checkbox invertiert: angehakt = NUR vorwärts (kein reverse-Block)
+    // (bei Beispielen bedeutungslos – Beispiele haben nie eine Rückfrage)
+    if (!q.example) {
+      const revCb = el('input', { type: 'checkbox' });
+      revCb.checked = !q.reverse;
+      revCb.addEventListener('change', () => {
+        if (revCb.checked) {
+          delete q.reverse;
+        } else {
+          q.reverse = q.sign
+            ? { prompt: 'Welches Zeichen steht für diese Bedeutung?', text: '', options: [q.sign, '', '', ''], correctIndex: 0 }
+            : { prompt: 'Welcher Begriff passt dazu?', text: '', options: ['', '', '', ''], correctIndex: 0 };
+          syncSignReverse(q);
+        }
+        markDirty();
+        card.replaceWith(questionCard(q, qi));
+      });
+      head.appendChild(el('label', {}, revCb, ' ohne Rückfrage'));
+    }
     head.appendChild(el('button', { class: 'btn btn-secondary btn-mini', text: '↑', onclick: () => moveQuestion(qi, -1) }));
     head.appendChild(el('button', { class: 'btn btn-secondary btn-mini', text: '↓', onclick: () => moveQuestion(qi, 1) }));
     head.appendChild(el('button', { class: 'btn btn-secondary btn-mini', text: 'Löschen', onclick: () => { cat().questions.splice(qi, 1); markDirty(); renderQuestions(); } }));
     card.appendChild(head);
 
     // Vorwärts- und Rückwärts-Block nebeneinander (2 Spalten);
-    // ohne reverse-Block bleibt die zweite Spalte leer
+    // ohne reverse-Block bleibt die zweite Spalte leer.
+    // Beispiel: ein Feldset mit Zeichen-Vorschau und einem Textfeld
+    // (Erklärung), ohne Optionen und ohne Radiobuttons.
     const signDisplay = signImgEl ? el('div', { class: 'sign-question-display' }, signImgEl) : null;
     const blocks = el('div', { class: 'q-blocks' });
-    blocks.appendChild(blockFieldset(q, qi, 'forward', hooks, signDisplay));
-    if (q.reverse) blocks.appendChild(blockFieldset(q, qi, 'reverse', hooks, null));
+    if (q.example) {
+      const fs = el('fieldset');
+      fs.appendChild(el('legend', { text: 'Beispiel' }));
+      if (signDisplay) fs.appendChild(signDisplay);
+      fs.appendChild(el('label', { text: 'Erklärung (text) – was ist das? (wird im Quiz angezeigt)' }));
+      fs.appendChild(el('div', { class: 'begriff-display' }, textInput(q.text, v => { q.text = v; markDirty(); refreshErrs(); })));
+      blocks.appendChild(fs);
+    } else {
+      blocks.appendChild(blockFieldset(q, qi, 'forward', hooks, signDisplay));
+      if (q.reverse) blocks.appendChild(blockFieldset(q, qi, 'reverse', hooks, null));
+    }
     card.appendChild(blocks);
     card.appendChild(errs);
     refreshErrs();

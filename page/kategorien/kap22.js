@@ -2663,27 +2663,8 @@ CATEGORIES_DATA.push({
     {
       "nr": "2.2-107",
       "sign": "org_fw",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Bundeswehr",
-          "Polizeien / Zoll",
-          "Feuerwehr",
-          "Technisches Hilfswerk"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Feuerwehr",
-        "options": [
-          "Bundeswehr",
-          "org_pol",
-          "org_fw",
-          "org_thw"
-        ],
-        "correctIndex": 2
-      }
+      "example": true,
+      "text": "Beispiel einer taktischen Formation der Feuerwehr"
     },
     {
       "nr": "2.2-108",

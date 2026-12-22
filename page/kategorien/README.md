@@ -26,6 +26,12 @@ Jede Frage besteht aus einem `forward`-Block und – optional – einem `reverse
 Beide Blöcke sind gleich aufgebaut (vollsymmetrisch): `prompt`, `text`, `options`, `correctIndex`.
 Die Quiz-Richtung (vorwärts/rückwärts) wird pro Frage zufällig gewählt.
 
+Ausnahme **Beispiel-Frage** (`"example": true`): kein `forward`/`reverse`-Block,
+nur ein Zeichen und ein `text` mit der Erklärung. Beispiele werden im Quiz nicht
+beantwortet, sondern nur angezeigt (sofortiger „Nächste Frage“-Button); sie haben nie
+eine Rückfrage und zählen nicht in die Punktwertung. Im Editor werden sie per
+Checkbox „Beispiel“ markiert (wie „ohne Rückfrage“).
+
 ```js
 // Kategorie: 2.1 Informationen außerhalb des Zeichens (S. 14–22)
 CATEGORIES_DATA.push({
@@ -49,7 +55,10 @@ CATEGORIES_DATA.push({
       reverse: { prompt: "Welcher Begriff passt dazu?", text: "Begriff/Information",
                  options: ["Option 1", "richtige Option", "Option 3", "Option 4"], correctIndex: 1 } },
     { nr: "2-6",                              // ohne reverse-Block: Frage nur vorwärts
-      forward: { prompt: "…", text: "Fragetext", options: ["…", "…", "…", "…"], correctIndex: 1 } }
+      forward: { prompt: "…", text: "Fragetext", options: ["…", "…", "…", "…"], correctIndex: 1 } },
+    { nr: "2.2-107", sign: "org_fw",          // Beispiel: nur anzeigen, nicht beantworten
+      example: true,
+      text: "Beispiel einer taktischen Formation der Feuerwehr: …" }
   ]
 });
 ```
@@ -81,6 +90,10 @@ CATEGORIES_DATA.push({
     jede Option ein Bild, sonst mischen sich Bild- und Text-Buttons; vorwärts sind
     Optionen reiner Text).
   Zeichen ohne Text (z. B. reine Formationszeichen wie `bsp_trupp`) bleiben umkehrbar.
+- `example: true`: Frage ist ein reines Beispiel – nur `sign` (optional) und `text`
+  (Pflicht, die Erklärung), keine Blöcke. Im Quiz wird es nur angezeigt (der
+  „Nächste Frage“-Button erscheint sofort), es gibt keine Rückfrage, und es zählt
+  nicht in die Punktwertung.
 - `modes`: Labels der beiden Richtungen (Anzeige im Editor). Pflicht, wenn die Kategorie `sign`-Fragen
   oder `reverse`-Blöcke hat; andernfalls wird der Umschalter ausgeblendet (z. B. Kap. 8/9).
 - Die App validiert: `prompt`/`options`/`correctIndex` je Block, `reverse.text` bei
