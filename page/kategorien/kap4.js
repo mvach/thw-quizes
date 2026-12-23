@@ -27,7 +27,7 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Fahrzeug, landgebunden",
         "options": [
-          "Kraftrad",
+          "fz_kraftrad",
           "fz_land",
           "fz_anhaenger",
           "fz_fahrrad"
@@ -42,7 +42,7 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
           "Kraftfahrzeug, nicht geländegängig",
-          "Kraftfahrzeug, geländegängig",
+          "Kraftfahrzeug, geländegängig/geländefähig",
           "Kettenfahrzeug",
           "Wechselladefahrzeug"
         ],
@@ -68,14 +68,14 @@ CATEGORIES_DATA.push({
         "options": [
           "Anhänger",
           "Schienenfahrzeug",
-          "Kraftfahrzeug, geländegängig",
+          "Kraftfahrzeug, geländegängig/geländefähig",
           "Kettenfahrzeug"
         ],
         "correctIndex": 2
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Kraftfahrzeug, geländegängig",
+        "text": "Kraftfahrzeug, geländegängig/geländefähig",
         "options": [
           "fz_anhaenger",
           "fz_schiene",
@@ -93,7 +93,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Hubschrauber",
           "Flugzeug",
-          "Landfahrzeug",
+          "Fahrzeug, landgebunden",
           "Wasserfahrzeug"
         ],
         "correctIndex": 3
@@ -104,7 +104,7 @@ CATEGORIES_DATA.push({
         "options": [
           "fz_hubschrauber",
           "fz_flugzeug",
-          "Landfahrzeug",
+          "fz_land",
           "fz_wasser"
         ],
         "correctIndex": 3
@@ -141,10 +141,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Dreirad",
-          "Fahrrad",
           "Kraftrad",
-          "Roller"
+          "Fahrrad",
+          "Anhänger",
+          "Fahrzeug, landgebunden"
         ],
         "correctIndex": 1
       },
@@ -152,10 +152,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Fahrrad",
         "options": [
-          "Dreirad",
+          "fz_kraftrad",
           "fz_fahrrad",
-          "Kraftrad",
-          "Roller"
+          "fz_anhaenger",
+          "fz_land"
         ],
         "correctIndex": 1
       }
@@ -166,20 +166,20 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Motorroller",
-          "Dreirad",
           "Fahrrad",
-          "Kraftrad / Motorrad"
+          "Anhänger",
+          "Fahrzeug, landgebunden",
+          "Kraftrad"
         ],
         "correctIndex": 3
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Kraftrad / Motorrad",
+        "text": "Kraftrad",
         "options": [
-          "Motorroller",
-          "Dreirad",
           "fz_fahrrad",
+          "fz_anhaenger",
+          "fz_land",
           "fz_kraftrad"
         ],
         "correctIndex": 3
@@ -193,7 +193,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Wasserfahrzeug",
           "Hubschrauber",
-          "Landfahrzeug",
+          "Fahrzeug, landgebunden",
           "Flugzeug"
         ],
         "correctIndex": 3
@@ -204,7 +204,7 @@ CATEGORIES_DATA.push({
         "options": [
           "fz_wasser",
           "fz_hubschrauber",
-          "Landfahrzeug",
+          "fz_land",
           "fz_flugzeug"
         ],
         "correctIndex": 3
@@ -216,7 +216,7 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Geländegängiges Kfz",
+          "Kraftfahrzeug, geländegängig/geländefähig",
           "Schienenfahrzeug",
           "Kettenfahrzeug",
           "Anhänger"
@@ -227,7 +227,7 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Kettenfahrzeug",
         "options": [
-          "Geländegängiges Kfz",
+          "fz_gelaende",
           "fz_schiene",
           "fz_kette",
           "fz_anhaenger"
@@ -267,7 +267,7 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
           "Kettenfahrzeug",
-          "Wechselbrücke",
+          "Wechselbrücke/Abrollbehälter",
           "Wechselladefahrzeug",
           "Schienenfahrzeug"
         ],
@@ -278,7 +278,7 @@ CATEGORIES_DATA.push({
         "text": "Wechselladefahrzeug",
         "options": [
           "fz_kette",
-          "Wechselbrücke",
+          "fz_wechselbruecke",
           "fz_wechsellader",
           "fz_schiene"
         ],
@@ -293,14 +293,14 @@ CATEGORIES_DATA.push({
         "options": [
           "Anhänger",
           "Wechselladefahrzeug",
-          "Wechselbrücke / Abrollbehälter",
+          "Wechselbrücke/Abrollbehälter",
           "Kettenfahrzeug"
         ],
         "correctIndex": 2
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Wechselbrücke / Abrollbehälter",
+        "text": "Wechselbrücke/Abrollbehälter",
         "options": [
           "fz_anhaenger",
           "fz_wechsellader",
@@ -318,8 +318,8 @@ CATEGORIES_DATA.push({
         "options": [
           "Kraftrad",
           "Anhänger",
-          "Landfahrzeug",
-          "Wechselbrücke"
+          "Fahrzeug, landgebunden",
+          "Wechselbrücke/Abrollbehälter"
         ],
         "correctIndex": 1
       },
@@ -327,10 +327,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Anhänger",
         "options": [
-          "Kraftrad",
+          "fz_kraftrad",
           "fz_anhaenger",
-          "Landfahrzeug",
-          "Wechselbrücke"
+          "fz_land",
+          "fz_wechselbruecke"
         ],
         "correctIndex": 1
       }
