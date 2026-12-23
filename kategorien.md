@@ -22,7 +22,7 @@ teilweise abgedeckt:
 ## IGNORED FOR NOW
 
 ### 3. Personen (Tiere) (S. 48–49)
-Tab. 9 abgedeckt. Die ersten drei Zeilen (Grundsymbol/verletzt/tot) zeigen je ein Person- und ein Tier-Zeichen: einzeln extrahiert und in separaten Fragen behandelt (Person: 3-1/3-3/3-5, Tier: 3-2/3-4/3-6); Person-Fragen haben Tier-Distraktoren und umgekehrt. Zeilen 4–8 (vermisst bis transportiert) unverändert (nur Person-Zeichen in der Tabelle). Alle Person-Zeichen mit `pers_`-Präfix (`pers_basis` … `pers_transportiert`, Dateien + Referenzen umbenannt), Tier-Zeichen mit `tier_`
+Tab. 9 abgedeckt. Die ersten drei Zeilen (Grundsymbol/verletzt/tot) zeigen je ein Person- und ein Tier-Zeichen: einzeln extrahiert und in separaten Fragen behandelt (Person: 3-1/3-3/3-5, Tier: 3-2/3-4/3-6); Person-Fragen haben Tier-Distraktoren und umgekehrt. Zeilen 4–8 (vermisst bis transportiert) unverändert (nur Person-Zeichen in der Tabelle). Alle Person-Zeichen mit `pers_`-Präfix (`pers_basis` … `pers_transportiert`, Dateien + Referenzen umbenannt), Tier-Zeichen mit `tier_`-Präfix. Abb. 33 „Beispiel Zusatzinformationen Personen" (S. 49) teilweise: erstes Beispiel (drei verletzte Personen, Anzahl als Zahl außerhalb des Zeichens) als Beispiel 3-12 abgedeckt (`bsp_drei_verletzte_personen.png`, 400-DPI-Extraktion mit Flood-Fill); die weiteren Beispiele („? 1" vermutlich eine tote Person, „2 ?" zwei vermutlich verschüttete Personen) offen
 
 ### 4. Fahrzeuge (Land, Wasser, Luft) (S. 50–55)
 Tab. 10–11 abgedeckt, inkl. 4.1 Fahrzeuge THW

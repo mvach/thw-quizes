@@ -284,6 +284,12 @@ CATEGORIES_DATA.push({
         ],
         "correctIndex": 1
       }
+    },
+    {
+      "nr": "3-12",
+      "sign": "bsp_drei_verletzte_personen",
+      "example": true,
+      "text": "Beispiel für drei verletzte Personen – die Anzahl steht als Zahl außerhalb des Zeichens"
     }
   ]
 });
