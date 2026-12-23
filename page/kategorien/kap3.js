@@ -289,7 +289,13 @@ CATEGORIES_DATA.push({
       "nr": "3-12",
       "sign": "bsp_drei_verletzte_personen",
       "example": true,
-      "text": "Beispiel für drei verletzte Personen – die Anzahl steht als Zahl außerhalb des Zeichens"
+      "text": "Beispiel für drei verletzte Personen"
+    },
+    {
+      "nr": "3-13",
+      "sign": "bsp_vermutlich_tote_person",
+      "example": true,
+      "text": "Beispiel für eine vermutlich tote Person"
     }
   ]
 });
