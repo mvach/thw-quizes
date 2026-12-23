@@ -15,7 +15,7 @@ keine Build-Schritte, kein Backend.
 - `kategorien/*.js` – die Fragen pro Kategorie, pro Datei eine Kategorie (per `<script>` geladen,
   dadurch auch über `file://` ohne Server nutzbar; Format siehe `kategorien/README.md`)
 - `signs/*.png` – die aus dem PDF extrahierten Zeichenbilder
-- 11 Kategorien (Kapitel inkl. Unterkapitel 2.1/2.2 des Handbuchs), 335 Fragen
+- 11 Kategorien (Kapitel inkl. Unterkapitel 2.1/2.2 des Handbuchs), 353 Fragen
 - Quiz-Setup auf der Startseite: Kategorien per Checkbox wählen (alle vorbelegt),
   Anzahl Fragen angeben (leer = alle) – gestellt werden zufällig gezogene Fragen aus
   den gewählten Kategorien, die Richtung (**Zeichen → Bedeutung** oder

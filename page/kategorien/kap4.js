@@ -337,6 +337,556 @@ CATEGORIES_DATA.push({
     },
     {
       "nr": "4-14",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Anhänger",
+        "options": [
+          "Anh",
+          "ATV",
+          "WLF",
+          "SchlB"
+        ],
+        "correctIndex": 0
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "Anh",
+        "options": [
+          "All-Terrain-Vehicle",
+          "Anhänger",
+          "Wechselladefahrzeug",
+          "Schlauchboot"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "4-15",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "All-Terrain-Vehicle",
+        "options": [
+          "Anh",
+          "ATV",
+          "DLE",
+          "ERS"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "ATV",
+        "options": [
+          "Anhänger",
+          "Drucklufterzeuger",
+          "All-Terrain-Vehicle",
+          "Baumaschine Rettungsspinne"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "4-16",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Baumaschine Rettungsspinne",
+        "options": [
+          "DLE",
+          "ATV",
+          "ERS",
+          "Anh"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "ERS",
+        "options": [
+          "Drucklufterzeuger",
+          "All-Terrain-Vehicle",
+          "Anhänger",
+          "Baumaschine Rettungsspinne"
+        ],
+        "correctIndex": 3
+      }
+    },
+    {
+      "nr": "4-17",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Drucklufterzeuger",
+        "options": [
+          "ERS",
+          "ATV",
+          "Anh",
+          "DLE"
+        ],
+        "correctIndex": 3
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "DLE",
+        "options": [
+          "Drucklufterzeuger",
+          "Baumaschine Rettungsspinne",
+          "All-Terrain-Vehicle",
+          "Anhänger"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "nr": "4-18",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Fernmeldekraftwagen",
+        "options": [
+          "FmKW",
+          "FüKW",
+          "FüKomKW",
+          "GKW"
+        ],
+        "correctIndex": 0
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "FmKW",
+        "options": [
+          "Führungskraftwagen",
+          "Fernmeldekraftwagen",
+          "Führungs- und Kommunikationskraftwagen",
+          "Gerätekraftwagen"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "4-19",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Führungs- und Kommunikationskraftwagen",
+        "options": [
+          "FüKW",
+          "FüKomKW",
+          "FmKW",
+          "GKW"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "FüKomKW",
+        "options": [
+          "Führungskraftwagen",
+          "Fernmeldekraftwagen",
+          "Führungs- und Kommunikationskraftwagen",
+          "Gerätekraftwagen"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "4-20",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Führungskraftwagen",
+        "options": [
+          "FüKomKW",
+          "FmKW",
+          "FüKW",
+          "GKW"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "FüKW",
+        "options": [
+          "Führungs- und Kommunikationskraftwagen",
+          "Fernmeldekraftwagen",
+          "Gerätekraftwagen",
+          "Führungskraftwagen"
+        ],
+        "correctIndex": 3
+      }
+    },
+    {
+      "nr": "4-21",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Gerätekraftwagen",
+        "options": [
+          "FüKW",
+          "FüKomKW",
+          "FmKW",
+          "GKW"
+        ],
+        "correctIndex": 3
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "GKW",
+        "options": [
+          "Gerätekraftwagen",
+          "Führungskraftwagen",
+          "Führungs- und Kommunikationskraftwagen",
+          "Fernmeldekraftwagen"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "nr": "4-22",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Lastkraftwagen",
+        "options": [
+          "LKW",
+          "MLW",
+          "MTW",
+          "GKW"
+        ],
+        "correctIndex": 0
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "LKW",
+        "options": [
+          "Mannschaftslastwagen",
+          "Lastkraftwagen",
+          "Mannschaftstransportwagen",
+          "Gerätekraftwagen"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "4-23",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Lastkraftwagen mit Ladebordwand",
+        "options": [
+          "LKW Lkr",
+          "LKW Lbw",
+          "LKW-K",
+          "LKW"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "LKW Lbw",
+        "options": [
+          "Lastkraftwagen mit Ladekran",
+          "Lastkraftwagen Kipper",
+          "Lastkraftwagen mit Ladebordwand",
+          "Lastkraftwagen"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "4-24",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Lastkraftwagen mit Ladekran",
+        "options": [
+          "LKW Lbw",
+          "LKW-K",
+          "LKW Lkr",
+          "LKW"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "LKW Lkr",
+        "options": [
+          "Lastkraftwagen mit Ladebordwand",
+          "Lastkraftwagen Kipper",
+          "Lastkraftwagen",
+          "Lastkraftwagen mit Ladekran"
+        ],
+        "correctIndex": 3
+      }
+    },
+    {
+      "nr": "4-25",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Lastkraftwagen Kipper",
+        "options": [
+          "LKW Lbw",
+          "LKW Lkr",
+          "LKW",
+          "LKW-K"
+        ],
+        "correctIndex": 3
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "LKW-K",
+        "options": [
+          "Lastkraftwagen Kipper",
+          "Lastkraftwagen mit Ladebordwand",
+          "Lastkraftwagen mit Ladekran",
+          "Lastkraftwagen"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "nr": "4-26",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mannschaftslastwagen",
+        "options": [
+          "MLW",
+          "MTW",
+          "MastKW",
+          "MzKW"
+        ],
+        "correctIndex": 0
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "MLW",
+        "options": [
+          "Mannschaftstransportwagen",
+          "Mannschaftslastwagen",
+          "Mastkraftwagen",
+          "Mehrzweckkraftwagen"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "4-27",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mannschaftstransportwagen",
+        "options": [
+          "MLW",
+          "MTW",
+          "MastKW",
+          "MzKW"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "MTW",
+        "options": [
+          "Mannschaftslastwagen",
+          "Mastkraftwagen",
+          "Mannschaftstransportwagen",
+          "Mehrzweckkraftwagen"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "4-28",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mastkraftwagen",
+        "options": [
+          "MLW",
+          "MTW",
+          "MastKW",
+          "MzKW"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "MastKW",
+        "options": [
+          "Mannschaftslastwagen",
+          "Mannschaftstransportwagen",
+          "Mehrzweckkraftwagen",
+          "Mastkraftwagen"
+        ],
+        "correctIndex": 3
+      }
+    },
+    {
+      "nr": "4-29",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mehrzweckgerätewagen",
+        "options": [
+          "MzKW",
+          "MzAB",
+          "MzB",
+          "MzGW"
+        ],
+        "correctIndex": 3
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "MzGW",
+        "options": [
+          "Mehrzweckgerätewagen",
+          "Mehrzweckkraftwagen",
+          "Mehrzweckarbeitsboot",
+          "Mehrzweckboot"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "nr": "4-30",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mehrzweckarbeitsboot",
+        "options": [
+          "MzAB",
+          "MzB",
+          "MzGW",
+          "MzKW"
+        ],
+        "correctIndex": 0
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "MzAB",
+        "options": [
+          "Mehrzweckboot",
+          "Mehrzweckarbeitsboot",
+          "Mehrzweckgerätewagen",
+          "Mehrzweckkraftwagen"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "4-31",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mehrzweckboot",
+        "options": [
+          "MzAB",
+          "MzB",
+          "MzGW",
+          "MzKW"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "MzB",
+        "options": [
+          "Mehrzweckarbeitsboot",
+          "Mehrzweckgerätewagen",
+          "Mehrzweckboot",
+          "Mehrzweckkraftwagen"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "4-32",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mehrzweckkraftwagen",
+        "options": [
+          "MzGW",
+          "MzAB",
+          "MzKW",
+          "MzB"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "MzKW",
+        "options": [
+          "Mehrzweckgerätewagen",
+          "Mehrzweckarbeitsboot",
+          "Mehrzweckboot",
+          "Mehrzweckkraftwagen"
+        ],
+        "correctIndex": 3
+      }
+    },
+    {
+      "nr": "4-33",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Schlauchboot",
+        "options": [
+          "MzB",
+          "MzAB",
+          "SZM",
+          "SchlB"
+        ],
+        "correctIndex": 3
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "SchlB",
+        "options": [
+          "Schlauchboot",
+          "Mehrzweckboot",
+          "Mehrzweckarbeitsboot",
+          "Sattelzugmaschine"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "nr": "4-34",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Sattelzugmaschine",
+        "options": [
+          "SZM",
+          "WLF",
+          "SchlB",
+          "LKW"
+        ],
+        "correctIndex": 0
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "SZM",
+        "options": [
+          "Wechselladefahrzeug",
+          "Sattelzugmaschine",
+          "Schlauchboot",
+          "Lastkraftwagen"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "4-35",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Wechselladefahrzeug",
+        "options": [
+          "SZM",
+          "WLF",
+          "LKW",
+          "SchlB"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Was bedeutet diese Fahrzeug-Abkürzung?",
+        "text": "WLF",
+        "options": [
+          "Sattelzugmaschine",
+          "Lastkraftwagen",
+          "Wechselladefahrzeug",
+          "Schlauchboot"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "4-36",
       "sign": "fz_thw_gkw",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -361,7 +911,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "4-15",
+      "nr": "4-37",
       "sign": "fz_thw_mlw",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -386,7 +936,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "4-16",
+      "nr": "4-38",
       "sign": "fz_thw_fkh",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -411,7 +961,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "4-17",
+      "nr": "4-39",
       "sign": "fz_thw_mzb",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -436,63 +986,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "4-18",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "THW-Fahrzeug: MTW",
-        "options": [
-          "Mannschaftslastwagen",
-          "Mannschaftstransportwagen",
-          "Mastkraftwagen",
-          "Mehrzwecktransportwagen"
-        ],
-        "correctIndex": 1
-      }
-    },
-    {
-      "nr": "4-19",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "THW-Fahrzeug: WLF",
-        "options": [
-          "LKW",
-          "Wasserrettungsfahrzeug",
-          "Werkstattwagen",
-          "Wechselladefahrzeug"
-        ],
-        "correctIndex": 3
-      }
-    },
-    {
-      "nr": "4-20",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "THW-Fahrzeug: LKW-K",
-        "options": [
-          "Lastkraftwagen Kipper",
-          "Sattelzugmaschine",
-          "LKW mit Ladebordwand",
-          "LKW mit Ladekran"
-        ],
-        "correctIndex": 0
-      }
-    },
-    {
-      "nr": "4-21",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "THW-Fahrzeug: ATV",
-        "options": [
-          "Anhänger Transport",
-          "Aufklärungs-Transport-Vehikel",
-          "Amphibienfahrzeug",
-          "All-Terrain-Vehicle (Quad)"
-        ],
-        "correctIndex": 3
-      }
-    },
-    {
-      "nr": "4-22",
+      "nr": "4-40",
       "sign": "pikto_mlw2",
       "height": 80,
       "forward": {
@@ -518,7 +1012,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "4-23",
+      "nr": "4-41",
       "sign": "pikto_fkh",
       "height": 80,
       "forward": {
@@ -544,7 +1038,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "4-24",
+      "nr": "4-42",
       "sign": "pikto_mzb",
       "height": 80,
       "forward": {
@@ -570,7 +1064,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "4-25",
+      "nr": "4-43",
       "sign": "pikto_fmk",
       "height": 80,
       "forward": {
@@ -596,7 +1090,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "4-26",
+      "nr": "4-44",
       "sign": "pikto_mzw",
       "height": 80,
       "forward": {
@@ -622,7 +1116,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "4-27",
+      "nr": "4-45",
       "sign": "pikto_gkw",
       "height": 80,
       "forward": {
@@ -648,7 +1142,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "4-28",
+      "nr": "4-46",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Wann sollten Piktogramme bei Fahrzeugen verwendet werden?",
@@ -662,7 +1156,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "4-29",
+      "nr": "4-47",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Welche Zusatzinformationen werden bei Piktogrammen notiert?",
@@ -676,7 +1170,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "4-30",
+      "nr": "4-48",
       "sign": "bsp_lkw_kipper_a_dorf",
       "example": true,
       "text": "Beispiel für einen Lastkraftwagen Kipper aus A-DORF mit dem Kennzeichen AD-DD 123"
