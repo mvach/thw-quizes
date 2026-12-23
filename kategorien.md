@@ -25,7 +25,7 @@ teilweise abgedeckt:
 Tab. 9 abgedeckt. Die ersten drei Zeilen (Grundsymbol/verletzt/tot) zeigen je ein Person- und ein Tier-Zeichen: einzeln extrahiert und in separaten Fragen behandelt (Person: 3-1/3-3/3-5, Tier: 3-2/3-4/3-6); Person-Fragen haben Tier-Distraktoren und umgekehrt. Zeilen 4–8 (vermisst bis transportiert) unverändert (nur Person-Zeichen in der Tabelle). Alle Person-Zeichen mit `pers_`-Präfix (`pers_basis` … `pers_transportiert`, Dateien + Referenzen umbenannt), Tier-Zeichen mit `tier_`-Präfix. Abb. 33 „Beispiel Zusatzinformationen Personen" (S. 49) abgedeckt: drei verletzte Personen als Beispiel 3-12 (`bsp_drei_verletzte_personen.png`), „? 1" vermutlich eine tote Person als Beispiel 3-13 (`bsp_vermutlich_tote_person.png`) und „2 ?" zwei vermutlich verschüttete Personen als Beispiel 3-14 (`bsp_zwei_vermutlich_verschuettete_personen.png`, je 400-DPI-Extraktion mit Flood-Fill)
 
 ### 4. Fahrzeuge (Land, Wasser, Luft) (S. 50–55)
-Tab. 10–11 abgedeckt, inkl. 4.1 Fahrzeuge THW
+Tab. 10–11 abgedeckt (Fragen 4-1..4-13 in der offiziellen Tab.-10-Schreibweise, z. B. „Kraftfahrzeug, geländegängig/geländefähig", „Kraftrad", „Wechselbrücke/Abrollbehälter"), inkl. 4.1 Fahrzeuge THW. Abb. 34 „Beispiel Zusatzinformationen Kfz" (S. 51) abgedeckt: Lastkraftwagen Kipper aus A-DORF mit dem Kennzeichen AD-DD 123 als Beispiel 4-30 (`bsp_lkw_kipper_a_dorf.png`, 400-DPI-Extraktion mit Flood-Fill; Herkunft und Kennzeichen gehören zum Zeichen)
 4.2 Piktogramme (S. 54–55) offen
 
 ### 5. Gefahren/Schäden/Kennzeichnung (S. 56–65)

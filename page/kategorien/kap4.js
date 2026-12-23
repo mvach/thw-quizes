@@ -674,6 +674,12 @@ CATEGORIES_DATA.push({
         ],
         "correctIndex": 0
       }
+    },
+    {
+      "nr": "4-30",
+      "sign": "bsp_lkw_kipper_a_dorf",
+      "example": true,
+      "text": "Beispiel für einen Lastkraftwagen Kipper aus A-DORF mit dem Kennzeichen AD-DD 123"
     }
   ]
 });
