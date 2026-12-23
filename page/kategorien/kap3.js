@@ -296,6 +296,12 @@ CATEGORIES_DATA.push({
       "sign": "bsp_vermutlich_tote_person",
       "example": true,
       "text": "Beispiel für eine vermutlich tote Person"
+    },
+    {
+      "nr": "3-14",
+      "sign": "bsp_zwei_vermutlich_verschuettete_personen",
+      "example": true,
+      "text": "Beispiel für zwei vermutlich verschüttete Personen"
     }
   ]
 });
