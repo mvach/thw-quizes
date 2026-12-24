@@ -31,6 +31,7 @@ header {
   color: white;
   padding: 1.5rem 2rem;
   text-align: center;
+  position: relative;
 }
 
 header h1 {
@@ -41,6 +42,37 @@ header h1 {
 .subtitle {
   font-size: 0.85rem;
   opacity: 0.85;
+}
+
+/* Abbrechen-X im Header, nur waehrend des Quiz sichtbar */
+.header-abort {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 44px;
+  min-height: 44px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.header-abort:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Desktop: X an der rechten Kante der Fragekarte ausrichten
+   (Spaltenrand 800px minus .screen-Padding 1.5rem) */
+@media (min-width: 800px) {
+  .header-abort {
+    right: auto;
+    left: calc(50% + 400px - 1.5rem);
+    transform: translate(-100%, -50%);
+  }
 }
 
 .screen {
@@ -143,11 +175,6 @@ header h1 {
   transition: width 0.3s;
 }
 
-.quiz-score {
-  font-weight: 600;
-  color: var(--thw-blue);
-}
-
 /* Question Area */
 .question-area {
   background: var(--color-card);
@@ -217,12 +244,6 @@ header h1 {
   gap: 0.8rem;
 }
 
-@media (max-width: 500px) {
-  .answer-options {
-    grid-template-columns: 1fr;
-  }
-}
-
 .answer-btn {
   padding: 1rem;
   border: 2px solid #ddd;
@@ -270,8 +291,9 @@ header h1 {
 }
 
 .answer-btn.answer-sign img {
+  height: 80px;
+  width: auto;
   max-width: 120px;
-  max-height: 80px;
   object-fit: contain;
 }
 
@@ -374,6 +396,155 @@ footer {
 h2 {
   color: var(--thw-blue);
   margin-bottom: 0.5rem;
+}
+
+/* ---- Bedienbarkeit auf Touch-Geraeten ---- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+.btn,
+.cat-check,
+.answer-btn,
+.header-abort {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* sichtbares Feedback beim Antippen (hover greift auf Touch nicht) */
+.answer-btn:active:not(:disabled) {
+  border-color: var(--thw-blue);
+  background: var(--thw-blue-light);
+}
+
+.btn:active {
+  opacity: 0.8;
+}
+
+/* ---- Smartphone-Optimierung ---- */
+@media (max-width: 600px) {
+  header {
+    padding: 1rem;
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+  }
+
+  /* Smartphone: Abbruch-X naeher an den Bildschirmrand */
+  .header-abort {
+    right: 0.25rem;
+  }
+
+  /* Smartphone: Platz sparen – ohne Untertitel schrumpft der Header */
+  .subtitle.ghosted {
+    display: none;
+  }
+
+  .screen {
+    padding: 1rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  /* Startseite: Kategorien untereinander, Zeilen gross genug zum Treffen */
+  .quiz-setup {
+    padding: 1rem;
+  }
+
+  .category-checks {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .cat-check {
+    padding: 0.6rem 0.5rem;
+    font-size: 1rem;
+  }
+
+  /* 16px verhindert den Auto-Zoom von iOS beim Fokusieren */
+  .setup-count input {
+    font-size: 1rem;
+    padding: 0.55rem 0.6rem;
+  }
+
+  /* Frage: kompakter, weniger Scrollen bis zu den Optionen */
+  .question-area {
+    padding: 1.25rem 1rem;
+  }
+
+  .question-prompt {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .question-display {
+    min-height: 110px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .question-display img {
+    max-width: 170px;
+    max-height: 110px;
+  }
+
+  .question-display .text-question {
+    font-size: 1.1rem;
+  }
+
+  .example-text {
+    min-height: 0;
+    padding: 0.75rem;
+  }
+
+  /* Optionen untereinander (bildschirmbreit, gut treffbar) */
+  .answer-options {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .answer-btn {
+    padding: 0.9rem 0.75rem;
+    min-height: 56px;
+    font-size: 1rem;
+  }
+
+  .answer-btn.answer-sign img {
+    height: 64px;
+  }
+
+  /* Smartphone: den gruenen/roten Balken zwischen Optionen und "Weiter"
+     ausblenden – das Feedback zeigt die gewaehlte Option selbst farbig an */
+  .feedback {
+    display: none !important;
+  }
+
+  /* "Weiter" klebt am unteren Rand, solange die Frage ueber den
+     Bildschirm hinausreicht */
+  #btn-next {
+    position: sticky;
+    bottom: 0.5rem;
+    width: 100%;
+    padding: 0.9rem;
+    z-index: 10;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .results-circle svg {
+    width: 130px;
+    height: 130px;
+  }
+
+  .results-text {
+    font-size: 1.6rem;
+  }
 }
 
 

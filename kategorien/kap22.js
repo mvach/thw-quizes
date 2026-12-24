@@ -2742,7 +2742,7 @@ CATEGORIES_DATA.push({
       "nr": "2.2-120",
       "sign": "pers_orgl",
       "example": true,
-      "text": "Beispiel eines Organisatorischen Leiters/in des Arbeiter- Samariter-Bundes"
+      "text": "Beispiel eines Organisatorischen Leiters/in des Arbeiter-Samariter-Bundes"
     },
     {
       "nr": "2.2-121",
@@ -2803,6 +2803,42 @@ CATEGORIES_DATA.push({
       "sign": "pers_verp",
       "example": true,
       "text": "Beispiel einer Verbindungsperson der Polizei"
+    },
+    {
+      "nr": "2.2-140",
+      "sign": "bsp_meldekopf",
+      "example": true,
+      "text": "Beispiel eines Meldekopfs als Teil der Führungsorganisation"
+    },
+    {
+      "nr": "2.2-141",
+      "sign": "bsp_leitstelle_fw",
+      "example": true,
+      "text": "Beispiel einer ortsfesten Leitstelle der Feuerwehr"
+    },
+    {
+      "nr": "2.2-142",
+      "sign": "bsp_stelle_entsorgung",
+      "example": true,
+      "text": "Beispiel einer Entsorgungsstelle"
+    },
+    {
+      "nr": "2.2-143",
+      "sign": "bsp_krankenhaus",
+      "example": true,
+      "text": "Beispiel eines Krankenhauses"
+    },
+    {
+      "nr": "2.2-144",
+      "sign": "bsp_fz_nef",
+      "example": true,
+      "text": "Beispiel eines Notarzteinsatzfahrzeugs"
+    },
+    {
+      "nr": "2.2-145",
+      "sign": "bsp_seg_asb_a_stadt",
+      "example": true,
+      "text": "Beispiel einer Schnellen Einsatzgruppe des Arbeiter-Samariter-Bundes aus A-STADT"
     }
   ]
 });

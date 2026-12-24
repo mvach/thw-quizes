@@ -1,8 +1,8 @@
-// Kategorie: 4. Fahrzeuge (Land, Wasser, Luft) (S. 50–55)
+// Kategorie: 4 Fahrzeuge
 CATEGORIES_DATA.push({
   "id": "kap4",
   "nr": "4",
-  "name": "Fahrzeuge (Land, Wasser, Luft) (S. 50–55)",
+  "name": "Fahrzeuge",
   "icon": "🚗",
   "page": 50,
   "modes": {
@@ -27,7 +27,7 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Fahrzeug, landgebunden",
         "options": [
-          "Kraftrad",
+          "fz_kraftrad",
           "fz_land",
           "fz_anhaenger",
           "fz_fahrrad"
@@ -42,7 +42,7 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
           "Kraftfahrzeug, nicht geländegängig",
-          "Kraftfahrzeug, geländegängig",
+          "Kraftfahrzeug, geländegängig/geländefähig",
           "Kettenfahrzeug",
           "Wechselladefahrzeug"
         ],
@@ -68,14 +68,14 @@ CATEGORIES_DATA.push({
         "options": [
           "Anhänger",
           "Schienenfahrzeug",
-          "Kraftfahrzeug, geländegängig",
+          "Kraftfahrzeug, geländegängig/geländefähig",
           "Kettenfahrzeug"
         ],
         "correctIndex": 2
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Kraftfahrzeug, geländegängig",
+        "text": "Kraftfahrzeug, geländegängig/geländefähig",
         "options": [
           "fz_anhaenger",
           "fz_schiene",
@@ -93,7 +93,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Hubschrauber",
           "Flugzeug",
-          "Landfahrzeug",
+          "Fahrzeug, landgebunden",
           "Wasserfahrzeug"
         ],
         "correctIndex": 3
@@ -104,7 +104,7 @@ CATEGORIES_DATA.push({
         "options": [
           "fz_hubschrauber",
           "fz_flugzeug",
-          "Landfahrzeug",
+          "fz_land",
           "fz_wasser"
         ],
         "correctIndex": 3
@@ -141,10 +141,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Dreirad",
-          "Fahrrad",
           "Kraftrad",
-          "Roller"
+          "Fahrrad",
+          "Anhänger",
+          "Fahrzeug, landgebunden"
         ],
         "correctIndex": 1
       },
@@ -152,10 +152,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Fahrrad",
         "options": [
-          "Dreirad",
+          "fz_kraftrad",
           "fz_fahrrad",
-          "Kraftrad",
-          "Roller"
+          "fz_anhaenger",
+          "fz_land"
         ],
         "correctIndex": 1
       }
@@ -166,20 +166,20 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Motorroller",
-          "Dreirad",
           "Fahrrad",
-          "Kraftrad / Motorrad"
+          "Anhänger",
+          "Fahrzeug, landgebunden",
+          "Kraftrad"
         ],
         "correctIndex": 3
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Kraftrad / Motorrad",
+        "text": "Kraftrad",
         "options": [
-          "Motorroller",
-          "Dreirad",
           "fz_fahrrad",
+          "fz_anhaenger",
+          "fz_land",
           "fz_kraftrad"
         ],
         "correctIndex": 3
@@ -193,7 +193,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Wasserfahrzeug",
           "Hubschrauber",
-          "Landfahrzeug",
+          "Fahrzeug, landgebunden",
           "Flugzeug"
         ],
         "correctIndex": 3
@@ -204,7 +204,7 @@ CATEGORIES_DATA.push({
         "options": [
           "fz_wasser",
           "fz_hubschrauber",
-          "Landfahrzeug",
+          "fz_land",
           "fz_flugzeug"
         ],
         "correctIndex": 3
@@ -216,7 +216,7 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Geländegängiges Kfz",
+          "Kraftfahrzeug, geländegängig/geländefähig",
           "Schienenfahrzeug",
           "Kettenfahrzeug",
           "Anhänger"
@@ -227,7 +227,7 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Kettenfahrzeug",
         "options": [
-          "Geländegängiges Kfz",
+          "fz_gelaende",
           "fz_schiene",
           "fz_kette",
           "fz_anhaenger"
@@ -267,7 +267,7 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
           "Kettenfahrzeug",
-          "Wechselbrücke",
+          "Wechselbrücke/Abrollbehälter",
           "Wechselladefahrzeug",
           "Schienenfahrzeug"
         ],
@@ -278,7 +278,7 @@ CATEGORIES_DATA.push({
         "text": "Wechselladefahrzeug",
         "options": [
           "fz_kette",
-          "Wechselbrücke",
+          "fz_wechselbruecke",
           "fz_wechsellader",
           "fz_schiene"
         ],
@@ -293,14 +293,14 @@ CATEGORIES_DATA.push({
         "options": [
           "Anhänger",
           "Wechselladefahrzeug",
-          "Wechselbrücke / Abrollbehälter",
+          "Wechselbrücke/Abrollbehälter",
           "Kettenfahrzeug"
         ],
         "correctIndex": 2
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Wechselbrücke / Abrollbehälter",
+        "text": "Wechselbrücke/Abrollbehälter",
         "options": [
           "fz_anhaenger",
           "fz_wechsellader",
@@ -318,8 +318,8 @@ CATEGORIES_DATA.push({
         "options": [
           "Kraftrad",
           "Anhänger",
-          "Landfahrzeug",
-          "Wechselbrücke"
+          "Fahrzeug, landgebunden",
+          "Wechselbrücke/Abrollbehälter"
         ],
         "correctIndex": 1
       },
@@ -327,353 +327,345 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Anhänger",
         "options": [
-          "Kraftrad",
+          "fz_kraftrad",
           "fz_anhaenger",
-          "Landfahrzeug",
-          "Wechselbrücke"
+          "fz_land",
+          "fz_wechselbruecke"
         ],
         "correctIndex": 1
       }
     },
     {
       "nr": "4-14",
-      "sign": "fz_thw_gkw",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Anhänger",
         "options": [
-          "Mannschaftslastwagen",
-          "Mehrzweckgerätewagen",
-          "Führungskraftwagen",
-          "Gerätekraftwagen"
+          "AnhW",
+          "Anh",
+          "Anl",
+          "AnhF"
         ],
-        "correctIndex": 3
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Gerätekraftwagen",
-        "options": [
-          "fz_thw_mlw",
-          "Mehrzweckgerätewagen",
-          "Führungskraftwagen",
-          "fz_thw_gkw"
-        ],
-        "correctIndex": 3
+        "correctIndex": 1
       }
     },
     {
       "nr": "4-15",
-      "sign": "fz_thw_mlw",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "All-Terrain-Vehicle",
         "options": [
-          "Mannschaftslastwagen",
-          "Mannschaftstransportwagen",
-          "Mehrzwecklastwagen",
-          "LKW"
+          "ATW",
+          "AVT",
+          "ATV",
+          "ATFz"
         ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Mannschaftslastwagen",
-        "options": [
-          "fz_thw_mlw",
-          "Mannschaftstransportwagen",
-          "Mehrzwecklastwagen",
-          "LKW"
-        ],
-        "correctIndex": 0
+        "correctIndex": 2
       }
     },
     {
       "nr": "4-16",
-      "sign": "fz_thw_fkh",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Baumaschine Rettungsspinne",
         "options": [
-          "Führungskraftwagen",
-          "Anhänger Feldkochherd",
-          "Feldlager",
-          "Fernmeldekraftwagen"
-        ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Anhänger Feldkochherd",
-        "options": [
-          "Führungskraftwagen",
-          "fz_thw_fkh",
-          "Feldlager",
-          "Fernmeldekraftwagen"
+          "BRS",
+          "ERS",
+          "BSR",
+          "ERSp"
         ],
         "correctIndex": 1
       }
     },
     {
       "nr": "4-17",
-      "sign": "fz_thw_mzb",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Drucklufterzeuger",
         "options": [
-          "Mehrzweckarbeitsboot",
-          "Schlauchboot",
-          "Mehrzweckboot",
-          "Krad"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Mehrzweckboot",
-        "options": [
-          "Mehrzweckarbeitsboot",
-          "Schlauchboot",
-          "fz_thw_mzb",
-          "Krad"
-        ],
-        "correctIndex": 2
-      }
-    },
-    {
-      "nr": "4-18",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "THW-Fahrzeug: MTW",
-        "options": [
-          "Mannschaftslastwagen",
-          "Mannschaftstransportwagen",
-          "Mastkraftwagen",
-          "Mehrzwecktransportwagen"
-        ],
-        "correctIndex": 1
-      }
-    },
-    {
-      "nr": "4-19",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "THW-Fahrzeug: WLF",
-        "options": [
-          "LKW",
-          "Wasserrettungsfahrzeug",
-          "Werkstattwagen",
-          "Wechselladefahrzeug"
+          "DrLE",
+          "DLuE",
+          "DLEr",
+          "DLE"
         ],
         "correctIndex": 3
       }
     },
     {
-      "nr": "4-20",
+      "nr": "4-18",
       "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "THW-Fahrzeug: LKW-K",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Fernmeldekraftwagen",
         "options": [
-          "Lastkraftwagen Kipper",
-          "Sattelzugmaschine",
-          "LKW mit Ladebordwand",
-          "LKW mit Ladekran"
+          "FmKW",
+          "FeKW",
+          "FMW",
+          "FmK"
         ],
         "correctIndex": 0
       }
     },
     {
+      "nr": "4-19",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Führungs- und Kommunikationskraftwagen",
+        "options": [
+          "FüKoKW",
+          "FüKommKW",
+          "FüKomKW",
+          "FKKW"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "4-20",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Führungskraftwagen",
+        "options": [
+          "FKW",
+          "FühW",
+          "FührW",
+          "FüKW"
+        ],
+        "correctIndex": 3
+      }
+    },
+    {
       "nr": "4-21",
       "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "THW-Fahrzeug: ATV",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Gerätekraftwagen",
         "options": [
-          "Anhänger Transport",
-          "Aufklärungs-Transport-Vehikel",
-          "Amphibienfahrzeug",
-          "All-Terrain-Vehicle (Quad)"
+          "GeKW",
+          "GWK",
+          "GerKW",
+          "GKW"
         ],
         "correctIndex": 3
       }
     },
     {
       "nr": "4-22",
-      "sign": "pikto_mlw2",
-      "height": 80,
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Lastkraftwagen",
         "options": [
-          "Piktogramm: Mannschaftslastwagen II (geländegängig)",
-          "Piktogramm: Gerätekraftwagen",
-          "Piktogramm: Fernmeldekraftwagen",
-          "Piktogramm: Mehrzweckkraftwagen"
-        ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Piktogramm: Mannschaftslastwagen II (geländegängig)",
-        "options": [
-          "pikto_mlw2",
-          "pikto_gkw",
-          "pikto_fmk",
-          "pikto_mzw"
+          "LKW",
+          "LaKW",
+          "LKfW",
+          "LKraftW"
         ],
         "correctIndex": 0
       }
     },
     {
       "nr": "4-23",
-      "sign": "pikto_fkh",
-      "height": 80,
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Lastkraftwagen mit Ladebordwand",
         "options": [
-          "Piktogramm: Gerätekraftwagen",
-          "Piktogramm: Anhänger Feldkochherd",
-          "Piktogramm: Mannschaftslastwagen II",
-          "Piktogramm: Mehrzweckboot"
+          "LKW-Lbw",
+          "LKW LBW",
+          "LKW Lbw",
+          "LKW-Lb"
         ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Piktogramm: Anhänger Feldkochherd",
-        "options": [
-          "pikto_gkw",
-          "pikto_fkh",
-          "Piktogramm: Mannschaftslastwagen II",
-          "pikto_mzb"
-        ],
-        "correctIndex": 1
+        "correctIndex": 2
       }
     },
     {
       "nr": "4-24",
-      "sign": "pikto_mzb",
-      "height": 80,
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Lastkraftwagen mit Ladekran",
         "options": [
-          "Piktogramm: Mehrzweckboot",
-          "Piktogramm: Mannschaftslastwagen II",
-          "Piktogramm: Anhänger Feldkochherd",
-          "Piktogramm: Schlauchboot"
+          "LKW-Lkr",
+          "LKW Lkr",
+          "LKW LKR",
+          "LKW-Lk"
         ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Piktogramm: Mehrzweckboot",
-        "options": [
-          "pikto_mzb",
-          "Piktogramm: Mannschaftslastwagen II",
-          "pikto_fkh",
-          "Piktogramm: Schlauchboot"
-        ],
-        "correctIndex": 0
+        "correctIndex": 1
       }
     },
     {
       "nr": "4-25",
-      "sign": "pikto_fmk",
-      "height": 80,
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Lastkraftwagen Kipper",
         "options": [
-          "Piktogramm: Führungskraftwagen",
-          "Piktogramm: Fernmeldekraftwagen",
-          "Piktogramm: Mehrzweckkraftwagen",
-          "Piktogramm: Gerätekraftwagen"
+          "LKW K",
+          "LKW-Kip",
+          "LKWK",
+          "LKW-K"
         ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Piktogramm: Fernmeldekraftwagen",
-        "options": [
-          "Piktogramm: Führungskraftwagen",
-          "pikto_fmk",
-          "pikto_mzw",
-          "pikto_gkw"
-        ],
-        "correctIndex": 1
+        "correctIndex": 3
       }
     },
     {
       "nr": "4-26",
-      "sign": "pikto_mzw",
-      "height": 80,
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mannschaftslastwagen",
         "options": [
-          "Piktogramm: Fernmeldekraftwagen",
-          "Piktogramm: Gerätekraftwagen",
-          "Piktogramm: Mehrzweckkraftwagen",
-          "Piktogramm: Mannschaftslastwagen"
+          "MLW",
+          "MaLW",
+          "MLaW",
+          "MWL"
         ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Piktogramm: Mehrzweckkraftwagen",
-        "options": [
-          "pikto_fmk",
-          "pikto_gkw",
-          "pikto_mzw",
-          "Piktogramm: Mannschaftslastwagen"
-        ],
-        "correctIndex": 2
+        "correctIndex": 0
       }
     },
     {
       "nr": "4-27",
-      "sign": "pikto_gkw",
-      "height": 80,
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mannschaftstransportwagen",
         "options": [
-          "Piktogramm: Mehrzweckkraftwagen",
-          "Piktogramm: Fernmeldekraftwagen",
-          "Piktogramm: Mannschaftstransportwagen",
-          "Piktogramm: Gerätekraftwagen"
+          "MaTW",
+          "MTW",
+          "MTrW",
+          "MWT"
         ],
-        "correctIndex": 3
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Piktogramm: Gerätekraftwagen",
-        "options": [
-          "pikto_mzw",
-          "pikto_fmk",
-          "Piktogramm: Mannschaftstransportwagen",
-          "pikto_gkw"
-        ],
-        "correctIndex": 3
+        "correctIndex": 1
       }
     },
     {
       "nr": "4-28",
       "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Wann sollten Piktogramme bei Fahrzeugen verwendet werden?",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mastkraftwagen",
         "options": [
-          "Nur auf Anforderung der Presse",
-          "Nur bei absoluter Sachkenntnis – falsche Piktogramme vermitteln inkorrekte Informationen zur Einsatzmöglichkeit",
-          "Immer, da Piktogramme alle Zeichen ersetzen",
-          "Nur bei Auslandseinsätzen"
+          "MKW",
+          "MaKW",
+          "MastKW",
+          "MastW"
         ],
-        "correctIndex": 1
+        "correctIndex": 2
       }
     },
     {
       "nr": "4-29",
       "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Welche Zusatzinformationen werden bei Piktogrammen notiert?",
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mehrzweckgerätewagen",
         "options": [
-          "Herkunftsangabe und gegebenenfalls das Kennzeichen unter dem Piktogramm",
-          "Keine Zusatzinformationen zulässig",
-          "ausschließlich das Baujahr innerhalb des Piktogramms",
-          "Nur der Kraftstoffverbrauch über dem Piktogramm"
+          "MZGW",
+          "MzGW",
+          "MzGerW",
+          "MGW"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "4-30",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mehrzweckarbeitsboot",
+        "options": [
+          "MzArbB",
+          "MZAB",
+          "MzAB",
+          "MzArb"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "4-31",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mehrzweckboot",
+        "options": [
+          "MZB",
+          "MzBoot",
+          "MzB",
+          "MehrzB"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "4-32",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Mehrzweckkraftwagen",
+        "options": [
+          "MzKW",
+          "MZKW",
+          "MzKraW",
+          "MzK"
         ],
         "correctIndex": 0
       }
+    },
+    {
+      "nr": "4-33",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Schlauchboot",
+        "options": [
+          "SchB",
+          "SchlBoot",
+          "Schl",
+          "SchlB"
+        ],
+        "correctIndex": 3
+      }
+    },
+    {
+      "nr": "4-34",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Sattelzugmaschine",
+        "options": [
+          "SZM",
+          "SaZM",
+          "SZMa",
+          "SMZ"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "nr": "4-35",
+      "forward": {
+        "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
+        "text": "Wechselladefahrzeug",
+        "options": [
+          "WLFz",
+          "WeLaFz",
+          "WLFa",
+          "WLF"
+        ],
+        "correctIndex": 3
+      }
+    },
+    {
+      "nr": "4-36",
+      "sign": "bsp_lkw_kipper_a_dorf",
+      "example": true,
+      "text": "Beispiel für einen Lastkraftwagen Kipper aus A-DORF mit dem Kennzeichen AD-DD 123"
+    },
+    {
+      "nr": "4-37",
+      "sign": "bsp_fkh_thw",
+      "example": true,
+      "text": "Beispiel für einen Anhänger Feldkochherd des Technischen Hilfswerks"
+    },
+    {
+      "nr": "4-38",
+      "sign": "bsp_mlw2_thw",
+      "example": true,
+      "text": "Beispiel für einen Mannschaftslastwagen II des Technischen Hilfswerks, geländegängig"
+    },
+    {
+      "nr": "4-39",
+      "sign": "bsp_mzb_thw",
+      "example": true,
+      "text": "Beispiel für ein Mehrzweckboot des Technischen Hilfswerks"
     }
   ]
 });

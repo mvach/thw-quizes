@@ -1,8 +1,8 @@
-// Kategorie: 3. Personen (Tiere) (S. 48–49)
+// Kategorie: 3 Personen und Tiere
 CATEGORIES_DATA.push({
   "id": "kap3",
   "nr": "3",
-  "name": "Personen (Tiere) (S. 48–49)",
+  "name": "Personen und Tiere",
   "icon": "👤",
   "page": 48,
   "modes": {
@@ -12,64 +12,114 @@ CATEGORIES_DATA.push({
   "questions": [
     {
       "nr": "3-1",
-      "sign": "person_basis",
+      "sign": "pers_basis",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Grundsymbol Person / Tier",
-          "Gerettete Person",
-          "Vermisste Person",
-          "Verletzte Person"
+          "Grundsymbol Person",
+          "Grundsymbol Tier",
+          "Verletzte Person",
+          "Vermisste Person"
         ],
         "correctIndex": 0
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Grundsymbol Person / Tier",
+        "text": "Grundsymbol Person",
         "options": [
-          "person_basis",
-          "gerettet",
-          "vermisst",
-          "verletzt"
+          "pers_basis",
+          "tier_basis",
+          "pers_verletzt",
+          "pers_vermisst"
         ],
         "correctIndex": 0
       }
     },
     {
       "nr": "3-2",
-      "sign": "verletzt",
+      "sign": "tier_basis",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Vermisste Person",
-          "Verschüttete Person",
+          "Grundsymbol Person",
+          "Grundsymbol Tier",
           "Verletzte Person",
           "Tote Person"
         ],
-        "correctIndex": 2
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "text": "Grundsymbol Tier",
+        "options": [
+          "pers_basis",
+          "tier_basis",
+          "tier_verletzt",
+          "tier_tot"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "3-3",
+      "sign": "pers_verletzt",
+      "forward": {
+        "prompt": "Was bedeutet dieses Zeichen?",
+        "options": [
+          "Verletzte Person",
+          "Verletztes Tier",
+          "Vermisste Person",
+          "Verschüttete Person"
+        ],
+        "correctIndex": 0
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Verletzte Person",
         "options": [
-          "vermisst",
-          "verschuettet",
-          "verletzt",
-          "tot"
+          "pers_verletzt",
+          "tier_verletzt",
+          "pers_vermisst",
+          "pers_verschuettet"
         ],
-        "correctIndex": 2
+        "correctIndex": 0
       }
     },
     {
-      "nr": "3-3",
-      "sign": "tot",
+      "nr": "3-4",
+      "sign": "tier_verletzt",
+      "forward": {
+        "prompt": "Was bedeutet dieses Zeichen?",
+        "options": [
+          "Verletzte Person",
+          "Verletztes Tier",
+          "Totes Tier",
+          "Grundsymbol Tier"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "text": "Verletztes Tier",
+        "options": [
+          "pers_verletzt",
+          "tier_verletzt",
+          "tier_tot",
+          "tier_basis"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "3-5",
+      "sign": "pers_tot",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
           "Tote Person",
-          "Gerettete Person",
-          "Vermisste Person",
-          "Verletzte Person"
+          "Totes Tier",
+          "Verletzte Person",
+          "Gerettete Person"
         ],
         "correctIndex": 0
       },
@@ -77,17 +127,42 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Tote Person",
         "options": [
-          "tot",
-          "gerettet",
-          "vermisst",
-          "verletzt"
+          "pers_tot",
+          "tier_tot",
+          "pers_verletzt",
+          "pers_gerettet"
         ],
         "correctIndex": 0
       }
     },
     {
-      "nr": "3-4",
-      "sign": "vermisst",
+      "nr": "3-6",
+      "sign": "tier_tot",
+      "forward": {
+        "prompt": "Was bedeutet dieses Zeichen?",
+        "options": [
+          "Tote Person",
+          "Totes Tier",
+          "Verletztes Tier",
+          "Grundsymbol Tier"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "text": "Totes Tier",
+        "options": [
+          "pers_tot",
+          "tier_tot",
+          "tier_verletzt",
+          "tier_basis"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "3-7",
+      "sign": "pers_vermisst",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -102,17 +177,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Vermisste Person",
         "options": [
-          "verletzt",
-          "vermisst",
-          "gerettet",
-          "verschuettet"
+          "pers_verletzt",
+          "pers_vermisst",
+          "pers_gerettet",
+          "pers_verschuettet"
         ],
         "correctIndex": 1
       }
     },
     {
-      "nr": "3-5",
-      "sign": "verschuettet",
+      "nr": "3-8",
+      "sign": "pers_verschuettet",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -127,17 +202,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Verschüttete Person",
         "options": [
-          "vermisst",
-          "gerettet",
-          "verschuettet",
-          "transportiert"
+          "pers_vermisst",
+          "pers_gerettet",
+          "pers_verschuettet",
+          "pers_transportiert"
         ],
         "correctIndex": 2
       }
     },
     {
-      "nr": "3-6",
-      "sign": "gerettet",
+      "nr": "3-9",
+      "sign": "pers_gerettet",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -152,17 +227,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Gerettete Person",
         "options": [
-          "tot",
-          "gerettet",
-          "verletzt",
-          "zu_transportieren"
+          "pers_tot",
+          "pers_gerettet",
+          "pers_verletzt",
+          "pers_zu_transportieren"
         ],
         "correctIndex": 1
       }
     },
     {
-      "nr": "3-7",
-      "sign": "zu_transportieren",
+      "nr": "3-10",
+      "sign": "pers_zu_transportieren",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -177,17 +252,17 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Zu transportierende Person",
         "options": [
-          "zu_transportieren",
-          "verletzt",
-          "gerettet",
-          "transportiert"
+          "pers_zu_transportieren",
+          "pers_verletzt",
+          "pers_gerettet",
+          "pers_transportiert"
         ],
         "correctIndex": 0
       }
     },
     {
-      "nr": "3-8",
-      "sign": "transportiert",
+      "nr": "3-11",
+      "sign": "pers_transportiert",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
@@ -202,13 +277,31 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Transportierte Person",
         "options": [
-          "verletzt",
-          "transportiert",
-          "zu_transportieren",
-          "gerettet"
+          "pers_verletzt",
+          "pers_transportiert",
+          "pers_zu_transportieren",
+          "pers_gerettet"
         ],
         "correctIndex": 1
       }
+    },
+    {
+      "nr": "3-12",
+      "sign": "bsp_drei_verletzte_personen",
+      "example": true,
+      "text": "Beispiel für drei verletzte Personen"
+    },
+    {
+      "nr": "3-13",
+      "sign": "bsp_vermutlich_tote_person",
+      "example": true,
+      "text": "Beispiel für eine vermutlich tote Person"
+    },
+    {
+      "nr": "3-14",
+      "sign": "bsp_zwei_vermutlich_verschuettete_personen",
+      "example": true,
+      "text": "Beispiel für zwei vermutlich verschüttete Personen"
     }
   ]
 });

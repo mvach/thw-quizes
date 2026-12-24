@@ -45,7 +45,7 @@
   // Release-Modus: ohne den Query-Parameter "?dev" werden nur die fuer die
   // Veroeffentlichung freigegebenen Kategorien angezeigt, mit "?dev" alle.
   const IS_DEV = new URLSearchParams(window.location.search).has('dev');
-  const RELEASED_CATEGORIES = ['kap1', 'kap2', 'kap21', 'kap22'];
+  const RELEASED_CATEGORIES = ['kap1', 'kap2', 'kap21', 'kap22', 'kap3', 'kap4'];
   if (!IS_DEV) CATEGORIES = CATEGORIES.filter(c => RELEASED_CATEGORIES.includes(c.id));
   // Nur-Beispiel-Modus: der Query-Parameter "eg" (exempli gratia) beschraenkt
   // den Fragen-Pool auf die Beispiel-Fragen (example: true) – reine Anzeige.
@@ -172,7 +172,6 @@
   const btnStart = document.getElementById('btn-start');
   const quizCounter = document.getElementById('quiz-counter');
   const progressFill = document.getElementById('progress-fill');
-  const scoreEl = document.getElementById('score');
   const questionPrompt = document.getElementById('question-prompt');
   const questionDisplay = document.getElementById('question-display');
   const answerOptions = document.getElementById('answer-options');
@@ -181,11 +180,17 @@
   const btnNext = document.getElementById('btn-next');
   const btnBack = document.getElementById('btn-back');
   const btnRetry = document.getElementById('btn-retry');
+  const subtitle = document.getElementById('subtitle');
   const btnHome = document.getElementById('btn-home');
 
   function showScreen(name) {
     Object.values(screens).forEach(s => s.classList.remove('active'));
     screens[name].classList.add('active');
+    // Untertitel nur auf der Startseite (Kategorieauswahl) anzeigen;
+    // visibility statt hidden, damit die Header-Hoehe konstant bleibt
+    subtitle.classList.toggle('ghosted', name !== 'home');
+    // Abbrechen-X im Header nur waehrend des Quiz anzeigen
+    btnBack.classList.toggle('hidden', name !== 'quiz');
   }
 
   // ---- Home: Quiz-Setup – Kategorien per Checkbox, Anzahl Fragen ----
@@ -245,7 +250,6 @@
     }));
     currentIndex = 0;
     score = 0;
-    scoreEl.textContent = '0';
     showScreen('quiz');
     renderQuestion();
   }
@@ -265,7 +269,7 @@
 
     // Beispiel: nur anzeigen, nicht beantworten – direkt "Weiter".
     if (q.example) {
-      quizCounter.textContent = `Beispiel ${q.nr} · ${currentIndex + 1}/${currentQuestions.length}`;
+      quizCounter.textContent = `${currentIndex + 1}/${currentQuestions.length}`;
       progressFill.style.width = `${((currentIndex + 1) / currentQuestions.length) * 100}%`;
       questionPrompt.textContent = 'Beispiel';
       // Zeichen allein im question-display (wie bei Zeichenfragen), die
@@ -288,8 +292,8 @@
 
     const eff = reverse ? q.reverse : q.forward;
 
-    // Progress (mit eindeutiger Fragenummer, z. B. 2.1-3)
-    quizCounter.textContent = `Frage ${q.nr} · ${currentIndex + 1}/${currentQuestions.length}`;
+    // Progress (Positionszaehler)
+    quizCounter.textContent = `${currentIndex + 1}/${currentQuestions.length}`;
     progressFill.style.width = `${(currentIndex / currentQuestions.length) * 100}%`;
 
     // Fragentitel steht im Block
@@ -322,8 +326,8 @@
         const im = document.createElement('img');
         im.src = `signs/${opt}.png`;
         im.alt = '';
-        im.style.height = '90px';
-        im.style.width = 'auto';
+        // Groesse steht in style.css (.answer-btn.answer-sign img) –
+        // Inline-Hoehen wuerden die Mobile-Media-Query uebertreffen
         im.addEventListener('error', () => { btn.textContent = opt; btn.classList.remove('answer-sign'); });
         btn.classList.add('answer-sign');
         btn.appendChild(im);
@@ -353,7 +357,6 @@
     if (isCorrect) {
       btn.classList.add('correct');
       score++;
-      scoreEl.textContent = score;
       feedback.textContent = 'Richtig!';
       feedback.className = 'feedback correct';
     } else {
