@@ -180,11 +180,15 @@
   const btnNext = document.getElementById('btn-next');
   const btnBack = document.getElementById('btn-back');
   const btnRetry = document.getElementById('btn-retry');
+  const subtitle = document.getElementById('subtitle');
   const btnHome = document.getElementById('btn-home');
 
   function showScreen(name) {
     Object.values(screens).forEach(s => s.classList.remove('active'));
     screens[name].classList.add('active');
+    // Untertitel nur auf der Startseite (Kategorieauswahl) anzeigen;
+    // visibility statt hidden, damit die Header-Hoehe konstant bleibt
+    subtitle.classList.toggle('ghosted', name !== 'home');
   }
 
   // ---- Home: Quiz-Setup – Kategorien per Checkbox, Anzahl Fragen ----

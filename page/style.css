@@ -402,6 +402,11 @@ html {
     font-size: 0.8rem;
   }
 
+  /* Smartphone: Platz sparen – ohne Untertitel schrumpft der Header */
+  .subtitle.ghosted {
+    display: none;
+  }
+
   .screen {
     padding: 1rem;
   }
@@ -475,6 +480,12 @@ html {
 
   .answer-btn.answer-sign img {
     height: 64px;
+  }
+
+  /* Smartphone: den gruenen/roten Balken zwischen Optionen und "Weiter"
+     ausblenden – das Feedback zeigt die gewaehlte Option selbst farbig an */
+  .feedback {
+    display: none !important;
   }
 
   /* "Weiter" klebt am unteren Rand, solange die Frage ueber den
