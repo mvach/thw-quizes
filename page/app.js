@@ -35,6 +35,9 @@
 
   // Standard-Anzahl Fragen eines Quiz (leeres Feld = alle verfuegbaren)
   const DEFAULT_QUESTION_COUNT = 30;
+  // Anteil der Beispiele im Quiz: hoechstens 16% aller Fragen (Beispiele
+  // muessen nicht vorkommen)
+  const MAX_EXAMPLE_SHARE = 0.16;
 
   function img(name, height = 100) {
     return `<img src="signs/${name}.png" alt="" style="height:${height}px;width:auto;">`;
@@ -242,12 +245,74 @@
       if (!EXAMPLES_ONLY || q.example) pool.push({ cat, q });
     }));
     const shuffled = pool.sort(() => Math.random() - 0.5);
-    const count = Math.min(quiz.count, shuffled.length);
-    currentQuestions = shuffled.slice(0, count).map(({ cat, q }) => ({
-      cat,
-      q,
-      reverse: !!q.reverse && Math.random() < 0.5,
-    }));
+    // Im Beispiel-Modus (?eg) gibt es nur Beispiele – alle Regeln zur
+    // Beimischung entfallen dort.
+    if (EXAMPLES_ONLY) {
+      currentQuestions = shuffled.slice(0, Math.min(quiz.count, shuffled.length)).map(({ cat, q }) => ({
+        cat,
+        q,
+        reverse: false,
+      }));
+    } else {
+      const real = shuffled.filter(e => !e.q.example);
+      const examples = shuffled.filter(e => e.q.example);
+      // Gewuenschte Laenge (kleine Quiz mit < 10 Fragen sind erlaubt)
+      const count = Math.min(quiz.count, shuffled.length);
+      // Hoechstens MAX_EXAMPLE_SHARE Beispiele, und nur so viele, dass die
+      // uebrigen echten Fragen reichen (iterativ stabilisieren, bis beides passt)
+      let numExamples = Math.min(examples.length, Math.floor(count * MAX_EXAMPLE_SHARE));
+      let total = count;
+      let stable = false;
+      while (!stable) {
+        stable = true;
+        const t = Math.min(total, real.length + numExamples);
+        if (t !== total) { total = t; stable = false; }
+        const e = Math.min(numExamples, Math.floor(total * MAX_EXAMPLE_SHARE));
+        if (e !== numExamples) { numExamples = e; stable = false; }
+      }
+      // Extremfall: Pool besteht nur aus Beispielen – dann diese anzeigen
+      // statt eines leeren, nicht renderbaren Quiz.
+      if (total === 0 && shuffled.length > 0) {
+        currentQuestions = shuffled.map(({ cat, q }) => ({ cat, q, reverse: false }));
+        currentIndex = 0;
+        score = 0;
+        showScreen('quiz');
+        renderQuestion();
+        return;
+      }
+      // Positionen der Beispiele ziehen: nie unter den ersten beiden Fragen,
+      // zwischen zwei Beispielen liegen mindestens 2 echte Fragen. Zufaellige
+      // Auswahl kann sich selbst blockieren – deshalb Neustarts und als
+      // garantierten Fallback gleichmaessigen Abstand.
+      let positions = null;
+      for (let attempt = 0; attempt < 10 && !positions; attempt++) {
+        const pos = [];
+        while (pos.length < numExamples) {
+          const valid = [];
+          for (let p = 2; p < total; p++) {
+            if (pos.every(t => Math.abs(p - t) >= 3)) valid.push(p);
+          }
+          if (!valid.length) break;
+          pos.push(valid[Math.floor(Math.random() * valid.length)]);
+        }
+        if (pos.length === numExamples) positions = pos;
+      }
+      if (!positions && numExamples > 0) {
+        // Fallback: Block ab Frage 3 mit festem Abstand 3, zufaellig verschoben
+        const maxOffset = Math.max(0, total - 3 - (numExamples - 1) * 3);
+        const offset = Math.floor(Math.random() * (maxOffset + 1));
+        positions = Array.from({ length: numExamples }, (_, i) => 2 + offset + i * 3);
+      }
+      // Echte Fragen auffuellen, Beispiele an den gezogenen Positionen einsetzen
+      const sequence = real.slice(0, total - positions.length);
+      positions.sort((a, b) => a - b)
+        .forEach((p, i) => sequence.splice(p, 0, examples[i]));
+      currentQuestions = sequence.map(({ cat, q }) => ({
+        cat,
+        q,
+        reverse: !!q.reverse && Math.random() < 0.5,
+      }));
+    }
     currentIndex = 0;
     score = 0;
     showScreen('quiz');
