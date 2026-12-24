@@ -3,8 +3,6 @@ CATEGORIES_DATA.push({
   "id": "kap9",
   "nr": "9",
   "name": "Anwendung (S. 77–82)",
-  "icon": "🧭",
-  "page": 77,
   "questions": [
     {
       "nr": "9-1",

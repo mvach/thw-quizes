@@ -3,12 +3,6 @@ CATEGORIES_DATA.push({
   "id": "kap3",
   "nr": "3",
   "name": "Personen und Tiere",
-  "icon": "👤",
-  "page": 48,
-  "modes": {
-    "forward": "Zeichen → Bedeutung",
-    "reverse": "Bedeutung → Zeichen"
-  },
   "questions": [
     {
       "nr": "3-1",

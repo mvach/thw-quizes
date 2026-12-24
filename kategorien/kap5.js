@@ -3,12 +3,6 @@ CATEGORIES_DATA.push({
   "id": "kap5",
   "nr": "5",
   "name": "Gefahren/Schäden/Kennzeichnung (S. 56–65)",
-  "icon": "⚠️",
-  "page": 56,
-  "modes": {
-    "forward": "Zeichen → Bedeutung",
-    "reverse": "Bedeutung → Zeichen"
-  },
   "questions": [
     {
       "nr": "5-1",

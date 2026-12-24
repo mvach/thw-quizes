@@ -3,12 +3,6 @@ CATEGORIES_DATA.push({
   "id": "kap7",
   "nr": "7",
   "name": "Telekommunikationszeichen (S. 70–74)",
-  "icon": "📡",
-  "page": 70,
-  "modes": {
-    "forward": "Zeichen → Bedeutung",
-    "reverse": "Bedeutung → Zeichen"
-  },
   "questions": [
     {
       "nr": "7-1",

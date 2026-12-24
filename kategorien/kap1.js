@@ -3,12 +3,6 @@ CATEGORIES_DATA.push({
   "id": "kap1",
   "nr": "1",
   "name": "Grundzeichen",
-  "icon": "▣",
-  "page": 11,
-  "modes": {
-    "forward": "Zeichen → Bedeutung",
-    "reverse": "Bedeutung → Zeichen"
-  },
   "questions": [
     {
       "nr": "1-1",

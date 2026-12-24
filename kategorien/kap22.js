@@ -3,12 +3,6 @@ CATEGORIES_DATA.push({
   "id": "kap22",
   "nr": "2.2",
   "name": "Informationen innerhalb des Zeichens",
-  "icon": "🎨",
-  "page": 22,
-  "modes": {
-    "forward": "Zeichen → Bedeutung",
-    "reverse": "Bedeutung → Zeichen"
-  },
   "questions": [
     {
       "nr": "2.2-1",
@@ -1199,7 +1193,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "B",
         "options": [
           "Brückenbau",
@@ -1224,7 +1218,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "BrB",
         "options": [
           "Bergung",
@@ -1249,7 +1243,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "ENT",
         "options": [
           "Einsatznachsorgeteam",
@@ -1274,7 +1268,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "ESS",
         "options": [
           "Einsatznachsorgeteam",
@@ -1299,7 +1293,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "E",
         "options": [
           "Einsatznachsorgeteam",
@@ -1324,7 +1318,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "FZ",
         "options": [
           "Technischer Zug",
@@ -1349,7 +1343,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "FK",
         "options": [
           "Führung und Kommunikation",
@@ -1374,7 +1368,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "I",
         "options": [
           "Ortung",
@@ -1399,7 +1393,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "Log",
         "options": [
           "Logistik-Materialerhaltung",
@@ -1424,7 +1418,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "Log-M",
         "options": [
           "Logistik",
@@ -1449,7 +1443,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "Log-MW",
         "options": [
           "Logistik-Materialwirtschaft",
@@ -1474,7 +1468,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "Log-VG",
         "options": [
           "Logistik-Materialwirtschaft",
@@ -1499,7 +1493,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "Log-V",
         "options": [
           "Logistik-Verbrauchsgüterversorgung",
@@ -1524,7 +1518,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "MHP",
         "options": [
           "Wassergefahren",
@@ -1549,7 +1543,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "N",
         "options": [
           "Notversorgung und Notinstandsetzung",
@@ -1574,7 +1568,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "O",
         "options": [
           "Infrastruktur",
@@ -1599,7 +1593,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "Öl",
         "options": [
           "Ortung",
@@ -1624,7 +1618,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "R",
         "options": [
           "Bergung",
@@ -1649,7 +1643,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "SEEBA",
         "options": [
           "Schnell-Einsatz-Einheit-Bergung-Ausland",
@@ -1674,7 +1668,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "SEElift",
         "options": [
           "Schnell-Einsatz-Einheit-Bergung-Ausland",
@@ -1699,7 +1693,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "SEEWA",
         "options": [
           "Schnell-Einsatz-Einheit-Bergung-Ausland",
@@ -1724,7 +1718,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "SB",
         "options": [
           "Bergung",
@@ -1749,7 +1743,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "TS",
         "options": [
           "Schwerer Transport",
@@ -1774,7 +1768,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "Sp",
         "options": [
           "Räumen",
@@ -1799,7 +1793,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "SysBR",
         "options": [
           "Schwere Bergung",
@@ -1824,7 +1818,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "TZ",
         "options": [
           "Fachzug",
@@ -1849,7 +1843,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "TW",
         "options": [
           "Trinkwasserversorgung",
@@ -1874,7 +1868,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "UL",
         "options": [
           "Feldlager",
@@ -1899,7 +1893,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "FLgr",
         "options": [
           "Fachzug",
@@ -1924,7 +1918,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "W",
         "options": [
           "Wasserschaden/Pumpen",
@@ -1949,7 +1943,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Was bedeutet diese Fachaufgaben Abkürzung?",
+        "prompt": "Welche Fachaufgabe hat diese Abkürzung?",
         "text": "WP",
         "options": [
           "Wasserschaden/Pumpen",
@@ -2754,13 +2748,13 @@ CATEGORIES_DATA.push({
       "nr": "2.2-122",
       "sign": "bsp_zugfuehrer_fachzug_logistik",
       "example": true,
-      "text": "Beispiel Zugführer/in eines Fachzuges Logistik des Technischen Hilfswerks"
+      "text": "Beispiel eines Zugführers des Fachzuges Logistik des THW"
     },
     {
       "nr": "2.2-123",
       "sign": "bsp_massnahme_retten_hoehen_tiefen",
       "example": true,
-      "text": "Beispiel Maßnahme Retten aus Höhen u. Tiefen"
+      "text": "Beispiel einer Maßnahme Retten aus Höhen u. Tiefen"
     },
     {
       "nr": "2.2-124",
@@ -2772,7 +2766,7 @@ CATEGORIES_DATA.push({
       "nr": "2.2-125",
       "sign": "bsp_massnahme_zeltbau",
       "example": true,
-      "text": "Beispiel Maßnahme Zeltbau"
+      "text": "Beispiel einer Maßnahme Zeltbau"
     },
     {
       "nr": "2.2-126",
