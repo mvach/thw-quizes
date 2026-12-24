@@ -88,7 +88,7 @@ Gruppen-Präfix statt CamelCase):
 
 ## Schritt 3 – Fragen authorieren
 
-Format und Pflichtfelder: `page/kategorien/README.md` (forward/reverse-Blöcke, modes).
+Format und Pflichtfelder: `page/kategorien/README.md` (forward/reverse-Blöcke).
 Jede Frage besteht aus einem `forward`-Block und optional einem `reverse`-Block – beide
 gleich aufgebaut (`prompt`, `text`, `options`, `correctIndex`); der Quiz-Modus wählt nur
 noch den Block aus. Ausnahme **Beispiel-Fragen** (`"example": true`): nur `sign` und ein
@@ -148,10 +148,9 @@ Diese Regeln haben wir uns teuer erarbeitet:
    Keine sinnvolle Umkehrung (z. B. reine Zahl-Antworten ohne Kontext)?
    Dann Optionen so umformulieren, dass die Rückrichtung einen Begriff abfragt
    (z. B. „Drei" → „Was wird mit drei gezählt?").
-6. **Modus-Labels gehören in die Kategoriedatei** (`modes`), **Fragentitel in den
-   jeweiligen Block** (`forward.prompt` / `reverse.prompt`) – so ist beim Lesen der Datei
-   zu jeder Frage und Richtung sofort ihr Titel sichtbar. Die App validiert, dass jeder
-   Block einen Titel hat.
+6. **Fragentitel gehören in den jeweiligen Block** (`forward.prompt` / `reverse.prompt`) –
+   so ist beim Lesen der Datei zu jeder Frage und Richtung sofort ihr Titel sichtbar.
+   Die App validiert, dass jeder Block einen Titel hat.
 7. **Fragennummer** `nr`: Kapitelpräfix + laufende Nr. (`1-1`, `2.1-3`), eindeutig pro
    Kategorie.
 8. **Abkürzungs-Tabellen** (Darstellung = Abkürzung statt Symbol, Referenz: Tab. 6
@@ -187,8 +186,8 @@ Diese Regeln haben wir uns teuer erarbeitet:
 ## Schritt 5 – Prüfen (pro Kategorie und am Ende)
 
 1. **Startseite:** die Validierungsbox zeigt fehlerhafte Kategorien/Zeilen an – muss leer sein.
-   Geprüft wird u. a.: 4 Optionen, gültiger `correctIndex`, doppelte `nr`, fehlende
-   `modes` und pro Block `prompt`/`options`/`correctIndex`.
+   Geprüft wird u. a.: 4 Optionen, gültiger `correctIndex`, doppelte `nr` und pro Block
+   `prompt`/`options`/`correctIndex`.
 2. **CLI-Vorabcheck ohne Browser:** `python3 gen/validate_kategorien.py` – bildet die
    App-Validierung ab (Syntax des `CATEGORIES_DATA.push`-JSON, 4 Optionen, `correctIndex`,
    doppelte `nr`, reverse-Invarianten) und sollte vor jedem Commit fehlerfrei laufen;

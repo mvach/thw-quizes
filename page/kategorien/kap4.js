@@ -3,12 +3,6 @@ CATEGORIES_DATA.push({
   "id": "kap4",
   "nr": "4",
   "name": "Fahrzeuge",
-  "icon": "🚗",
-  "page": 50,
-  "modes": {
-    "forward": "Zeichen → Bedeutung",
-    "reverse": "Bedeutung → Zeichen"
-  },
   "questions": [
     {
       "nr": "4-1",

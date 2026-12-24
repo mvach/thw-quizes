@@ -3,12 +3,6 @@ CATEGORIES_DATA.push({
   "id": "kap6",
   "nr": "6",
   "name": "Sonstiges (S. 66–69)",
-  "icon": "🗺️",
-  "page": 66,
-  "modes": {
-    "forward": "Zeichen → Bedeutung",
-    "reverse": "Bedeutung → Zeichen"
-  },
   "questions": [
     {
       "nr": "6-1",

@@ -7,12 +7,6 @@ CATEGORIES_DATA.push({
   "id": "kap2",
   "nr": "2",
   "name": "Informationsanordnung",
-  "icon": "📋",
-  "page": 14,
-  "modes": {
-    "forward": "Position → Information",
-    "reverse": "Information → Position"
-  },
   "questions": [
     {
       "nr": "2-1",

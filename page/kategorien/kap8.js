@@ -3,8 +3,6 @@ CATEGORIES_DATA.push({
   "id": "kap8",
   "nr": "8",
   "name": "Taktische Zeit (S. 75–76)",
-  "icon": "🕐",
-  "page": 75,
   "questions": [
     {
       "nr": "8-1",

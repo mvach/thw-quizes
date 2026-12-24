@@ -31,8 +31,7 @@
 
   // Kanonische Datei-Repraesentation: Schluesselreihenfolge wie in den kap-Dateien.
   function serializeCategory(cat) {
-    const out = { id: cat.id, nr: cat.nr, name: cat.name, icon: cat.icon, page: cat.page };
-    if (cat.modes) out.modes = { forward: cat.modes.forward, reverse: cat.modes.reverse };
+    const out = { id: cat.id, nr: cat.nr, name: cat.name };
     out.questions = cat.questions.map(q => {
       const nq = { nr: q.nr };
       if (q.sign) {
@@ -95,13 +94,6 @@
     const errs = [];
     if (!(cat.name || '').trim()) errs.push('Kategorie: name fehlt');
     if (/^\d+(\.\d+)?\.?\s/.test((cat.name || '').trim())) errs.push('Kategorie: name beginnt mit einer Kapitelnummer – diese gehört ins Feld "nr"');
-    const needsModes = (cat.questions || []).some(q => !q.example && (q.sign || q.reverse));
-    if (needsModes) {
-      const m = cat.modes || {};
-      if (!(m.forward || '').trim() || !(m.reverse || '').trim()) {
-        errs.push('Kategorie: modes.forward/modes.reverse fehlen (Pflicht bei Zeichen-/reverse-Fragen)');
-      }
-    }
     const seen = new Set();
     (cat.questions || []).forEach(q => {
       const key = (q.nr || '').trim();
@@ -327,10 +319,6 @@
     };
     grid.appendChild(metaField('Nr (Kapitel)', c.nr, v => { c.nr = v; markDirty(); }));
     grid.appendChild(metaField('Name', c.name, v => { c.name = v; markDirty(); refreshCatErrors(); }));
-    grid.appendChild(metaField('Icon', c.icon, v => { c.icon = v; markDirty(); }));
-    grid.appendChild(metaField('PDF-Seite', c.page, v => { c.page = v === '' ? undefined : Number(v); markDirty(); }));
-    grid.appendChild(metaField('Modus vorwärts (modes.forward)', (c.modes || {}).forward, v => { (c.modes = c.modes || { forward: '', reverse: '' }).forward = v; markDirty(); refreshCatErrors(); }));
-    grid.appendChild(metaField('Modus rückwärts (modes.reverse)', (c.modes || {}).reverse, v => { (c.modes = c.modes || { forward: '', reverse: '' }).reverse = v; markDirty(); refreshCatErrors(); }));
     metaEl.appendChild(grid);
   }
 

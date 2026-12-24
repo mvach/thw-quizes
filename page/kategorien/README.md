@@ -38,9 +38,6 @@ CATEGORIES_DATA.push({
   id: "kap21",
   nr: "2.1",                  // Kapitelnummer (Sortierung und Anzeige)
   name: "Informationen außerhalb des Zeichens",
-  icon: "📋",
-  page: 14,                    // PDF-Seite (Tiebreaker der Sortierung bei gleicher nr)
-  modes: { forward: "Zeichen → Bedeutung", reverse: "Bedeutung → Zeichen" },
   questions: [
     { nr: "2.1-1", sign: "groesse_trupp",    // sign = Dateiname in ../signs/ (ohne .png); height optional (Standard 100)
       forward: { prompt: "Was bedeutet dieses Zeichen?",
@@ -94,9 +91,7 @@ CATEGORIES_DATA.push({
   (Pflicht, die Erklärung), keine Blöcke. Im Quiz wird es nur angezeigt (der
   „Weiter“-Button erscheint sofort), es gibt keine Rückfrage, und es zählt
   nicht in die Punktwertung.
-- `modes`: Labels der beiden Richtungen (Anzeige im Editor). Pflicht, wenn die Kategorie `sign`-Fragen
-  oder `reverse`-Blöcke hat; andernfalls wird der Umschalter ausgeblendet (z. B. Kap. 8/9).
 - Die App validiert: `prompt`/`options`/`correctIndex` je Block, `reverse.text` bei
   Zeichenfragen = richtige Vorwärts-Option, richtige `reverse`-Option = `sign` der
-  Frage, doppelte `nr`, fehlende `modes`.
+  Frage, doppelte `nr`.
 - Vorteil gegenüber JSON/MD: lädt per Script-Tag — funktioniert auch über `file://` ohne Server.

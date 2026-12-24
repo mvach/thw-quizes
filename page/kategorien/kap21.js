@@ -3,12 +3,6 @@ CATEGORIES_DATA.push({
   "id": "kap21",
   "nr": "2.1",
   "name": "Informationen außerhalb des Zeichens",
-  "icon": "📋",
-  "page": 14,
-  "modes": {
-    "forward": "Zeichen → Bedeutung",
-    "reverse": "Bedeutung → Zeichen"
-  },
   "questions": [
     {
       "nr": "2.1-1",

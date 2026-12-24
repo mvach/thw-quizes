@@ -2,8 +2,7 @@
  * Fragen liegen als JS-Dateien in kategorien/*.js (pro Kategorie eine Datei, per <script> geladen –
  * funktioniert damit auch ueber file:// ohne Server). Jede Datei pusht ein Objekt auf CATEGORIES_DATA:
  *   CATEGORIES_DATA.push({
- *     id: "kap2", nr: "2.1", name: "...", icon: "...", page: 14,
- *     modes:   { forward: "Zeichen → Bedeutung", reverse: "Bedeutung → Zeichen" },   // Labels der beiden Richtungen; Pflicht bei Zeichen-/reverse-Fragen
+ *     id: "kap2", nr: "2.1", name: "...",
  *     questions: [
  *       { nr: "2.1-1", sign: "groesse_trupp", height: 100,          // sign = Dateiname in signs/
  *         forward: { prompt: "Was bedeutet dieses Zeichen?", options: ["...","...","...","..."], correctIndex: 1 },
@@ -75,11 +74,6 @@
   function validateCategory(cat, fileName) {
     const errs = [];
     if (!cat.name) errs.push('fehlender name');
-    // Modus-Labels muessen die Kategorien selbst mitbringen (Beispiele haben
-    // keine Richtung und loesen modes nicht aus)
-    const hasSign = (cat.questions || []).some(q => q.sign && !q.example);
-    const hasReverse = (cat.questions || []).some(q => q.reverse && !q.example);
-    if ((hasSign || hasReverse) && !cat.modes) errs.push('fehlender modes (noetig bei Zeichen- oder reverse-Fragen)');
     const seen = new Set();
     (cat.questions || []).forEach((qq, i) => {
       const label = qq.nr || `Frage ${i + 1}`;
@@ -152,7 +146,7 @@
         if (qq.sign && !qq.sign.startsWith('<')) qq.sign = img(qq.sign, qq.height || 100);
       });
     });
-    sortedCategories = [...CATEGORIES].sort((a, b) => compareChapterNr(a, b) || (a.page || 999) - (b.page || 999));
+    sortedCategories = [...CATEGORIES].sort(compareChapterNr);
   }
 
   let currentQuiz = null;   // { categories: [...], count: n } – Konfiguration des laufenden Quiz
