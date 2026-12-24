@@ -189,6 +189,8 @@
     // Untertitel nur auf der Startseite (Kategorieauswahl) anzeigen;
     // visibility statt hidden, damit die Header-Hoehe konstant bleibt
     subtitle.classList.toggle('ghosted', name !== 'home');
+    // Abbrechen-X im Header nur waehrend des Quiz anzeigen
+    btnBack.classList.toggle('hidden', name !== 'quiz');
   }
 
   // ---- Home: Quiz-Setup – Kategorien per Checkbox, Anzahl Fragen ----

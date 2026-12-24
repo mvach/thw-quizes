@@ -31,6 +31,7 @@ header {
   color: white;
   padding: 1.5rem 2rem;
   text-align: center;
+  position: relative;
 }
 
 header h1 {
@@ -41,6 +42,37 @@ header h1 {
 .subtitle {
   font-size: 0.85rem;
   opacity: 0.85;
+}
+
+/* Abbrechen-X im Header, nur waehrend des Quiz sichtbar */
+.header-abort {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 44px;
+  min-height: 44px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.header-abort:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Desktop: X an der rechten Kante der Fragekarte ausrichten
+   (Spaltenrand 800px minus .screen-Padding 1.5rem) */
+@media (min-width: 800px) {
+  .header-abort {
+    right: auto;
+    left: calc(50% + 400px - 1.5rem);
+    transform: translate(-100%, -50%);
+  }
 }
 
 .screen {
@@ -373,7 +405,8 @@ html {
 
 .btn,
 .cat-check,
-.answer-btn {
+.answer-btn,
+.header-abort {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
@@ -400,6 +433,11 @@ html {
 
   .subtitle {
     font-size: 0.8rem;
+  }
+
+  /* Smartphone: Abbruch-X naeher an den Bildschirmrand */
+  .header-abort {
+    right: 0.25rem;
   }
 
   /* Smartphone: Platz sparen – ohne Untertitel schrumpft der Header */
