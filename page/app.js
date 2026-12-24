@@ -320,8 +320,8 @@
         const im = document.createElement('img');
         im.src = `signs/${opt}.png`;
         im.alt = '';
-        im.style.height = '90px';
-        im.style.width = 'auto';
+        // Groesse steht in style.css (.answer-btn.answer-sign img) –
+        // Inline-Hoehen wuerden die Mobile-Media-Query uebertreffen
         im.addEventListener('error', () => { btn.textContent = opt; btn.classList.remove('answer-sign'); });
         btn.classList.add('answer-sign');
         btn.appendChild(im);
