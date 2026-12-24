@@ -1,8 +1,8 @@
-// Kategorie: 4. Fahrzeuge (Land, Wasser, Luft) (S. 50–55)
+// Kategorie: 4 Fahrzeuge
 CATEGORIES_DATA.push({
   "id": "kap4",
   "nr": "4",
-  "name": "Fahrzeuge (Land, Wasser, Luft) (S. 50–55)",
+  "name": "Fahrzeuge",
   "icon": "🚗",
   "page": 50,
   "modes": {
@@ -344,7 +344,7 @@ CATEGORIES_DATA.push({
           "Anh",
           "ATV",
           "WLF",
-          "SchlB"
+          "SZM"
         ],
         "correctIndex": 0
       },
@@ -355,7 +355,7 @@ CATEGORIES_DATA.push({
           "All-Terrain-Vehicle",
           "Anhänger",
           "Wechselladefahrzeug",
-          "Schlauchboot"
+          "Sattelzugmaschine"
         ],
         "correctIndex": 1
       }
@@ -544,7 +544,7 @@ CATEGORIES_DATA.push({
           "LKW",
           "MLW",
           "MTW",
-          "GKW"
+          "LKW-K"
         ],
         "correctIndex": 0
       },
@@ -555,7 +555,7 @@ CATEGORIES_DATA.push({
           "Mannschaftslastwagen",
           "Lastkraftwagen",
           "Mannschaftstransportwagen",
-          "Gerätekraftwagen"
+          "Lastkraftwagen Kipper"
         ],
         "correctIndex": 1
       }
@@ -869,7 +869,7 @@ CATEGORIES_DATA.push({
           "SZM",
           "WLF",
           "LKW",
-          "SchlB"
+          "LKW-K"
         ],
         "correctIndex": 1
       },
@@ -880,7 +880,7 @@ CATEGORIES_DATA.push({
           "Sattelzugmaschine",
           "Lastkraftwagen",
           "Wechselladefahrzeug",
-          "Schlauchboot"
+          "Lastkraftwagen Kipper"
         ],
         "correctIndex": 2
       }
