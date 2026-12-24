@@ -1180,6 +1180,12 @@ CATEGORIES_DATA.push({
       "sign": "bsp_fkh_thw",
       "example": true,
       "text": "Beispiel für einen Anhänger Feldkochherd des Technischen Hilfswerks"
+    },
+    {
+      "nr": "4-50",
+      "sign": "bsp_mlw2_thw",
+      "example": true,
+      "text": "Beispiel für einen Mannschaftslastwagen II des Technischen Hilfswerks, geländegängig"
     }
   ]
 });
