@@ -28,7 +28,7 @@ keine Build-Schritte, kein Backend.
 
 ## Release-Status
 
-Veroeffentlicht (ohne Query-Parameter sichtbar) sind die Kategorien **1**, **2**, **2.1**, **2.2** und **3**.
+Veroeffentlicht (ohne Query-Parameter sichtbar) sind die Kategorien **1**, **2**, **2.1**, **2.2**, **3** und **4**.
 Alle weiteren Kategorien sind in Arbeit und erscheinen nur mit dem Query-Parameter `dev`
 (z. B. `http://localhost:8000/?dev`).
 
