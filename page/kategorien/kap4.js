@@ -1186,6 +1186,12 @@ CATEGORIES_DATA.push({
       "sign": "bsp_mlw2_thw",
       "example": true,
       "text": "Beispiel für einen Mannschaftslastwagen II des Technischen Hilfswerks, geländegängig"
+    },
+    {
+      "nr": "4-51",
+      "sign": "bsp_mzb_thw",
+      "example": true,
+      "text": "Beispiel für ein Mehrzweckboot des Technischen Hilfswerks"
     }
   ]
 });
