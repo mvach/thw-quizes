@@ -1174,6 +1174,12 @@ CATEGORIES_DATA.push({
       "sign": "bsp_lkw_kipper_a_dorf",
       "example": true,
       "text": "Beispiel für einen Lastkraftwagen Kipper aus A-DORF mit dem Kennzeichen AD-DD 123"
+    },
+    {
+      "nr": "4-49",
+      "sign": "bsp_fkh_thw",
+      "example": true,
+      "text": "Beispiel für einen Anhänger Feldkochherd des Technischen Hilfswerks"
     }
   ]
 });
