@@ -1,34 +1,9 @@
-// Kategorie: 5. Gefahren/Schäden/Kennzeichnung (S. 56–65)
+// Kategorie: 5 Gefahren/Schäden/Kennzeichnung (S. 56–65)
 CATEGORIES_DATA.push({
   "id": "kap5",
   "nr": "5",
   "name": "Gefahren/Schäden/Kennzeichnung (S. 56–65)",
   "questions": [
-    {
-      "nr": "5-1",
-      "sign": "g_gefahr",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Vermutete Gefahr",
-          "Gefahr",
-          "Akute Gefahr",
-          "Explosion"
-        ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Gefahr",
-        "options": [
-          "g_vermutete_gefahr",
-          "g_gefahr",
-          "g_akute_gefahr",
-          "g_explosion"
-        ],
-        "correctIndex": 1
-      }
-    },
     {
       "nr": "5-2",
       "sign": "g_vermutete_gefahr",
@@ -83,7 +58,7 @@ CATEGORIES_DATA.push({
       "nr": "5-4",
       "sign": "g_radioaktiv",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
           "Explosion",
           "Elektrische Energie",
@@ -108,23 +83,12 @@ CATEGORIES_DATA.push({
       "nr": "5-5",
       "sign": "g_elektrisch",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
           "Radioaktivität",
           "Explosive Kampfmittel / Explosivstoffe",
           "Elektrische Energie",
           "Vollbrand"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Elektrische Energie",
-        "options": [
-          "g_radioaktiv",
-          "g_kampfmittel",
-          "g_elektrisch",
-          "g_vollbrand"
         ],
         "correctIndex": 2
       }
@@ -133,23 +97,12 @@ CATEGORIES_DATA.push({
       "nr": "5-6",
       "sign": "g_stoffe",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
           "Explosion",
           "Gefährliche Stoffe / Güter (CBRN)",
           "Radioaktivität",
           "Öl"
-        ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Gefährliche Stoffe / Güter (CBRN)",
-        "options": [
-          "g_explosion",
-          "g_stoffe",
-          "g_radioaktiv",
-          "g_oel"
         ],
         "correctIndex": 1
       }
@@ -158,7 +111,7 @@ CATEGORIES_DATA.push({
       "nr": "5-7",
       "sign": "g_oel",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
           "Öl",
           "Wasser",
@@ -183,23 +136,12 @@ CATEGORIES_DATA.push({
       "nr": "5-8",
       "sign": "g_wasser",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
           "Wasser",
-          "Öl",
-          "Flächenbrand",
-          "Radioaktivität"
-        ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Wasser",
-        "options": [
-          "g_wasser",
-          "g_oel",
-          "g_flaechenbrand",
-          "g_radioaktiv"
+          "Fährstelle",
+          "Sandbänke",
+          "Furten"
         ],
         "correctIndex": 0
       }
@@ -208,23 +150,12 @@ CATEGORIES_DATA.push({
       "nr": "5-9",
       "sign": "g_kampfmittel",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
           "Explosive Kampfmittel / Explosivstoffe",
           "Flächenbrand",
           "Vollbrand",
           "Entstehungsbrand"
-        ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Explosive Kampfmittel / Explosivstoffe",
-        "options": [
-          "g_kampfmittel",
-          "g_flaechenbrand",
-          "g_vollbrand",
-          "g_entstehungsbrand"
         ],
         "correctIndex": 0
       }
@@ -233,23 +164,12 @@ CATEGORIES_DATA.push({
       "nr": "5-10",
       "sign": "g_explosion",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
           "Explosion",
           "Entstehungsbrand",
           "Vollbrand",
           "Radioaktivität"
-        ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Explosion",
-        "options": [
-          "g_explosion",
-          "g_entstehungsbrand",
-          "g_vollbrand",
-          "g_radioaktiv"
         ],
         "correctIndex": 0
       }
@@ -258,23 +178,12 @@ CATEGORIES_DATA.push({
       "nr": "5-11",
       "sign": "g_vollbrand",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
-          "Vollbrand (3 Flammen)",
-          "Fortentwickelter Brand (2 Flammen)",
-          "Entstehungsbrand (1 Flamme)",
+          "Vollbrand",
+          "Fortentwickelter Brand",
+          "Entstehungsbrand",
           "Flächenbrand"
-        ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Vollbrand (3 Flammen)",
-        "options": [
-          "g_vollbrand",
-          "g_fortentwickelt",
-          "g_entstehungsbrand",
-          "g_flaechenbrand"
         ],
         "correctIndex": 0
       }
@@ -285,21 +194,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Vollbrand (3 Flammen)",
-          "Fortentwickelter Brand (2 Flammen)",
+          "Vollbrand",
+          "Fortentwickelter Brand",
           "Flächenbrand",
-          "Entstehungsbrand (1 Flamme)"
-        ],
-        "correctIndex": 3
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Entstehungsbrand (1 Flamme)",
-        "options": [
-          "g_vollbrand",
-          "g_fortentwickelt",
-          "g_flaechenbrand",
-          "g_entstehungsbrand"
+          "Entstehungsbrand"
         ],
         "correctIndex": 3
       }
@@ -311,20 +209,9 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
           "Explosion",
-          "Vollbrand (3 Flammen)",
-          "Fortentwickelter Brand (2 Flammen)",
-          "Entstehungsbrand (1 Flamme)"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Fortentwickelter Brand (2 Flammen)",
-        "options": [
-          "g_explosion",
-          "g_vollbrand",
-          "g_fortentwickelt",
-          "g_entstehungsbrand"
+          "Vollbrand",
+          "Fortentwickelter Brand",
+          "Entstehungsbrand"
         ],
         "correctIndex": 2
       }
@@ -357,16 +244,6 @@ CATEGORIES_DATA.push({
     {
       "nr": "5-15",
       "sign": "g_ueberschwemmt",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Wasser",
-          "Flächenbrand",
-          "Öl",
-          "Überschwemmtes Gebiet"
-        ],
-        "correctIndex": 3
-      },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Überschwemmtes Gebiet",
@@ -383,7 +260,7 @@ CATEGORIES_DATA.push({
       "nr": "5-16",
       "sign": "s_angeschlagen",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
         "options": [
           "Total zerstört",
           "Teilzerstört",
@@ -393,7 +270,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
         "text": "Angeschlagen / beschädigt",
         "options": [
           "s_totalzerstoert",
@@ -408,7 +285,7 @@ CATEGORIES_DATA.push({
       "nr": "5-17",
       "sign": "s_totalzerstoert",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
         "options": [
           "Teilzerstört",
           "Angeschlagen",
@@ -418,7 +295,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
         "text": "Total zerstört / total zusammengebrochen",
         "options": [
           "s_teilzerstoert",
@@ -433,7 +310,7 @@ CATEGORIES_DATA.push({
       "nr": "5-18",
       "sign": "s_versperrt",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
         "options": [
           "Angeschlagener Raum",
           "Halbierter Raum",
@@ -443,7 +320,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
         "text": "Versperrter Raum",
         "options": [
           "s_angeschlagen_raum",
@@ -458,7 +335,7 @@ CATEGORIES_DATA.push({
       "nr": "5-19",
       "sign": "s_schichtung",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
         "options": [
           "Schichtung (Trümmer)",
           "Angeschlagen",
@@ -468,7 +345,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
         "text": "Schichtung (Trümmer)",
         "options": [
           "s_schichtung",
@@ -483,7 +360,7 @@ CATEGORIES_DATA.push({
       "nr": "5-20",
       "sign": "s_teilzerstoert",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
         "options": [
           "Angeschlagen / beschädigt",
           "Teilzerstört / teilweise zusammengebrochen",
@@ -493,7 +370,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
         "text": "Teilzerstört / teilweise zusammengebrochen",
         "options": [
           "s_angeschlagen",
@@ -508,7 +385,7 @@ CATEGORIES_DATA.push({
       "nr": "5-21",
       "sign": "s_angeschlagen_raum",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
         "options": [
           "Angeschlagener Raum",
           "Versperrter Raum",
@@ -518,7 +395,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
         "text": "Angeschlagener Raum",
         "options": [
           "s_angeschlagen_raum",
@@ -533,7 +410,7 @@ CATEGORIES_DATA.push({
       "nr": "5-22",
       "sign": "s_halbiert",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
         "options": [
           "Angeschlagener Raum",
           "Halbierter Raum",
@@ -543,7 +420,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
         "text": "Halbierter Raum",
         "options": [
           "s_angeschlagen_raum",
@@ -558,7 +435,7 @@ CATEGORIES_DATA.push({
       "nr": "5-23",
       "sign": "s_ausgefuellt",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
         "options": [
           "Schwalbennest",
           "Angeschlagener Raum",
@@ -568,7 +445,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
         "text": "Ausgefüllter Raum",
         "options": [
           "s_schwalbennest",
@@ -583,7 +460,7 @@ CATEGORIES_DATA.push({
       "nr": "5-24",
       "sign": "s_schwalbennest",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
         "options": [
           "Schwalbennest",
           "Schichtung",
@@ -593,7 +470,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
         "text": "Schwalbennest",
         "options": [
           "s_schwalbennest",
@@ -608,7 +485,7 @@ CATEGORIES_DATA.push({
       "nr": "5-25",
       "sign": "s_rutschflaeche",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
         "options": [
           "Ausgefüllter Raum",
           "Schwalbennest",
@@ -618,7 +495,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
         "text": "Rutschfläche",
         "options": [
           "s_ausgefuellt",
@@ -631,6 +508,156 @@ CATEGORIES_DATA.push({
     },
     {
       "nr": "5-26",
+      "sign": "s_ausgefuellt_kleinbroecklig",
+      "forward": {
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
+        "options": [
+          "Ausgefüllter Raum (kleinbröcklige Trümmer)",
+          "Ausgefüllter Raum",
+          "Ausgefüllter Raum (Schichtung)",
+          "Ausgefüllter Raum (Wasser)"
+        ],
+        "correctIndex": 0
+      },
+      "reverse": {
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
+        "text": "Ausgefüllter Raum (kleinbröcklige Trümmer)",
+        "options": [
+          "s_ausgefuellt_kleinbroecklig",
+          "s_ausgefuellt",
+          "s_ausgefuellt_schichtung",
+          "s_ausgefuellt_wasser"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "nr": "5-27",
+      "sign": "s_ausgefuellt_schichtung",
+      "forward": {
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
+        "options": [
+          "Ausgefüllter Raum (Wasser)",
+          "Ausgefüllter Raum (kleinbröcklige Trümmer)",
+          "Ausgefüllter Raum (Schichtung)",
+          "Ausgefüllter Raum"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
+        "text": "Ausgefüllter Raum (Schichtung)",
+        "options": [
+          "s_ausgefuellt_wasser",
+          "s_ausgefuellt_kleinbroecklig",
+          "s_ausgefuellt_schichtung",
+          "s_ausgefuellt"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "5-28",
+      "sign": "s_ausgefuellt_wasser",
+      "forward": {
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
+        "options": [
+          "Ausgefüllter Raum",
+          "Ausgefüllter Raum (Wasser)",
+          "Ausgefüllter Raum (Schichtung)",
+          "Randtrümmer"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
+        "text": "Ausgefüllter Raum (Wasser)",
+        "options": [
+          "s_ausgefuellt",
+          "s_ausgefuellt_wasser",
+          "s_ausgefuellt_schichtung",
+          "s_randtruemmer"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "5-29",
+      "sign": "s_randtruemmer",
+      "forward": {
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
+        "options": [
+          "Schichtung (Trümmer)",
+          "Randtrümmer",
+          "Rutschfläche",
+          "Nicht befahrbar/blockiert"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
+        "text": "Randtrümmer",
+        "options": [
+          "s_schichtung",
+          "s_randtruemmer",
+          "s_rutschflaeche",
+          "s_nicht_befahrbar"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "5-30",
+      "sign": "s_schwierig_befahrbar",
+      "forward": {
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
+        "options": [
+          "Nicht befahrbar/blockiert",
+          "Versperrter Raum",
+          "Schwierig befahrbar/teilblockiert",
+          "Randtrümmer"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
+        "text": "Schwierig befahrbar/teilblockiert",
+        "options": [
+          "s_nicht_befahrbar",
+          "s_versperrt",
+          "s_schwierig_befahrbar",
+          "s_randtruemmer"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "5-31",
+      "sign": "s_nicht_befahrbar",
+      "forward": {
+        "prompt": "Welcher Schaden wird mit diesem Zeichen dargestellt?",
+        "options": [
+          "Nicht befahrbar/blockiert",
+          "Schwierig befahrbar/teilblockiert",
+          "Versperrter Raum",
+          "Rutschfläche"
+        ],
+        "correctIndex": 0
+      },
+      "reverse": {
+        "prompt": "Welches Zeichen stellt diesen Schaden dar?",
+        "text": "Nicht befahrbar/blockiert",
+        "options": [
+          "s_nicht_befahrbar",
+          "s_schwierig_befahrbar",
+          "s_versperrt",
+          "s_rutschflaeche"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "nr": "5-32",
       "sign": "bau_holzbalkendecke",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -655,7 +682,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-27",
+      "nr": "5-33",
       "sign": "bau_traegerdecke",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -680,7 +707,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-28",
+      "nr": "5-34",
       "sign": "bau_gewoelbedecke",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -705,7 +732,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-29",
+      "nr": "5-35",
       "sign": "bau_vollplattendecke",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -730,7 +757,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-30",
+      "nr": "5-36",
       "sign": "bau_freistehend",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -755,7 +782,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-31",
+      "nr": "5-37",
       "sign": "bau_einseitig",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -780,7 +807,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-32",
+      "nr": "5-38",
       "sign": "bau_beidseitig",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -805,7 +832,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-33",
+      "nr": "5-39",
       "sign": "bau_obere",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -830,7 +857,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-34",
+      "nr": "5-40",
       "sign": "bau_mittlere",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -855,7 +882,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-35",
+      "nr": "5-41",
       "sign": "bau_untere",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -880,7 +907,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-36",
+      "nr": "5-42",
       "sign": "bau_skelettbau",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -905,7 +932,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-37",
+      "nr": "5-43",
       "sign": "bau_stahlskelettbau",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -930,7 +957,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-38",
+      "nr": "5-44",
       "sign": "bau_hochfachwerk",
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
@@ -955,7 +982,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-39",
+      "nr": "5-45",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Woraus besteht das Grundsymbol der Schadenstellen-Kennzeichnung (OCHA)?",
@@ -969,7 +996,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-40",
+      "nr": "5-46",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Was wird bei der Schadenstellen-Kennzeichnung mit A bis E erfasst?",
@@ -983,7 +1010,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-41",
+      "nr": "5-47",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Wie werden Datum und Uhrzeit bei der Schadenstellen-Kennzeichnung geschrieben?",
@@ -997,7 +1024,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-42",
+      "nr": "5-48",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Wann wird ein Kreis um die Schadenstellen-Informationen gezogen?",
@@ -1011,7 +1038,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "5-43",
+      "nr": "5-49",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Wer ist für die korrekte Markierung der Schadenstelle verantwortlich?",
@@ -1022,6 +1049,20 @@ CATEGORIES_DATA.push({
           "Der/die Pressesprecher/in"
         ],
         "correctIndex": 0
+      }
+    },
+    {
+      "nr": "5-50",
+      "forward": {
+        "prompt": "Was ist hier richtig?",
+        "text": "In welcher Farbe werden Gefahren durch Wasser dargestellt?",
+        "options": [
+          "rot",
+          "blau",
+          "schwarz",
+          "unbestimmt"
+        ],
+        "correctIndex": 1
       }
     }
   ]
