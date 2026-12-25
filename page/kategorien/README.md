@@ -8,7 +8,8 @@ per `<script src>` in dieser Reihenfolge geladen (neu = Datei anlegen + Script-T
 `../editor.html` zeigt jede Frage als Formular im gleichen Aufbau wie im Quiz:
 Vorwärtsblock mit dem Zeichen zwischen Fragentitel und Optionen (Optionen als reiner
 Text), Rückwärtsblock mit dem angezeigten Begriff zwischen Titel und Optionen
-(bei Zeichenfragen readonly – ergibt sich aus der richtigen Vorwärtsoption) und
+(bei Zeichenfragen readonly – ergibt sich aus der richtigen Vorwärtsoption; bei
+„nur Rückfrage“ ohne Vorwärtsblock editierbar) und
 darunter die Optionen. Bei Zeichenfragen sind die Rückwärts-Optionen Zeichen-Dateinamen
 (ohne `.png`) mit Zeichenbild-Vorschau direkt daneben („–“ = leere Option);
 hat ein Distraktor kein Zeichen, bleibt der Begriff als Text in der Option stehen
@@ -22,9 +23,15 @@ ein Standard-Kopf erzeugt.
 
 ## Format
 
-Jede Frage besteht aus einem `forward`-Block und – optional – einem `reverse`-Block.
+Jede Frage besteht aus einem `forward`-Block und/oder einem `reverse`-Block –
+drei Varianten:
+- beide Blöcke: Richtung wird pro Frage zufällig gewählt,
+- nur `forward` („ohne Rückfrage“): Frage wird immer vorwärts gestellt,
+- nur `reverse` („nur Rückfrage“): Frage wird immer rückwärts gestellt –
+  der Fragetext (`reverse.text`) ist die Frage, die Optionen sind (bei
+  Zeichenfragen) Zeichen-Dateinamen.
+
 Beide Blöcke sind gleich aufgebaut (vollsymmetrisch): `prompt`, `text`, `options`, `correctIndex`.
-Die Quiz-Richtung (vorwärts/rückwärts) wird pro Frage zufällig gewählt.
 
 Ausnahme **Beispiel-Frage** (`"example": true`): kein `forward`/`reverse`-Block,
 nur ein Zeichen und ein `text` mit der Erklärung. Beispiele werden im Quiz nicht
@@ -51,8 +58,13 @@ CATEGORIES_DATA.push({
                  options: ["falsch 1", "richtige Antwort", "falsch 2", "falsch 3"], correctIndex: 1 },
       reverse: { prompt: "Welcher Begriff passt dazu?", text: "Begriff/Information",
                  options: ["Option 1", "richtige Option", "Option 3", "Option 4"], correctIndex: 1 } },
-    { nr: "2-6",                              // ohne reverse-Block: Frage nur vorwärts
+    { nr: "2-6",                              // ohne reverse-Block: Frage nur vorwärts ("ohne Rückfrage")
       forward: { prompt: "…", text: "Fragetext", options: ["…", "…", "…", "…"], correctIndex: 1 } },
+    { nr: "2-7", sign: "groesse_trupp",       // ohne forward-Block: nur Rückfrage
+      reverse: { prompt: "Welches Zeichen steht für diese Bedeutung?",
+                 text: "Trupp",              // Bedeutung frei (keine Vorwärtsoption, aus der sie abgeleitet wäre)
+                 options: ["groesse_zug", "groesse_trupp", "groesse_gruppe", "groesse_staffel"],
+                 correctIndex: 1 } },        // richtige Option = sign der Frage
     { nr: "2.2-107", sign: "org_fw",          // Beispiel: nur anzeigen, nicht beantworten
       example: true,
       text: "Beispiel einer taktischen Formation der Feuerwehr: …" }
@@ -64,12 +76,15 @@ CATEGORIES_DATA.push({
 - `nr`: Kapitelnummer der Kategorie (z. B. `"2.1"`), getrennt vom `name`. Die App sortiert
   die Kategorien danach (numerisch, `"2" < "2.1" < "2.2"`); im Quiz wird nur der `name`
   angezeigt, die Nummer steht im Editor.
-- `forward` (Pflicht) und `reverse` (optional) sind gleich aufgebaut:
+- `forward` und `reverse` sind gleich aufgebaut; mindestens einer der beiden
+  Blöcke ist Pflicht („ohne Rückfrage“ = nur `forward`, „nur Rückfrage“ = nur
+  `reverse`):
   - `prompt` (Pflicht): Fragentitel dieser Richtung.
   - `text`: bei Textfragen der angezeigte Text (forward: Fragetext, reverse: Begriff/Information).
     Bei Zeichenfragen ist `text` im `forward`-Block unzulässig (das Zeichen ist die Frage),
-    im `reverse`-Block Pflicht; es ist abgeleitet und muss exakt der richtigen
-    Vorwärts-Option entsprechen (= Bedeutung).
+    im `reverse`-Block Pflicht; mit `forward`-Block ist es abgeleitet und muss exakt der
+    richtigen Vorwärts-Option entsprechen (= Bedeutung), bei „nur Rückfrage“
+    (ohne `forward`-Block) ist es frei.
   - `options`: genau 4 Strings; `correctIndex` (0–3) zeigt auf die richtige Option.
     Fehlt etwas oder liegt außerhalb, gibt es einen Validierungsfehler auf der Startseite.
     Ein separates `answer`-Feld gibt es nicht.
@@ -87,11 +102,15 @@ CATEGORIES_DATA.push({
     jede Option ein Bild, sonst mischen sich Bild- und Text-Buttons; vorwärts sind
     Optionen reiner Text).
   Zeichen ohne Text (z. B. reine Formationszeichen wie `bsp_trupp`) bleiben umkehrbar.
+- Ohne `forward`-Block („nur Rückfrage“) wird die Frage immer rückwärts gestellt:
+  angezeigt wird `reverse.text` (bei Zeichenfragen die Bedeutung, frei editierbar),
+  die Optionen sind wie oben Zeichen-Dateinamen. Sinnvoll z. B., wenn die
+  Vorwärtsrichtung ausscheidet, die Rückrichtung aber übenswert bleibt.
 - `example: true`: Frage ist ein reines Beispiel – nur `sign` (optional) und `text`
   (Pflicht, die Erklärung), keine Blöcke. Im Quiz wird es nur angezeigt (der
   „Weiter“-Button erscheint sofort), es gibt keine Rückfrage, und es zählt
   nicht in die Punktwertung.
 - Die App validiert: `prompt`/`options`/`correctIndex` je Block, `reverse.text` bei
-  Zeichenfragen = richtige Vorwärts-Option, richtige `reverse`-Option = `sign` der
-  Frage, doppelte `nr`.
+  Zeichenfragen = richtige Vorwärts-Option (falls ein `forward`-Block existiert),
+  richtige `reverse`-Option = `sign` der Frage, doppelte `nr`.
 - Vorteil gegenüber JSON/MD: lädt per Script-Tag — funktioniert auch über `file://` ohne Server.

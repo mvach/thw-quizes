@@ -11,14 +11,18 @@
  *       { nr: "2-1",                                                // Textfrage mit Rueckrichtung
  *         forward: { prompt: "...", text: "Frage?", options: [...], correctIndex: 3 },
  *         reverse: { prompt: "...", text: "...", options: [...], correctIndex: 0 } },
- *       { nr: "2-6",                                                // ohne reverse-Block: Frage nur vorwaerts
- *         forward: { prompt: "...", text: "...", options: [...], correctIndex: 1 } }
+ *       { nr: "2-6",                                                // ohne reverse-Block: Frage nur vorwaerts ("ohne Rueckfrage")
+ *         forward: { prompt: "...", text: "...", options: [...], correctIndex: 1 } },
+ *       { nr: "2-7", sign: "groesse_trupp",                          // ohne forward-Block: nur Rueckfrage –
+ *         reverse: { prompt: "Welches Zeichen steht für diese Bedeutung?",   // Fragetext (reverse.text) mit Zeichen-Optionen
+ *                    text: "Trupp", options: ["groesse_zug","groesse_trupp","...","..."], correctIndex: 1 } }
  *     ]
  *   });
  * forward und reverse sind symmetrische Bloecke: jeder enthaelt prompt, text
  * (bei forward von Zeichenfragen entfaellt text – das Zeichen ist die Frage),
  * options und correctIndex. Die Quiz-Richtung wird pro Frage zufaellig gewaehlt
- * (Fragen ohne reverse-Block immer vorwaerts).
+ * (Fragen ohne reverse-Block immer vorwaerts, Fragen ohne forward-Block –
+ * "nur Rueckfrage" – immer rueckwaerts; mindestens einer der Bloecke ist Pflicht).
  * Beispiel-Fragen ({ nr, sign, example: true, text }) sind keine Fragen im
  * engeren Sinn: sie zeigen nur ein Zeichen plus Erklärung an, ohne Antwort-
  * Optionen und ohne Rückfrage; im Quiz laeuft der "Weiter"-Button
@@ -88,18 +92,21 @@
         if (qq.reverse) errs.push(`${label}: Beispiel hat nie eine Rueckfrage`);
         return;
       }
-      if (!qq.forward) { errs.push(`${label}: kein forward-Block`); return; }
-      validateBlock(qq.forward, 'forward', label, errs);
-      if (!qq.sign && !qq.forward.text) errs.push(`${label}: forward.text fehlt bei Textfrage`);
-      if (qq.sign && qq.forward.text !== undefined) errs.push(`${label}: forward.text bei Zeichenfrage unzulaessig (das Zeichen ist die Frage)`);
+      if (!qq.forward && !qq.reverse) { errs.push(`${label}: weder forward- noch reverse-Block`); return; }
+      if (qq.forward) {
+        validateBlock(qq.forward, 'forward', label, errs);
+        if (!qq.sign && !qq.forward.text) errs.push(`${label}: forward.text fehlt bei Textfrage`);
+        if (qq.sign && qq.forward.text !== undefined) errs.push(`${label}: forward.text bei Zeichenfrage unzulaessig (das Zeichen ist die Frage)`);
+      }
       if (qq.reverse) {
         validateBlock(qq.reverse, 'reverse', label, errs);
         if (!qq.reverse.text) errs.push(`${label}: reverse.text fehlt`);
         // Bei Zeichenfragen sind die reverse-Optionen Zeichen-Dateinamen:
         // die richtige Option ist das Zeichen der Frage, der angezeigte Begriff
-        // die richtige Vorwärtsoption.
+        // die richtige Vorwärtsoption. Ohne forward-Block ("nur Rückfrage")
+        // ist reverse.text frei (dort gibt es keine Vorwärtsoption).
         if (qq.sign) {
-          if (qq.reverse.text !== qq.forward.options[qq.forward.correctIndex]) {
+          if (qq.forward && qq.reverse.text !== qq.forward.options[qq.forward.correctIndex]) {
             errs.push(`${label}: reverse.text muss der richtigen Vorwärtsoption entsprechen`);
           }
           if (qq.reverse.options[qq.reverse.correctIndex] !== qq.sign) {
@@ -135,7 +142,7 @@
           if (!qq.nr) qq.nr = `${cat.prefix}-${i + 1}`;
           return; // Beispiele haben keine forward-/reverse-Bloecke
         }
-        normalizeBlock(qq.forward);
+        if (qq.forward) normalizeBlock(qq.forward);
         if (qq.reverse) normalizeBlock(qq.reverse);
         if (!qq.nr) qq.nr = `${cat.prefix}-${i + 1}`;
       });
@@ -233,7 +240,8 @@
     currentQuiz = quiz;
     // Pool: alle Fragen der gewaehlten Kategorien, gemischt, auf die gewuenschte
     // Anzahl begrenzt. Richtung (vorwaerts/rueckwaerts) wird pro Frage zufaellig
-    // bestimmt; Fragen ohne reverse-Block sind immer vorwaerts.
+    // bestimmt; Fragen ohne reverse-Block sind immer vorwaerts, Fragen ohne
+    // forward-Block ("nur Rueckfrage") immer rueckwaerts.
     const pool = [];
     quiz.categories.forEach(cat => (cat.questions || []).forEach(q => {
       if (!EXAMPLES_ONLY || q.example) pool.push({ cat, q });
@@ -304,7 +312,9 @@
       currentQuestions = sequence.map(({ cat, q }) => ({
         cat,
         q,
-        reverse: !!q.reverse && Math.random() < 0.5,
+        // ohne reverse-Block immer vorwaerts, ohne forward-Block ("nur
+        // Rueckfrage") immer rueckwaerts, sonst zufaellig
+        reverse: q.forward ? (!!q.reverse && Math.random() < 0.5) : true,
       }));
     }
     currentIndex = 0;

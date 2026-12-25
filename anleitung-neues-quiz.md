@@ -89,9 +89,13 @@ Gruppen-Präfix statt CamelCase):
 ## Schritt 3 – Fragen authorieren
 
 Format und Pflichtfelder: `page/kategorien/README.md` (forward/reverse-Blöcke).
-Jede Frage besteht aus einem `forward`-Block und optional einem `reverse`-Block – beide
+Jede Frage besteht aus einem `forward`-Block und/oder einem `reverse`-Block – beide
 gleich aufgebaut (`prompt`, `text`, `options`, `correctIndex`); der Quiz-Modus wählt nur
-noch den Block aus. Ausnahme **Beispiel-Fragen** (`"example": true`): nur `sign` und ein
+noch den Block aus. Ohne `reverse`-Block wird die Frage immer vorwärts gestellt
+(Editor-Checkbox „ohne Rückfrage“), ohne `forward`-Block immer rückwärts
+(Editor-Checkbox „nur Rückfrage“: Fragetext `reverse.text` als Frage, Zeichen als
+Optionen; `reverse.text` ist dort frei editierbar, weil keine Vorwärts-Option
+existiert, aus der es abgeleitet wäre). Ausnahme **Beispiel-Fragen** (`"example": true`): nur `sign` und ein
 `text` mit der Erklärung, ohne Blöcke – sie werden im Quiz nur angezeigt (sofortiger
 „Weiter“-Button, keine Rückfrage, keine Punkte) und im Editor per Checkbox
 „Beispiel“ markiert.
@@ -99,7 +103,8 @@ noch den Block aus. Ausnahme **Beispiel-Fragen** (`"example": true`): nur `sign`
 **Fragen-Editor** (`editor/editor.html`, liegt neben `page/` und lädt Daten/Zeichen per `../page/…`): zeigt jede Frage als Formular im gleichen Aufbau
 wie im Quiz – Vorwärtsblock mit dem Zeichen zwischen Fragentitel und Optionen,
 Rückwärtsblock mit dem angezeigten Begriff zwischen Titel und Optionen (bei Zeichenfragen
-readonly, ergibt sich aus der richtigen Vorwärts-Option). Bei Zeichenfragen sind die
+readonly, ergibt sich aus der richtigen Vorwärts-Option; bei „nur Rückfrage“ editierbar).
+Bei Zeichenfragen sind die
 Rückwärts-Optionen Zeichen-Dateinamen (ohne `.png`) mit Live-Bild-Vorschau direkt daneben
 („–“ = leere Option); „Bild fehlt“-Warnung beim Tippen des `sign`-Namens, Validierung
 wie in der App. Rechte Spalte: **Zeichen-Sidebar** – nach Kategorien gruppiert

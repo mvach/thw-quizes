@@ -44,7 +44,9 @@
         nq.text = q.text;
         return nq;
       }
-      nq.forward = blockJson(q.forward, !q.sign);
+      // "ohne Rückfrage": kein reverse-Block; "nur Rückfrage": kein
+      // forward-Block (mindestens einer der Bloecke ist Pflicht)
+      if (q.forward) nq.forward = blockJson(q.forward, !q.sign);
       if (q.reverse) nq.reverse = blockJson(q.reverse, true);
       return nq;
     });
@@ -72,14 +74,18 @@
         errs.push(`${label}: ${name}.correctIndex ungueltig`);
       }
     };
-    if (!q.forward) { errs.push(`${label}: kein forward-Block`); return errs; }
-    check(q.forward, 'forward', !q.sign);
-    if (q.sign && q.forward.text !== undefined) errs.push(`${label}: forward.text bei Zeichenfrage unzulaessig (das Zeichen ist die Frage)`);
-    if (!q.sign && !(q.forward.text || '').trim()) errs.push(`${label}: forward.text fehlt bei Textfrage`);
+    if (!q.forward && !q.reverse) { errs.push(`${label}: weder forward- noch reverse-Block`); return errs; }
+    if (q.forward) {
+      check(q.forward, 'forward', !q.sign);
+      if (q.sign && q.forward.text !== undefined) errs.push(`${label}: forward.text bei Zeichenfrage unzulaessig (das Zeichen ist die Frage)`);
+      if (!q.sign && !(q.forward.text || '').trim()) errs.push(`${label}: forward.text fehlt bei Textfrage`);
+    }
     if (q.reverse) {
       check(q.reverse, 'reverse', true);
       if (q.sign) {
-        if (q.reverse.text !== q.forward.options[q.forward.correctIndex]) {
+        // reverse.text ist abgeleitet aus der richtigen Vorwärtsoption –
+        // ausser bei "nur Rückfrage" (kein forward-Block): dort frei.
+        if (q.forward && q.reverse.text !== q.forward.options[q.forward.correctIndex]) {
           errs.push(`${label}: reverse.text muss der richtigen Vorwärtsoption entsprechen`);
         }
         if (q.reverse.options[q.reverse.correctIndex] !== q.sign) {
@@ -198,13 +204,17 @@
     pickStatus.textContent = PICK_HINT;
   }
 
-  // Bedeutung eines Zeichens = richtige Vorwärtsoption der Frage, die es nutzt
+  // Bedeutung eines Zeichens = richtige Vorwärtsoption der Frage, die es nutzt;
+  // bei "nur Rückfrage" (kein forward-Block) steht die Bedeutung in reverse.text
   function meaningOf(sign) {
     for (const c of cats) {
       for (const q of c.questions) {
-        if (q.sign === sign && q.forward && Array.isArray(q.forward.options)) {
+        if (q.sign !== sign) continue;
+        if (q.forward && Array.isArray(q.forward.options)) {
           const a = q.forward.options[q.forward.correctIndex];
           if (a) return a;
+        } else if (q.reverse && q.reverse.text) {
+          return q.reverse.text;
         }
       }
     }
@@ -288,9 +298,24 @@
   // Bei Zeichenfragen ist reverse.text (der angezeigte Begriff) abgeleitet:
   // Bedeutung = richtige Vorwärtsoption. Die reverse-Optionen sind Zeichen-Dateinamen
   // (unabhaengig von den Vorwärts-Optionen); die richtige davon ist das Zeichen der Frage.
+  // Bei "nur Rückfrage" (kein forward-Block) gibt es nichts abzuleiten – text bleibt frei.
   function syncSignReverse(q) {
-    if (!q.sign || !q.reverse) return;
+    if (!q.sign || !q.reverse || !q.forward) return;
     q.reverse.text = q.forward.options[q.forward.correctIndex];
+  }
+
+  // Default-Bloecke beim Umschalten der Richtungs-Checkboxen; meaning (Bedeutung
+  // des Zeichens bzw. Begriff) wird uebernommen, wenn es schon bekannt ist.
+  function defaultForward(q, meaning) {
+    q.forward = q.sign
+      ? { prompt: 'Was bedeutet dieses Zeichen?', options: [meaning || '', '', '', ''], correctIndex: 0 }
+      : { prompt: 'Was ist hier richtig?', text: '', options: ['', '', '', ''], correctIndex: 0 };
+  }
+
+  function defaultReverse(q, meaning) {
+    q.reverse = q.sign
+      ? { prompt: 'Welches Zeichen steht für diese Bedeutung?', text: meaning || '', options: [q.sign, '', '', ''], correctIndex: 0 }
+      : { prompt: 'Welcher Begriff passt dazu?', text: meaning || '', options: ['', '', '', ''], correctIndex: 0 };
   }
 
   function refreshCatErrors() {
@@ -388,24 +413,47 @@
       card.replaceWith(questionCard(q, qi));
     });
     head.appendChild(el('label', {}, exCb, ' Beispiel'));
-    // Checkbox invertiert: angehakt = NUR vorwärts (kein reverse-Block)
-    // (bei Beispielen bedeutungslos – Beispiele haben nie eine Rückfrage)
+    // Richtungs-Checkboxen: "ohne Rückfrage" = nur vorwärts (kein reverse-Block),
+    // "nur Rückfrage" = nur rückwärts (kein forward-Block – Fragetext mit
+    // Zeichen-Optionen). Mindestens einer der beiden Blöcke bleibt immer erhalten.
+    // (bei Beispielen bedeutungslos – Beispiele haben nie Blöcke)
     if (!q.example) {
       const revCb = el('input', { type: 'checkbox' });
       revCb.checked = !q.reverse;
       revCb.addEventListener('change', () => {
         if (revCb.checked) {
+          const meaning = (q.sign && q.reverse && q.reverse.text) ? q.reverse.text : '';
           delete q.reverse;
-        } else {
-          q.reverse = q.sign
-            ? { prompt: 'Welches Zeichen steht für diese Bedeutung?', text: '', options: [q.sign, '', '', ''], correctIndex: 0 }
-            : { prompt: 'Welcher Begriff passt dazu?', text: '', options: ['', '', '', ''], correctIndex: 0 };
+          if (!q.forward) defaultForward(q, meaning); // war "nur Rückfrage": Vorwärtsblock fehlt jetzt
+        } else if (!q.reverse) {
+          const meaning = (q.sign && q.forward) ? q.forward.options[q.forward.correctIndex] : '';
+          defaultReverse(q, meaning);
           syncSignReverse(q);
         }
         markDirty();
         card.replaceWith(questionCard(q, qi));
       });
       head.appendChild(el('label', {}, revCb, ' ohne Rückfrage'));
+      const fwdCb = el('input', { type: 'checkbox' });
+      fwdCb.checked = !q.forward && !!q.reverse;
+      fwdCb.addEventListener('change', () => {
+        if (fwdCb.checked) {
+          // Bedeutung uebernehmen (nur Zeichenfragen haben eine ableitbare
+          // Bedeutung; der Fragetext einer Textfrage ist kein Begriff)
+          const meaning = (q.sign && q.forward)
+            ? q.forward.options[q.forward.correctIndex]
+            : ((q.reverse && q.reverse.text) || '');
+          delete q.forward;
+          if (!q.reverse) defaultReverse(q, meaning); // war "ohne Rückfrage": Rückblock fehlt jetzt
+        } else if (!q.forward) {
+          const meaning = (q.sign && q.reverse && q.reverse.text) ? q.reverse.text : '';
+          defaultForward(q, meaning); // Bedeutung als erste Vorwärtsoption übernehmen
+          syncSignReverse(q);
+        }
+        markDirty();
+        card.replaceWith(questionCard(q, qi));
+      });
+      head.appendChild(el('label', {}, fwdCb, ' nur Rückfrage'));
     }
     head.appendChild(el('button', { class: 'btn btn-secondary btn-mini', text: '↑', onclick: () => moveQuestion(qi, -1) }));
     head.appendChild(el('button', { class: 'btn btn-secondary btn-mini', text: '↓', onclick: () => moveQuestion(qi, 1) }));
@@ -426,8 +474,8 @@
       fs.appendChild(el('div', { class: 'begriff-display' }, textInput(q.text, v => { q.text = v; markDirty(); refreshErrs(); })));
       blocks.appendChild(fs);
     } else {
-      blocks.appendChild(blockFieldset(q, qi, 'forward', hooks, signDisplay));
-      if (q.reverse) blocks.appendChild(blockFieldset(q, qi, 'reverse', hooks, null));
+      if (q.forward) blocks.appendChild(blockFieldset(q, qi, 'forward', hooks, signDisplay));
+      if (q.reverse) blocks.appendChild(blockFieldset(q, qi, 'reverse', hooks, q.forward ? null : signDisplay));
     }
     card.appendChild(blocks);
     card.appendChild(errs);
@@ -444,8 +492,9 @@
     fs.appendChild(el('label', { text: 'Fragentitel (prompt)' }));
     fs.appendChild(textInput(b.prompt, v => { b.prompt = v; markDirty(); refreshErrs(); }));
     // Frage-Anzeige zwischen Titel und Optionen (wie im Quiz):
-    // vorwärts das Zeichen, rückwärts der angezeigte Begriff
-    if (which === 'forward' && signDisplay) fs.appendChild(signDisplay);
+    // vorwärts das Zeichen, rückwärts der angezeigte Begriff; bei "nur
+    // Rückfrage" (kein forward-Block) zeigt der Rückblock das Zeichen an
+    if (signDisplay && (which === 'forward' || !q.forward)) fs.appendChild(signDisplay);
     if (which === 'forward' && !q.sign) {
       fs.appendChild(el('label', { text: 'Fragetext (text)' }));
       fs.appendChild(el('div', { class: 'begriff-display' }, textInput(b.text, v => { b.text = v; markDirty(); refreshErrs(); })));
@@ -455,10 +504,17 @@
       fs.appendChild(el('div', { class: 'begriff-display' }, textInput(b.text, v => { b.text = v; markDirty(); refreshErrs(); })));
     }
     if (which === 'reverse' && q.sign) {
-      syncSignReverse(q);
-      const span = el('span', { class: 'begriff-text' });
-      fs.appendChild(el('div', { class: 'begriff-display' }, span));
-      setDerived(span);
+      if (q.forward) {
+        syncSignReverse(q);
+        const span = el('span', { class: 'begriff-text' });
+        fs.appendChild(el('div', { class: 'begriff-display' }, span));
+        setDerived(span);
+      } else {
+        // "nur Rückfrage": keine Vorwärtsoption, aus der sich der Begriff
+        // ableiten liesse – reverse.text ist frei editierbar
+        fs.appendChild(el('label', { text: 'Angezeigter Begriff (text)' }));
+        fs.appendChild(el('div', { class: 'begriff-display' }, textInput(b.text, v => { b.text = v; markDirty(); refreshErrs(); })));
+      }
     }
 
 
