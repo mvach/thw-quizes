@@ -660,7 +660,7 @@ CATEGORIES_DATA.push({
       "nr": "5-32",
       "sign": "bau_holzbalkendecke",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Gewölbedecke",
           "Holzbalkendecke",
@@ -670,7 +670,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Holzbalkendecke",
         "options": [
           "bau_gewoelbedecke",
@@ -685,7 +685,7 @@ CATEGORIES_DATA.push({
       "nr": "5-33",
       "sign": "bau_traegerdecke",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Holzbalkendecke",
           "Vollplattendecke",
@@ -695,7 +695,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Trägerdecke",
         "options": [
           "bau_holzbalkendecke",
@@ -710,7 +710,7 @@ CATEGORIES_DATA.push({
       "nr": "5-34",
       "sign": "bau_gewoelbedecke",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Holzbalkendecke",
           "Hochfachwerk",
@@ -720,7 +720,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Gewölbedecke",
         "options": [
           "bau_holzbalkendecke",
@@ -735,7 +735,7 @@ CATEGORIES_DATA.push({
       "nr": "5-35",
       "sign": "bau_vollplattendecke",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Gewölbedecke",
           "Vollplattendecke",
@@ -745,7 +745,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Vollplattendecke",
         "options": [
           "bau_gewoelbedecke",
@@ -760,7 +760,7 @@ CATEGORIES_DATA.push({
       "nr": "5-36",
       "sign": "bau_freistehend",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Einseitig angebautes Haus",
           "Freistehendes Haus",
@@ -770,7 +770,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Freistehendes Haus",
         "options": [
           "bau_einseitig",
@@ -785,7 +785,7 @@ CATEGORIES_DATA.push({
       "nr": "5-37",
       "sign": "bau_einseitig",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Skelettbau",
           "Einseitig angebautes Haus",
@@ -795,7 +795,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Einseitig angebautes Haus",
         "options": [
           "bau_skelettbau",
@@ -810,7 +810,7 @@ CATEGORIES_DATA.push({
       "nr": "5-38",
       "sign": "bau_beidseitig",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Hochfachwerk",
           "Freistehendes Haus",
@@ -820,7 +820,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Beidseitig angebautes Haus",
         "options": [
           "bau_hochfachwerk",
@@ -835,7 +835,7 @@ CATEGORIES_DATA.push({
       "nr": "5-39",
       "sign": "bau_obere",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Trägerdecke",
           "Untere Geschosse",
@@ -845,7 +845,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Obere Geschosse",
         "options": [
           "bau_traegerdecke",
@@ -860,7 +860,7 @@ CATEGORIES_DATA.push({
       "nr": "5-40",
       "sign": "bau_mittlere",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Obere Geschosse",
           "Mittlere Geschosse",
@@ -870,7 +870,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Mittlere Geschosse",
         "options": [
           "bau_obere",
@@ -885,7 +885,7 @@ CATEGORIES_DATA.push({
       "nr": "5-41",
       "sign": "bau_untere",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Untere Geschosse",
           "Obere Geschosse",
@@ -895,7 +895,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Untere Geschosse",
         "options": [
           "bau_untere",
@@ -910,7 +910,7 @@ CATEGORIES_DATA.push({
       "nr": "5-42",
       "sign": "bau_skelettbau",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Hochfachwerk",
           "Holzbalkendecke",
@@ -920,7 +920,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Skelettbau",
         "options": [
           "bau_hochfachwerk",
@@ -935,7 +935,7 @@ CATEGORIES_DATA.push({
       "nr": "5-43",
       "sign": "bau_stahlskelettbau",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Stahlskelettbau",
           "Skelettbau",
@@ -945,7 +945,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Stahlskelettbau",
         "options": [
           "bau_stahlskelettbau",
@@ -960,7 +960,7 @@ CATEGORIES_DATA.push({
       "nr": "5-44",
       "sign": "bau_hochfachwerk",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welche Bauart wird mit diesem Zeichen dargestellt?",
         "options": [
           "Hochfachwerk",
           "Stahlskelettbau",
@@ -970,83 +970,13 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen stellt diese Bauart dar?",
         "text": "Hochfachwerk",
         "options": [
           "bau_hochfachwerk",
           "bau_stahlskelettbau",
           "bau_gewoelbedecke",
           "bau_skelettbau"
-        ],
-        "correctIndex": 0
-      }
-    },
-    {
-      "nr": "5-45",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Woraus besteht das Grundsymbol der Schadenstellen-Kennzeichnung (OCHA)?",
-        "options": [
-          "Ein Kreis, mindestens 1 m Durchmesser",
-          "Ein Dreieck, Seitenlänge 2 m",
-          "Ein Quadrat, mindestens 1 m x 1 m",
-          "Ein Rechteck 1 m x 2 m"
-        ],
-        "correctIndex": 2
-      }
-    },
-    {
-      "nr": "5-46",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Was wird bei der Schadenstellen-Kennzeichnung mit A bis E erfasst?",
-        "options": [
-          "A: Adresse, B: Baujahr, C: Eigentümer, D: Versicherung, E: Energie",
-          "A: Alarm, B: Brand, C: Chemie, D: Deich, E: Erkundung",
-          "A: Anfahrt, B: Bereitstellungsraum, C: Einsatzabschnitt, D: Untereinsatzabschnitt, E: Endpunkt",
-          "A: Einheit + Datum/Uhrzeit, B: Risiko, C: Tote, D: Vermisste, E: Gerettete"
-        ],
-        "correctIndex": 3
-      }
-    },
-    {
-      "nr": "5-47",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Wie werden Datum und Uhrzeit bei der Schadenstellen-Kennzeichnung geschrieben?",
-        "options": [
-          "Vierstellig als Stunde/Minute",
-          "Als taktische Zeit (z. B. 300422)",
-          "Zweistellig als Tag/Monat",
-          "Achtstellig als Tag/Monat/Stunde/Minute (z. B. 30042200 = 30.04. 22:00 Uhr) – nicht als taktische Zeit"
-        ],
-        "correctIndex": 3
-      }
-    },
-    {
-      "nr": "5-48",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Wann wird ein Kreis um die Schadenstellen-Informationen gezogen?",
-        "options": [
-          "Sofort bei Eintreffen der ersten Einheit",
-          "Nur auf Anordnung der OCHA",
-          "Am Ende des Einsatzes, wenn mit an Sicherheit grenzender Wahrscheinlichkeit alle Personen gerettet/geborgen sind oder der Befehl zum Beenden erteilt wurde",
-          "Am Ende jedes Monats"
-        ],
-        "correctIndex": 2
-      }
-    },
-    {
-      "nr": "5-49",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Wer ist für die korrekte Markierung der Schadenstelle verantwortlich?",
-        "options": [
-          "Der/die jeweilige (Teil-)Einheitsführer/in",
-          "Der/die Koch/Köchin der Verpflegung",
-          "Die OCHA vor Ort",
-          "Der/die Pressesprecher/in"
         ],
         "correctIndex": 0
       }
