@@ -5,7 +5,7 @@
 #   - ohne signs-manifest.js (nur fuer den Fragen-Editor in editor/)
 #   - ohne alle Markdowns (chapter/README.md wird gefiltert)
 # Der Editor selbst liegt in editor/ neben page/ und wird nie synchronisiert.
-# Die oeffentliche README kommt aus README.public.md (Repo-Root).
+# Die oeffentliche README kommt aus README.md (Repo-Root).
 #
 # Aufruf:  ./publish-pages.sh ["eigene Commit-Nachricht"]
 set -euo pipefail
@@ -36,7 +36,7 @@ rsync -a --delete \
     --exclude='signs-manifest.js' \
     --exclude='README.md' \
     page/ "$WORK"/
-cp README.public.md "$WORK/README.md"
+cp README.md "$WORK/README.md"
 
 git -C "$WORK" add -A
 if git -C "$WORK" diff --cached --quiet; then
