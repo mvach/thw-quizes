@@ -3,7 +3,7 @@
 #
 # Veroeffentlicht wird NUR die Quiz-App aus page/:
 #   - ohne signs-manifest.js (nur fuer den Fragen-Editor in editor/)
-#   - ohne alle Markdowns (kategorien/README.md wird gefiltert)
+#   - ohne alle Markdowns (chapter/README.md wird gefiltert)
 # Der Editor selbst liegt in editor/ neben page/ und wird nie synchronisiert.
 # Die oeffentliche README kommt aus README.public.md (Repo-Root).
 #

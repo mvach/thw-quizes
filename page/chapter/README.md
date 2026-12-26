@@ -1,6 +1,6 @@
 # Kategoriedateien
 
-Jede Datei (`kap1.js`, `kap2.js`, …) = eine Kategorie. Die Dateien werden in `../index.html`
+Jede Datei (`chap1.js`, `chap2.js`, …) = eine Kategorie. Die Dateien werden in `../index.html`
 per `<script src>` in dieser Reihenfolge geladen (neu = Datei anlegen + Script-Tag ergänzen).
 
 ## Bearbeiten mit Zeichen-Vorschau
@@ -42,7 +42,7 @@ Checkbox „Beispiel“ markiert (wie „ohne Rückfrage“).
 ```js
 // Kategorie: 2.1 Informationen außerhalb des Zeichens (S. 14–22)
 CATEGORIES_DATA.push({
-  id: "kap21",
+  id: "chap21",
   nr: "2.1",                  // Kapitelnummer (Sortierung und Anzeige)
   name: "Informationen außerhalb des Zeichens",
   questions: [

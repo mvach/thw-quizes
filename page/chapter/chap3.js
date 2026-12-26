@@ -1,6 +1,6 @@
 // Kategorie: 3 Personen und Tiere
 CATEGORIES_DATA.push({
-  "id": "kap3",
+  "id": "chap3",
   "nr": "3",
   "name": "Personen und Tiere",
   "questions": [

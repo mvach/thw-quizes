@@ -12,8 +12,8 @@ keine Build-Schritte, kein Backend.
 **`page/`** – die Quiz-App (wird 1:1 als GitHub Page veröffentlicht):
 
 - `index.html`, `style.css`, `app.js` – die Quiz-App
-- `kategorien/*.js` – die Fragen pro Kategorie, pro Datei eine Kategorie (per `<script>` geladen,
-  dadurch auch über `file://` ohne Server nutzbar; Format siehe `kategorien/README.md`)
+- `chapter/*.js` – die Fragen pro Kategorie, pro Datei eine Kategorie (per `<script>` geladen,
+  dadurch auch über `file://` ohne Server nutzbar; Format siehe `chapter/README.md`)
 - `signs/*.png` – die aus dem PDF extrahierten Zeichenbilder
 - 11 Kategorien (Kapitel inkl. Unterkapitel 2.1/2.2 des Handbuchs), 344 Fragen
 - Quiz-Setup auf der Startseite: Kategorien per Checkbox wählen (alle vorbelegt),
@@ -23,7 +23,7 @@ keine Build-Schritte, kein Backend.
 
 **`editor/`** – Fragen-Editor (internes Werkzeug, liegt neben `page/`):
 
-- `editor.html`, `editor.js` – Fragen bearbeiten, schreibt die kap-Dateien zurück;
+- `editor.html`, `editor.js` – Fragen bearbeiten, schreibt die chap-Dateien zurück;
   lädt Kategorien, Zeichen und Manifest per `../page/…`
 
 ## Release-Status

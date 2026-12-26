@@ -11,8 +11,8 @@ entstehen. Referenzprojekt: `FüUF26 – Taktische Zeichen Grundlagen` (dieses R
 | Quell-PDF (Script) | Repo-Root | Quelldokument; wird nicht ins Repo committet (nur `gen/` und `errors/` stehen in der `.gitignore`, die PDF einfach nie `git add`en) |
 | Extraktion/Scratch | `gen/` | Zwischenschritte: Text, Seitenrenders, Extraktionsskripte (git-ignored, lokal behalten!) |
 | Quiz-App (Core) | `page/` (app.js, index.html, style.css) | script-agnostisch – für ein neues Script unverändert übernehmbar |
-| Fragen-Daten | `page/kategorien/kap<NR>.js` | pro Kategorie eine Datei, Format: `page/kategorien/README.md` |
-| Fragen-Editor | `editor/editor.html` (neben `page/`) | Fragen bearbeiten, schreibt die kap-Dateien zurück; Zeichen-Sidebar mit Klick-Übernahme |
+| Fragen-Daten | `page/chapter/chap<NR>.js` | pro Kategorie eine Datei, Format: `page/chapter/README.md` |
+| Fragen-Editor | `editor/editor.html` (neben `page/`) | Fragen bearbeiten, schreibt die chap-Dateien zurück; Zeichen-Sidebar mit Klick-Übernahme |
 | Zeichen-Manifest | `page/signs-manifest.js` | generiert (`gen/build_sign_manifest.py`): alle Zeichen in `page/signs/` für die Editor-Sidebar |
 | Zeichenbilder | `page/signs/<name>.png` | aus dem PDF extrahiert |
 | Fortschritts-Tracking | `kategorien.md` (Repo-Root) | Kapitel des Scripts als Kategorien, Status TODO / IGNORED FOR NOW / DONE |
@@ -88,7 +88,7 @@ Gruppen-Präfix statt CamelCase):
 
 ## Schritt 3 – Fragen authorieren
 
-Format und Pflichtfelder: `page/kategorien/README.md` (forward/reverse-Blöcke).
+Format und Pflichtfelder: `page/chapter/README.md` (forward/reverse-Blöcke).
 Jede Frage besteht aus einem `forward`-Block und/oder einem `reverse`-Block – beide
 gleich aufgebaut (`prompt`, `text`, `options`, `correctIndex`); der Quiz-Modus wählt nur
 noch den Block aus. Ohne `reverse`-Block wird die Frage immer vorwärts gestellt
@@ -114,7 +114,7 @@ ungenutzte Manifest-Zeichen in einer Gruppe am Ende), mit Filter und
 Optionsfeld bzw. `sign`-Feld im Editor anklicken (wird blau markiert), dann Zeichen in
 der Sidebar anklicken: bei Zeichen-Feldern (Rückwärts-Optionen, `sign`) wird der
 Dateiname eingesetzt, bei Bedeutungs-Optionen die bekannte Bedeutung; Freitext bleibt
-möglich. Beide Spalten scrollen unabhängig voneinander. „Speichern“ schreibt die `kap<NR>.js` im kanonischen Format
+möglich. Beide Spalten scrollen unabhängig voneinander. „Speichern“ schreibt die `chap<NR>.js` im kanonischen Format
 zurück (File-System-Access-API – Chrome/Edge; Firefox unterstützt das direkte Speichern
 nicht, dort ist der „Speichern“-Button ausgeblendet). Über `file://` kann der
 Datei-Kommentarkopf nicht geladen werden und wird durch einen Standard-Kopf ersetzt –
@@ -148,8 +148,8 @@ Diese Regeln haben wir uns teuer erarbeitet:
    mischt die Reihenfolge selbst.
 5. **Zeichenfragen** (`sign`) für alles mit Bild; **Textfragen** für Theorie,
    Abkürzungen, Notationen. **Textfragen sind umkehrbar:** jede bekommt einen
-   `reverse`-Block (Begriff zeigen → passende Aussage wählen, Referenz kap2.js
-   und kap21.js) – mit eigenem `prompt`, `text` (Begriff), 4 Optionen + `correctIndex`.
+   `reverse`-Block (Begriff zeigen → passende Aussage wählen, Referenz chap2.js
+   und chap21.js) – mit eigenem `prompt`, `text` (Begriff), 4 Optionen + `correctIndex`.
    Keine sinnvolle Umkehrung (z. B. reine Zahl-Antworten ohne Kontext)?
    Dann Optionen so umformulieren, dass die Rückrichtung einen Begriff abfragt
    (z. B. „Drei" → „Was wird mit drei gezählt?").
@@ -159,7 +159,7 @@ Diese Regeln haben wir uns teuer erarbeitet:
 7. **Fragennummer** `nr`: Kapitelpräfix + laufende Nr. (`1-1`, `2.1-3`), eindeutig pro
    Kategorie.
 8. **Abkürzungs-Tabellen** (Darstellung = Abkürzung statt Symbol, Referenz: Tab. 6
-   „Aufgabendarstellung THW" und Tab. 7 „Funktionen im THW" in kap22.js): Textfragen in
+   „Aufgabendarstellung THW" und Tab. 7 „Funktionen im THW" in chap22.js): Textfragen in
    **beide Richtungen** – forward „Welche Abkürzung verwendet das THW für diese
    <Fachaufgabe/Funktion>?" (Begriff ohne Präfix, z. B. `Bergung`), reverse „Was bedeutet
    diese <Fachaufgaben/Funktionen>-Abkürzung?" (Begriff = nackte Abkürzung, z. B. `B`).
@@ -181,12 +181,12 @@ Diese Regeln haben wir uns teuer erarbeitet:
 ## Schritt 4 – In die App einbinden
 
 1. Neue Kategoriendatei in `page/index.html` **und** `page/vorschau.html` per
-   `<script src="kategorien/kap<NR>.js">` einbinden.
+   `<script src="chapter/chap<NR>.js">` einbinden.
 2. Sortierung der Startseite erfolgt automatisch über `page` (PDF-Seite) – pro Kategorie
    die Script-Seite angeben.
 3. Die App selbst (app.js, style.css, Screens) kennt keine Script-Inhalte und kann für
    ein neues Script unverändert übernommen werden: **neues Quiz = neues Repo/Verzeichnis,
-   Core kopieren, `kategorien/` + `signs/` + Tracking-md austauschen.**
+   Core kopieren, `chapter/` + `signs/` + Tracking-md austauschen.**
 
 ## Schritt 5 – Prüfen (pro Kategorie und am Ende)
 
@@ -214,7 +214,7 @@ Diese Regeln haben wir uns teuer erarbeitet:
 | Problem | Ursache | Regel danach |
 |---|---|---|
 | Antwort-Buttons zeigten teils Text statt Zeichen (Modus „Bedeutung → Zeichen“) | Rückwärts-Optionen waren Begriffe, das Mapping Begriff→Zeichen per String-Vergleich fiel bei Schreibvarianten weg | Rückwärts-Optionen von Zeichenfragen sind Zeichen-Dateinamen (keine Bedeutungsableitung); Text-Fallback nur bei Optionen ohne existierendes Zeichen |
-| Modus „Bedeutung → Zeichen“ zeigte bei Textfragen die richtige Antwort als „Frage“ an | Modus-Logik war nur auf Zeichenfragen ausgelegt | `reverse`-Block für Textfragen mit Rückrichtung, sonst richtungsneutral (kap2.js) |
+| Modus „Bedeutung → Zeichen“ zeigte bei Textfragen die richtige Antwort als „Frage“ an | Modus-Logik war nur auf Zeichenfragen ausgelegt | `reverse`-Block für Textfragen mit Rückrichtung, sonst richtungsneutral (chap2.js) |
 | Überschrift „Was bedeutet dieses Zeichen?“ über Theoriefragen | Titel hardcoded in app.js, unabhängig vom Fragetyp | Titel liegen je Richtung im Frage-Block (`forward.prompt`/`reverse.prompt`), App validiert |
 | Modus-Umschalter ohne Funktion bei reinen Textkategorien | Umschalter global, unabhängig vom Kategorie-Inhalt | Umschalter wird ausgeblendet, wenn keine Frage ihn nutzt |
 | Kreise in breiten Zeichen erschienen im Quiz oval (z. B. „Sammeln“) | Inline `height:100px` + CSS `max-width` klemmen die Breite, die Höhe bleibt fix → Seitenverhältnis verzerrt | `object-fit: contain` in allen img-Regeln (Frage, Antwort-Buttons, Debug) |

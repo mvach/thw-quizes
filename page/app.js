@@ -1,8 +1,8 @@
 /* THW Taktische Zeichen Quiz – App Logic
- * Fragen liegen als JS-Dateien in kategorien/*.js (pro Kategorie eine Datei, per <script> geladen –
+ * Fragen liegen als JS-Dateien in chapter/*.js (pro Kategorie eine Datei, per <script> geladen –
  * funktioniert damit auch ueber file:// ohne Server). Jede Datei pusht ein Objekt auf CATEGORIES_DATA:
  *   CATEGORIES_DATA.push({
- *     id: "kap2", nr: "2.1", name: "...",
+ *     id: "chap2", nr: "2.1", name: "...",
  *     questions: [
  *       { nr: "2.1-1", sign: "groesse_trupp", height: 100,          // sign = Dateiname in signs/
  *         forward: { prompt: "Was bedeutet dieses Zeichen?", options: ["...","...","...","..."], correctIndex: 1 },
@@ -51,7 +51,7 @@
   // Release-Modus: ohne den Query-Parameter "?dev" werden nur die fuer die
   // Veroeffentlichung freigegebenen Kategorien angezeigt, mit "?dev" alle.
   const IS_DEV = new URLSearchParams(window.location.search).has('dev');
-  const RELEASED_CATEGORIES = ['kap1', 'kap2', 'kap21', 'kap22', 'kap3', 'kap4', 'kap5'];
+  const RELEASED_CATEGORIES = ['chap1', 'chap2', 'chap21', 'chap22', 'chap3', 'chap4', 'chap5'];
   if (!IS_DEV) CATEGORIES = CATEGORIES.filter(c => RELEASED_CATEGORIES.includes(c.id));
   // Nur-Beispiel-Modus: der Query-Parameter "eg" (exempli gratia) beschraenkt
   // den Fragen-Pool auf die Beispiel-Fragen (example: true) – reine Anzeige.
@@ -148,7 +148,7 @@
       });
       // Validierung vor der img-Normalisierung: die reverse-Invariante vergleicht
       // Zeichen-Dateinamen (reverse-Option) mit dem rohen sign-Namen
-      loadErrors.push(...validateCategory(cat, `kategorien/${cat.id}.js`));
+      loadErrors.push(...validateCategory(cat, `chapter/${cat.id}.js`));
       (cat.questions || []).forEach(qq => {
         if (qq.sign && !qq.sign.startsWith('<')) qq.sign = img(qq.sign, qq.height || 100);
       });

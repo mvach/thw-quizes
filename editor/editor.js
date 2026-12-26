@@ -1,7 +1,7 @@
 /* Fragen-Editor (editor/editor.html)
- * Laedt die Kategoriedateien (../page/kategorien/*.js) per Script-Tag und zeigt jede
+ * Laedt die Kategoriedateien (../page/chapter/*.js) per Script-Tag und zeigt jede
  * Frage als Formular – mit Live-Vorschau des Zeichenbilds. "Speichern" schreibt
- * die kap<NR>.js im kanonischen Format zurueck:
+ * die chap<NR>.js im kanonischen Format zurueck:
  *   <Header-Kommentar der Datei> + CATEGORIES_DATA.push(<JSON, 2-Space-Indent>);\n
  * Der Header-Kommentar wird per fetch() erhalten (ueber file:// blockiert ->
  * Standard-Kopf "// Kategorie: <name>"). Speichern nutzt die File-System-Access-
@@ -29,7 +29,7 @@
     return o;
   }
 
-  // Kanonische Datei-Repraesentation: Schluesselreihenfolge wie in den kap-Dateien.
+  // Kanonische Datei-Repraesentation: Schluesselreihenfolge wie in den chap-Dateien.
   function serializeCategory(cat) {
     const out = { id: cat.id, nr: cat.nr, name: cat.name };
     out.questions = cat.questions.map(q => {
@@ -627,7 +627,7 @@
   async function fetchHeader(id) {
     if (id in headers) return headers[id];
     try {
-      const r = await fetch(`../page/kategorien/${id}.js`);
+      const r = await fetch(`../page/chapter/${id}.js`);
       const t = await r.text();
       const i = t.indexOf('CATEGORIES_DATA.push(');
       headers[id] = i >= 0 ? t.slice(0, i) : '';
@@ -694,7 +694,7 @@
 
   renderSelect();
 
-  // Kategorie aus Query-Parameter wiederherstellen (?cat=<id>, z. B. editor.html?cat=kap21;
+  // Kategorie aus Query-Parameter wiederherstellen (?cat=<id>, z. B. editor.html?cat=chap21;
   // auch numerischer Index moeglich). Nach Reload landet man so in der letzten Kategorie.
   if (typeof location !== 'undefined' && location.search) {
     const p = new URLSearchParams(location.search).get('cat');
