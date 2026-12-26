@@ -1,6 +1,6 @@
 // Kategorie: 2.1 Informationen außerhalb des Zeichens
 CATEGORIES_DATA.push({
-  "id": "chap21",
+  "id": "chap2-1",
   "nr": "2.1",
   "name": "Informationen außerhalb des Zeichens",
   "questions": [
