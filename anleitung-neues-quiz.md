@@ -149,7 +149,7 @@ Diese Regeln haben wir uns teuer erarbeitet:
 5. **Zeichenfragen** (`sign`) für alles mit Bild; **Textfragen** für Theorie,
    Abkürzungen, Notationen. **Textfragen sind umkehrbar:** jede bekommt einen
    `reverse`-Block (Begriff zeigen → passende Aussage wählen, Referenz chap2.js
-   und chap21.js) – mit eigenem `prompt`, `text` (Begriff), 4 Optionen + `correctIndex`.
+   und chap2-1.js) – mit eigenem `prompt`, `text` (Begriff), 4 Optionen + `correctIndex`.
    Keine sinnvolle Umkehrung (z. B. reine Zahl-Antworten ohne Kontext)?
    Dann Optionen so umformulieren, dass die Rückrichtung einen Begriff abfragt
    (z. B. „Drei" → „Was wird mit drei gezählt?").
@@ -159,7 +159,7 @@ Diese Regeln haben wir uns teuer erarbeitet:
 7. **Fragennummer** `nr`: Kapitelpräfix + laufende Nr. (`1-1`, `2.1-3`), eindeutig pro
    Kategorie.
 8. **Abkürzungs-Tabellen** (Darstellung = Abkürzung statt Symbol, Referenz: Tab. 6
-   „Aufgabendarstellung THW" und Tab. 7 „Funktionen im THW" in chap22.js): Textfragen in
+   „Aufgabendarstellung THW" und Tab. 7 „Funktionen im THW" in chap2-2.js): Textfragen in
    **beide Richtungen** – forward „Welche Abkürzung verwendet das THW für diese
    <Fachaufgabe/Funktion>?" (Begriff ohne Präfix, z. B. `Bergung`), reverse „Was bedeutet
    diese <Fachaufgaben/Funktionen>-Abkürzung?" (Begriff = nackte Abkürzung, z. B. `B`).

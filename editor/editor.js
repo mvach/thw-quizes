@@ -694,7 +694,7 @@
 
   renderSelect();
 
-  // Kategorie aus Query-Parameter wiederherstellen (?cat=<id>, z. B. editor.html?cat=chap21;
+  // Kategorie aus Query-Parameter wiederherstellen (?cat=<id>, z. B. editor.html?cat=chap2-1;
   // auch numerischer Index moeglich). Nach Reload landet man so in der letzten Kategorie.
   if (typeof location !== 'undefined' && location.search) {
     const p = new URLSearchParams(location.search).get('cat');

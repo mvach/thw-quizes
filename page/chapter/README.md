@@ -42,7 +42,7 @@ Checkbox „Beispiel“ markiert (wie „ohne Rückfrage“).
 ```js
 // Kategorie: 2.1 Informationen außerhalb des Zeichens (S. 14–22)
 CATEGORIES_DATA.push({
-  id: "chap21",
+  id: "chap2-1",
   nr: "2.1",                  // Kapitelnummer (Sortierung und Anzeige)
   name: "Informationen außerhalb des Zeichens",
   questions: [

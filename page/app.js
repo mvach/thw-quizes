@@ -51,7 +51,7 @@
   // Release-Modus: ohne den Query-Parameter "?dev" werden nur die fuer die
   // Veroeffentlichung freigegebenen Kategorien angezeigt, mit "?dev" alle.
   const IS_DEV = new URLSearchParams(window.location.search).has('dev');
-  const RELEASED_CATEGORIES = ['chap1', 'chap2', 'chap21', 'chap22', 'chap3', 'chap4', 'chap5'];
+  const RELEASED_CATEGORIES = ['chap1', 'chap2', 'chap2-1', 'chap2-2', 'chap3', 'chap4', 'chap5'];
   if (!IS_DEV) CATEGORIES = CATEGORIES.filter(c => RELEASED_CATEGORIES.includes(c.id));
   // Nur-Beispiel-Modus: der Query-Parameter "eg" (exempli gratia) beschraenkt
   // den Fragen-Pool auf die Beispiel-Fragen (example: true) – reine Anzeige.
