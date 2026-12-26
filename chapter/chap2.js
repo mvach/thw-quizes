@@ -4,7 +4,7 @@
 // reverse-Block (Information zeigen, Positionen als Optionen); 2-6 ist eine
 // allgemeine Theoriefrage ohne Rückrichtung.
 CATEGORIES_DATA.push({
-  "id": "chap2-0",
+  "id": "chap2",
   "nr": "2",
   "name": "Informationsanordnung",
   "questions": [
