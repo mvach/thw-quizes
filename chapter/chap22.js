@@ -1,6 +1,6 @@
 // Kategorie: 2.2 Informationen innerhalb des Zeichens
 CATEGORIES_DATA.push({
-  "id": "kap22",
+  "id": "chap22",
   "nr": "2.2",
   "name": "Informationen innerhalb des Zeichens",
   "questions": [
