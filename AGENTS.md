@@ -95,7 +95,7 @@ Fragen stammen daraus.
   Server wegen der `../page/`-Pfade; Speichern via File-System-Access-API,
   nur Chrome/Edge).
 - Veröffentlichen: `./publish-pages.sh` synchronisiert `page/` in den
-  `gh-pages`-Branch und pusht (main wird nie gepusht). Der Push braucht
-  GitHub-Credentials des Nutzers.
+  `gh-pages`-Branch und pusht ihn (der Push braucht GitHub-Credentials
+  des Nutzers). `main` wird ebenfalls nach `origin` gepusht.
 - Kapitel umbenennen: Ordner-/Dateiname und ID gehören zusammen (`chap<NR>`);
   sonst brechen Editor-Fetch (`../page/chapter/${id}.js`) und Speichern.
