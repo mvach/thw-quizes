@@ -1,8 +1,8 @@
-// Kategorie: 6. Sonstiges (S. 66–69)
+// Kategorie: 6 Sonstiges
 CATEGORIES_DATA.push({
   "id": "chap6",
   "nr": "6",
-  "name": "Sonstiges (S. 66–69)",
+  "name": "Sonstiges",
   "questions": [
     {
       "nr": "6-1",
@@ -10,23 +10,23 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Grenze des UEA",
-          "Grenze des Zuges",
+          "Grenze des Einsatzraumes des Zuges",
           "Grenze des Einsatzraumes der Gruppe",
-          "Grenze des EA"
+          "Grenze der Untereinsatzabschnitte",
+          "Grenze der Einsatzabschnitte"
         ],
-        "correctIndex": 2
+        "correctIndex": 1
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Grenze des Einsatzraumes der Gruppe",
         "options": [
-          "Grenze des UEA",
-          "Grenze des Zuges",
+          "grenze_zug",
           "grenze_gruppe",
-          "Grenze des EA"
+          "grenze_uea",
+          "grenze_ea"
         ],
-        "correctIndex": 2
+        "correctIndex": 1
       }
     },
     {
@@ -35,10 +35,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Grenze der Gruppe",
-          "Grenze der TEL",
+          "Grenze des Einsatzraumes der Gruppe",
+          "Grenze des Einsatzraumes der Technischen Einsatzleitung",
           "Grenze des Einsatzraumes des Zuges",
-          "Grenze des EA"
+          "Grenze der Einsatzabschnitte"
         ],
         "correctIndex": 2
       },
@@ -46,10 +46,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Grenze des Einsatzraumes des Zuges",
         "options": [
-          "Grenze der Gruppe",
-          "Grenze der TEL",
+          "grenze_gruppe",
+          "grenze_tel",
           "grenze_zug",
-          "Grenze des EA"
+          "grenze_ea"
         ],
         "correctIndex": 2
       }
@@ -60,21 +60,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Grenze der Untereinsatzabschnitte (UEA)",
-          "Grenze des EA",
-          "Grenze der Gruppe",
-          "Grenze des Zuges"
-        ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Grenze der Untereinsatzabschnitte (UEA)",
-        "options": [
-          "grenze_uea",
-          "Grenze des EA",
-          "Grenze der Gruppe",
-          "Grenze des Zuges"
+          "Grenze der Untereinsatzabschnitte",
+          "Grenze der Einsatzabschnitte",
+          "Grenze des Einsatzraumes der Gruppe",
+          "Grenze des Einsatzraumes des Zuges"
         ],
         "correctIndex": 0
       }
@@ -85,21 +74,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Grenze der Gruppe",
-          "Grenze der TEL",
-          "Grenze der Einsatzabschnitte (EA)",
-          "Grenze der UEA"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Grenze der Einsatzabschnitte (EA)",
-        "options": [
-          "Grenze der Gruppe",
-          "Grenze der TEL",
-          "grenze_ea",
-          "Grenze der UEA"
+          "Grenze des Einsatzraumes der Gruppe",
+          "Grenze des Einsatzraumes der Technischen Einsatzleitung",
+          "Grenze der Einsatzabschnitte",
+          "Grenze der Untereinsatzabschnitte"
         ],
         "correctIndex": 2
       }
@@ -110,21 +88,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Grenze der UEA",
-          "Grenze des Zuges",
-          "Grenze des Einsatzraumes der Technischen Einsatzleitung (TEL)",
-          "Grenze des EA"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Grenze des Einsatzraumes der Technischen Einsatzleitung (TEL)",
-        "options": [
-          "Grenze der UEA",
-          "Grenze des Zuges",
-          "grenze_tel",
-          "Grenze des EA"
+          "Grenze der Untereinsatzabschnitte",
+          "Grenze des Einsatzraumes des Zuges",
+          "Grenze des Einsatzraumes der Technischen Einsatzleitung",
+          "Grenze der Einsatzabschnitte"
         ],
         "correctIndex": 2
       }
@@ -133,23 +100,12 @@ CATEGORIES_DATA.push({
       "nr": "6-6",
       "sign": "tendenz_steigend",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Zeichen in Hochwasserlagen?",
         "options": [
           "Tendenz fallend",
           "Tendenz steigend",
           "Tendenz unverändert",
-          "Keine Tendenz"
-        ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Tendenz steigend",
-        "options": [
-          "tendenz_fallend",
-          "tendenz_steigend",
-          "tendenz_unveraendert",
-          "Keine Tendenz"
+          "Tendenz wachsend"
         ],
         "correctIndex": 1
       }
@@ -158,23 +114,12 @@ CATEGORIES_DATA.push({
       "nr": "6-7",
       "sign": "tendenz_unveraendert",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Zeichen in Hochwasserlagen?",
         "options": [
-          "Keine Tendenz",
+          "Tendenz gleich",
           "Tendenz fallend",
           "Tendenz unverändert",
           "Tendenz steigend"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Tendenz unverändert",
-        "options": [
-          "Keine Tendenz",
-          "tendenz_fallend",
-          "tendenz_unveraendert",
-          "tendenz_steigend"
         ],
         "correctIndex": 2
       }
@@ -183,23 +128,12 @@ CATEGORIES_DATA.push({
       "nr": "6-8",
       "sign": "tendenz_fallend",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Zeichen in Hochwasserlagen?",
         "options": [
           "Tendenz fallend",
           "Tendenz steigend",
           "Tendenz unverändert",
-          "Keine Tendenz"
-        ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Tendenz fallend",
-        "options": [
-          "tendenz_fallend",
-          "tendenz_steigend",
-          "tendenz_unveraendert",
-          "Keine Tendenz"
+          "Tendenz sinkend"
         ],
         "correctIndex": 0
       }
@@ -231,6 +165,30 @@ CATEGORIES_DATA.push({
         ],
         "correctIndex": 1
       }
+    },
+    {
+      "nr": "6-11",
+      "sign": "bsp_verpflegungsausgabe_geplant",
+      "example": true,
+      "text": "Beispiel einer geplanten Stelle Verpflegungsausgabe"
+    },
+    {
+      "nr": "6-12",
+      "sign": "bsp_einsatznachsorgeteam_thw_geplant",
+      "example": true,
+      "text": "Beispiel eines geplanten Einsatznachsorgeteam des THW"
+    },
+    {
+      "nr": "6-13",
+      "sign": "bsp_grenze_einsatzabschnitt_geplant",
+      "example": true,
+      "text": "Beispiel einer geplanten Einsatzabschnittsgrenze"
+    },
+    {
+      "nr": "6-14",
+      "sign": "bsp_bereitstellungsraum_fuehrungsstelle_geplant",
+      "example": true,
+      "text": "Beispiel eines geplanten Bereitstellungsraum mit Führungsstelle des THW"
     }
   ]
 });
