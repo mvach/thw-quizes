@@ -1,8 +1,8 @@
-// Kategorie: 7. Telekommunikationszeichen (S. 70–74)
+// Kategorie: 7 Telekommunikationszeichen
 CATEGORIES_DATA.push({
   "id": "chap7",
   "nr": "7",
-  "name": "Telekommunikationszeichen (S. 70–74)",
+  "name": "Telekommunikationszeichen",
   "questions": [
     {
       "nr": "7-1",
@@ -23,7 +23,7 @@ CATEGORIES_DATA.push({
         "options": [
           "tk_sprechfunk",
           "tk_fernsprechen",
-          "tk_fax",
+          "tk_relaisfunk",
           "tk_datenuebertragung"
         ],
         "correctIndex": 3
@@ -36,22 +36,11 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
           "Datenübertragung",
-          "E-Mail",
           "Fax",
-          "Fernsprechen"
+          "Fernsprechen",
+          "Sprechfunkverbindung"
         ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Fax",
-        "options": [
-          "tk_datenuebertragung",
-          "E-Mail",
-          "tk_fax",
-          "tk_fernsprechen"
-        ],
-        "correctIndex": 2
+        "correctIndex": 1
       }
     },
     {
@@ -60,10 +49,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Richtbetrieb",
+          "Datenübertragung",
           "Sprechfunkverbindung",
           "Fernsprechen",
-          "Fax"
+          "Feldkabel (FKb)"
         ],
         "correctIndex": 2
       },
@@ -71,10 +60,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Fernsprechen",
         "options": [
-          "tk_richtbetrieb",
+          "tk_datenuebertragung",
           "tk_sprechfunk",
           "tk_fernsprechen",
-          "tk_fax"
+          "tk_feldkabel"
         ],
         "correctIndex": 2
       }
@@ -85,23 +74,23 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Fernsprechen",
-          "Richtbetrieb",
           "Relaisfunkbetrieb",
-          "Sprechfunkverbindung"
+          "Richtbetrieb",
+          "Sprechfunkverbindung",
+          "Fernsprechen"
         ],
-        "correctIndex": 3
+        "correctIndex": 2
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Sprechfunkverbindung",
         "options": [
-          "tk_fernsprechen",
-          "tk_richtbetrieb",
           "tk_relaisfunk",
-          "tk_sprechfunk"
+          "tk_richtbetrieb",
+          "tk_sprechfunk",
+          "tk_fernsprechen"
         ],
-        "correctIndex": 3
+        "correctIndex": 2
       }
     },
     {
@@ -110,10 +99,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
+          "Sprechfunkverbindung",
           "Wechselverkehr",
-          "Richtbetrieb",
           "Relaisfunkbetrieb",
-          "Sprechfunkverbindung"
+          "Richtbetrieb"
         ],
         "correctIndex": 2
       },
@@ -121,10 +110,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Relaisfunkbetrieb",
         "options": [
+          "tk_sprechfunk",
           "tk_wechselverkehr",
-          "tk_richtbetrieb",
           "tk_relaisfunk",
-          "tk_sprechfunk"
+          "tk_richtbetrieb"
         ],
         "correctIndex": 2
       }
@@ -138,7 +127,7 @@ CATEGORIES_DATA.push({
           "Kabelbau",
           "Richtbetrieb",
           "Relaisfunkbetrieb",
-          "Gegenverkehr"
+          "Antenne"
         ],
         "correctIndex": 1
       },
@@ -149,7 +138,7 @@ CATEGORIES_DATA.push({
           "tk_kabelbau",
           "tk_richtbetrieb",
           "tk_relaisfunk",
-          "tk_gegenverkehr"
+          "tk_antenne"
         ],
         "correctIndex": 1
       }
@@ -161,9 +150,9 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
           "Wechselverkehr",
+          "Gegenverkehr",
           "Richtbetrieb",
-          "Kabelbau",
-          "Gegenverkehr"
+          "Relaisfunkbetrieb"
         ],
         "correctIndex": 0
       },
@@ -172,9 +161,9 @@ CATEGORIES_DATA.push({
         "text": "Wechselverkehr",
         "options": [
           "tk_wechselverkehr",
+          "tk_gegenverkehr",
           "tk_richtbetrieb",
-          "tk_kabelbau",
-          "tk_gegenverkehr"
+          "tk_relaisfunk"
         ],
         "correctIndex": 0
       }
@@ -185,23 +174,23 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Wechselverkehr",
-          "Antenne",
           "Richtbetrieb",
-          "Gegenverkehr"
+          "Wechselverkehr",
+          "Gegenverkehr",
+          "Relaisfunkbetrieb"
         ],
-        "correctIndex": 3
+        "correctIndex": 2
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Gegenverkehr",
         "options": [
-          "tk_wechselverkehr",
-          "tk_antenne",
           "tk_richtbetrieb",
-          "tk_gegenverkehr"
+          "tk_wechselverkehr",
+          "tk_gegenverkehr",
+          "tk_relaisfunk"
         ],
-        "correctIndex": 3
+        "correctIndex": 2
       }
     },
     {
@@ -212,8 +201,8 @@ CATEGORIES_DATA.push({
         "options": [
           "Kabelbau",
           "Antenne",
-          "Feldkabel",
-          "Längenverbindung"
+          "Richtbetrieb",
+          "Abholpunkt"
         ],
         "correctIndex": 0
       },
@@ -223,8 +212,8 @@ CATEGORIES_DATA.push({
         "options": [
           "tk_kabelbau",
           "tk_antenne",
-          "tk_feldkabel",
-          "tk_laengenverbindung"
+          "tk_richtbetrieb",
+          "tk_abholpunkt"
         ],
         "correctIndex": 0
       }
@@ -235,23 +224,23 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Netzübergang",
-          "Endgerät",
+          "Kabelbau",
           "Antenne",
-          "Kabelbau"
+          "Richtbetrieb",
+          "Netzübergang"
         ],
-        "correctIndex": 2
+        "correctIndex": 1
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Antenne",
         "options": [
-          "tk_netzuebergang",
-          "tk_endgeraet",
+          "tk_kabelbau",
           "tk_antenne",
-          "tk_kabelbau"
+          "tk_richtbetrieb",
+          "tk_netzuebergang"
         ],
-        "correctIndex": 2
+        "correctIndex": 1
       }
     },
     {
@@ -260,23 +249,23 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Verbindungskabel",
-          "Anschlusskabel",
-          "Feldfernkabel",
-          "Feldkabel"
+          "Fernsprechen",
+          "Feldkabel (FKb)",
+          "Feldfernkabel (FFKb)",
+          "Anschlusskabel (AKb)"
         ],
-        "correctIndex": 3
+        "correctIndex": 1
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Feldkabel",
+        "text": "Feldkabel (FKb)",
         "options": [
-          "tk_verbindungskabel",
-          "tk_anschlusskabel",
+          "tk_fernsprechen",
+          "tk_feldkabel",
           "tk_feldfernkabel",
-          "tk_feldkabel"
+          "tk_datenuebertragung"
         ],
-        "correctIndex": 3
+        "correctIndex": 1
       }
     },
     {
@@ -285,21 +274,21 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Feldkabel",
-          "Feldfernkabel",
-          "Anschlusskabel",
-          "Längenverbindung"
+          "Feldkabel (FKb)",
+          "Feldfernkabel (FFKb)",
+          "Verbindungskabel (VKb)",
+          "Datenübertragung"
         ],
         "correctIndex": 1
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Feldfernkabel",
+        "text": "Feldfernkabel (FFKb)",
         "options": [
           "tk_feldkabel",
           "tk_feldfernkabel",
-          "tk_anschlusskabel",
-          "tk_laengenverbindung"
+          "tk_fernsprechen",
+          "tk_datenuebertragung"
         ],
         "correctIndex": 1
       }
@@ -310,23 +299,12 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Anschlusskabel",
-          "Feldkabel",
-          "Verbindungskabel",
-          "Abholpunkt"
+          "Feldkabel (FKb)",
+          "Anschlusskabel (AKb)",
+          "Feldfernkabel (FFKb)",
+          "Längenverbindung"
         ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Anschlusskabel",
-        "options": [
-          "tk_anschlusskabel",
-          "tk_feldkabel",
-          "tk_verbindungskabel",
-          "tk_abholpunkt"
-        ],
-        "correctIndex": 0
+        "correctIndex": 1
       }
     },
     {
@@ -335,23 +313,12 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Verbindungskabel",
-          "Kreuzung von Verbindung",
-          "Feldfernkabel",
-          "Anschlusskabel"
+          "Feldfernkabel (FFKb)",
+          "Längenverbindung",
+          "Verbindungskabel (VKb)",
+          "Feldkabel (FKb)"
         ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Verbindungskabel",
-        "options": [
-          "tk_verbindungskabel",
-          "tk_kreuzung",
-          "tk_feldfernkabel",
-          "tk_anschlusskabel"
-        ],
-        "correctIndex": 0
+        "correctIndex": 2
       }
     },
     {
@@ -366,17 +333,6 @@ CATEGORIES_DATA.push({
           "Abholpunkt"
         ],
         "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Längenverbindung",
-        "options": [
-          "tk_kabelbau",
-          "tk_laengenverbindung",
-          "tk_anschlusspunkt",
-          "tk_abholpunkt"
-        ],
-        "correctIndex": 1
       }
     },
     {
@@ -385,23 +341,12 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Anschlusspunkt",
-          "Längenverbindung",
           "Abholpunkt",
-          "Netzübergang"
+          "Anschlusspunkt",
+          "Kreuzung von Verbindung",
+          "Längenverbindung"
         ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Anschlusspunkt",
-        "options": [
-          "tk_anschlusspunkt",
-          "tk_laengenverbindung",
-          "tk_abholpunkt",
-          "tk_netzuebergang"
-        ],
-        "correctIndex": 0
+        "correctIndex": 1
       }
     },
     {
@@ -410,23 +355,23 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
+          "Endgerät",
           "Abholpunkt",
           "Anschlusspunkt",
-          "Kreuzung von Verbindung",
-          "Endgerät"
+          "Netzübergang"
         ],
-        "correctIndex": 0
+        "correctIndex": 1
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Abholpunkt",
         "options": [
+          "tk_endgeraet",
           "tk_abholpunkt",
-          "tk_anschlusspunkt",
-          "tk_kreuzung",
-          "tk_endgeraet"
+          "tk_netzuebergang",
+          "tk_kreuzung"
         ],
-        "correctIndex": 0
+        "correctIndex": 1
       }
     },
     {
@@ -436,9 +381,9 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
           "Kreuzung von Verbindung",
-          "Verbindungskabel",
-          "Antenne",
-          "Abholpunkt"
+          "Anschlusspunkt",
+          "Abholpunkt",
+          "Feldkabel (FKb)"
         ],
         "correctIndex": 0
       },
@@ -447,9 +392,9 @@ CATEGORIES_DATA.push({
         "text": "Kreuzung von Verbindung",
         "options": [
           "tk_kreuzung",
-          "tk_verbindungskabel",
-          "tk_antenne",
-          "tk_abholpunkt"
+          "tk_anschlusspunkt",
+          "tk_abholpunkt",
+          "tk_feldkabel"
         ],
         "correctIndex": 0
       }
@@ -460,23 +405,23 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Anschlusspunkt",
-          "Relaisfunkbetrieb",
+          "Abholpunkt",
+          "Netzübergang",
           "Endgerät",
-          "Netzübergang"
+          "Kreuzung von Verbindung"
         ],
-        "correctIndex": 3
+        "correctIndex": 1
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Netzübergang",
         "options": [
-          "tk_anschlusspunkt",
-          "tk_relaisfunk",
+          "tk_abholpunkt",
+          "tk_netzuebergang",
           "tk_endgeraet",
-          "tk_netzuebergang"
+          "tk_kreuzung"
         ],
-        "correctIndex": 3
+        "correctIndex": 1
       }
     },
     {
@@ -485,10 +430,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Fax",
-          "Endgerät",
           "Netzübergang",
-          "Antenne"
+          "Endgerät",
+          "Abholpunkt",
+          "Anschlusspunkt"
         ],
         "correctIndex": 1
       },
@@ -496,10 +441,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
         "text": "Endgerät",
         "options": [
-          "tk_fax",
-          "tk_endgeraet",
           "tk_netzuebergang",
-          "tk_antenne"
+          "tk_endgeraet",
+          "tk_abholpunkt",
+          "tk_anschlusspunkt"
         ],
         "correctIndex": 1
       }
@@ -507,13 +452,24 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-21",
       "forward": {
-        "prompt": "Was bedeutet diese Abkürzung?",
-        "text": "TK-Abkürzung: FuG",
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Ortsbatteriebetrieb",
         "options": [
-          "Funktelefon",
-          "Sprechfunkgerät",
-          "Funkgerät",
-          "Fernsehgerät"
+          "ZB",
+          "OB",
+          "HVt",
+          "AK"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "OB",
+        "options": [
+          "Zentralbatteriebetrieb",
+          "Ortsbatteriebetrieb",
+          "Hauptverteiler",
+          "Anschaltkasten"
         ],
         "correctIndex": 1
       }
@@ -521,13 +477,24 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-22",
       "forward": {
-        "prompt": "Was bedeutet diese Abkürzung?",
-        "text": "TK-Abkürzung: HFuG",
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Zentralbatteriebetrieb",
         "options": [
-          "Hilfsfunkgerät",
-          "Hauptfunkgerät",
-          "Handsprechfunkgerät",
-          "Handfeuerlöscher"
+          "OB",
+          "HVt",
+          "ZB",
+          "AK"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "ZB",
+        "options": [
+          "Ortsbatteriebetrieb",
+          "Hauptverteiler",
+          "Zentralbatteriebetrieb",
+          "Anschaltkasten"
         ],
         "correctIndex": 2
       }
@@ -535,13 +502,13 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-23",
       "forward": {
-        "prompt": "Was bedeutet diese Abkürzung?",
-        "text": "TK-Abkürzung: OB",
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Wählbetrieb",
         "options": [
-          "Ortsbetriebsbatterie",
-          "Ortsbatteriebetrieb",
-          "Oberbefehl",
-          "Oberband"
+          "O",
+          "W",
+          "U",
+          "G"
         ],
         "correctIndex": 1
       }
@@ -549,44 +516,403 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-24",
       "forward": {
-        "prompt": "Was bedeutet diese Abkürzung?",
-        "text": "TK-Abkürzung: ZB",
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Oberband",
         "options": [
-          "Zentralbatteriebetrieb",
-          "Zugbus",
-          "Zeitbombe",
-          "Zündbetrieb"
+          "U",
+          "O",
+          "W",
+          "G"
         ],
-        "correctIndex": 0
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "O",
+        "options": [
+          "Unterband",
+          "Oberband",
+          "Wählbetrieb",
+          "Gegenverkehr"
+        ],
+        "correctIndex": 1
       }
     },
     {
       "nr": "7-25",
       "forward": {
-        "prompt": "Was bedeutet diese Abkürzung?",
-        "text": "TK-Abkürzung: TMO",
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Unterband",
         "options": [
-          "Telefon-Mobil-Online",
-          "Taktischer Motivations-Orden",
-          "Truppen-Melde-Offensive",
-          "Trunked Mode Operation (Bündelfunkbetrieb)"
+          "O",
+          "W",
+          "U",
+          "G"
         ],
-        "correctIndex": 3
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "U",
+        "options": [
+          "Oberband",
+          "Wechselverkehr",
+          "Unterband",
+          "bedingtes Gegensprechen"
+        ],
+        "correctIndex": 2
       }
     },
     {
       "nr": "7-26",
       "forward": {
-        "prompt": "Was bedeutet diese Abkürzung?",
-        "text": "TK-Abkürzung: DMO",
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Wechselverkehr",
         "options": [
-          "Direct Mode Operation (Direktbetrieb)",
-          "Dreh-Motor-Öl",
-          "Dauer-Melde-Offensive",
-          "Digital-Mobil-Online"
+          "G",
+          "W",
+          "bG",
+          "O"
         ],
-        "correctIndex": 0
+        "correctIndex": 1
       }
+    },
+    {
+      "nr": "7-27",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Gegenverkehr",
+        "options": [
+          "bG",
+          "G",
+          "W",
+          "U"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "G",
+        "options": [
+          "bedingtes Gegensprechen",
+          "Gegenverkehr",
+          "Wechselverkehr",
+          "Wählbetrieb"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "7-28",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "bedingtes Gegensprechen",
+        "options": [
+          "G",
+          "W",
+          "bG",
+          "O"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "bG",
+        "options": [
+          "Gegenverkehr",
+          "Wählbetrieb",
+          "bedingtes Gegensprechen",
+          "Unterband"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "7-29",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Trunked Mode Operation",
+        "options": [
+          "DMO",
+          "TMO",
+          "MRT",
+          "HRT"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "TMO",
+        "options": [
+          "Direct Mode Operation",
+          "Trunked Mode Operation",
+          "Mobile Radio Terminal (digital)",
+          "Handheld Radio Terminal (digital)"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "7-30",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Direct Mode Operation",
+        "options": [
+          "TMO",
+          "MRT",
+          "DMO",
+          "HRT"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "DMO",
+        "options": [
+          "Trunked Mode Operation",
+          "Mobile Radio Terminal (digital)",
+          "Direct Mode Operation",
+          "Handheld Radio Terminal (digital)"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "7-31",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Repeater",
+        "options": [
+          "Gateway",
+          "Repeater",
+          "TMO",
+          "DMO"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "Repeater",
+        "options": [
+          "Gateway",
+          "Repeater",
+          "Trunked Mode Operation",
+          "Direct Mode Operation"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "7-32",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Gateway",
+        "options": [
+          "Repeater",
+          "TMO",
+          "Gateway",
+          "DMO"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "Gateway",
+        "options": [
+          "Repeater",
+          "Trunked Mode Operation",
+          "Gateway",
+          "Direct Mode Operation"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "7-33",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Sprechfunkgerät",
+        "options": [
+          "HFuG",
+          "FuG",
+          "MRT",
+          "HRT"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "FuG",
+        "options": [
+          "Handsprechfunkgerät",
+          "Sprechfunkgerät",
+          "Mobile Radio Terminal (digital)",
+          "Handheld Radio Terminal (digital)"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "7-34",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Handsprechfunkgerät",
+        "options": [
+          "FuG",
+          "MRT",
+          "HFuG",
+          "HRT"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "HFuG",
+        "options": [
+          "Sprechfunkgerät",
+          "Mobile Radio Terminal (digital)",
+          "Handsprechfunkgerät",
+          "Handheld Radio Terminal (digital)"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "7-35",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Mobile Radio Terminal (digital)",
+        "options": [
+          "HRT",
+          "MRT",
+          "TMO",
+          "DMO"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "MRT",
+        "options": [
+          "Handheld Radio Terminal (digital)",
+          "Mobile Radio Terminal (digital)",
+          "Trunked Mode Operation",
+          "Direct Mode Operation"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "7-36",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Handheld Radio Terminal (digital)",
+        "options": [
+          "MRT",
+          "TMO",
+          "HRT",
+          "DMO"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "HRT",
+        "options": [
+          "Mobile Radio Terminal (digital)",
+          "Trunked Mode Operation",
+          "Handheld Radio Terminal (digital)",
+          "Direct Mode Operation"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "7-37",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Relaistellenbetrieb",
+        "options": [
+          "HVt",
+          "RS",
+          "AK",
+          "OB"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "RS",
+        "options": [
+          "Hauptverteiler",
+          "Relaistellenbetrieb",
+          "Anschaltkasten",
+          "Zentralbatteriebetrieb"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "7-38",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Hauptverteiler",
+        "options": [
+          "RS",
+          "AK",
+          "HVt",
+          "ZB"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "HVt",
+        "options": [
+          "Anschaltkasten",
+          "Relaistellenbetrieb",
+          "Hauptverteiler",
+          "Ortsbatteriebetrieb"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "7-39",
+      "forward": {
+        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "text": "Anschaltkasten",
+        "options": [
+          "RS",
+          "HVt",
+          "AK",
+          "OB"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "text": "AK",
+        "options": [
+          "Hauptverteiler",
+          "Anschaltkasten",
+          "Relaistellenbetrieb",
+          "Zentralbatteriebetrieb"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "7-40",
+      "sign": "tk_sprechfunkgeraet_analog",
+      "example": true,
+      "text": "Beispiel für ein Sprechfunkgerät (analog) 8b-1"
+    },
+    {
+      "nr": "7-41",
+      "sign": "tk_fernsprechvermittlung_ob10",
+      "example": true,
+      "text": "Beispiel für eine Fernsprechvermittlung Ortsbatteriebetrieb 10 Teilnehmer/innen"
     }
   ]
 });
