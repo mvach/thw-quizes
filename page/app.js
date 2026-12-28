@@ -174,6 +174,7 @@
   const questionCountInput = document.getElementById('question-count');
   const countHint = document.getElementById('count-hint');
   const btnStart = document.getElementById('btn-start');
+  const btnDeselectAll = document.getElementById('btn-deselect-all');
   const quizCounter = document.getElementById('quiz-counter');
   const progressFill = document.getElementById('progress-fill');
   const questionPrompt = document.getElementById('question-prompt');
@@ -499,4 +500,11 @@
     }
   }
   renderCategories();
+
+  // Alle Kapitel-Checkboxen abwaehlen – Start-Button deaktiviert sich
+  // daraufhin automatisch (refreshSetupState: 0 Fragen verfuegbar)
+  btnDeselectAll.addEventListener('click', () => {
+    categoryList.querySelectorAll('input[data-cat]').forEach(cb => { cb.checked = false; });
+    refreshSetupState();
+  });
 })();
