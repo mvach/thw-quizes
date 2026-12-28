@@ -19,7 +19,6 @@ Aufbau (kontur und Fuellung getrennt, keine Pixel-Umfaerbung der Fuellung):
 4. farbe_weiss: nur Kontur-Layer (weiss = keine Faerbung, Muster org_hiorg).
 
 Ausgabe: page/signs/farbe_{rot,blau,gruen,braun,weiss,gelb,orange}.png
-Danach: python3 gen/build_sign_manifest.py
 """
 import os
 import pymupdf
@@ -266,4 +265,4 @@ ok = ok and farbig == 0
 
 if not ok:
     raise SystemExit('VERIFICATION FEHLGESCHLAGEN')
-print('FERTIG – jetzt: python3 gen/build_sign_manifest.py')
+print('FERTIG')

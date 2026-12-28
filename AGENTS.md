@@ -20,11 +20,11 @@ Fragen stammen daraus.
   leitet daraus Dateiname und Header-Kommentar ab). Format und Pflichtfelder:
   `page/chapter/README.md`. Fragen-Nummern hängen am Kapitel-`nr`
   (`1-1`, `2.1-3`), nicht an der ID.
-- `page/signs/` – Zeichen-PNGs, direkt aus dem PDF extrahiert;
-  `page/signs-manifest.js` wird von `tools/build_sign_manifest.py` erzeugt
-  (nur für die Editor-Sidebar)
+- `page/signs/` – Zeichen-PNGs, direkt aus dem PDF extrahiert; die
+  Editor-Sidebar liest das Verzeichnislisting von `page/signs/` vom lokalen
+  Server (kein Manifest mehr nötig)
 - `editor/` – Fragen-Editor (internes Werkzeug, wird nie veröffentlicht)
-- `tools/` – Python-Werkzeuge (Validierung, Manifest-Build, Extraktions- und
+- `tools/` – Python-Werkzeuge (Validierung, Extraktions- und
   Analyseskripte) – committet. Kernwerkzeuge sind pfadunabhängig; die
   historischen Einmal-Extraktionsskripte enthalten teils absolute Pfade zum
   `gen/`-Scratch und sind Referenz, nicht Drop-in.
@@ -85,8 +85,8 @@ Fragen stammen daraus.
 - Vor jedem Commit: `python3 tools/validate_kategorien.py` muss fehlerfrei
   laufen (bildet die App-Validierung ab); Einzelfile-Check:
   `python3 tools/validate_kap.py page/chapter/chap<NR>.js`
-- Neue Zeichen nach der Extraktion: `tools/build_sign_manifest.py` ausführen,
-  damit sie in der Editor-Sidebar auftauchen.
+- Neue Zeichen nach der Extraktion tauchen automatisch in der Editor-Sidebar
+  auf (Verzeichnislisting, kein Manifest-Build mehr nötig).
 - Neue Kapitel-Datei: Script-Tag in `page/index.html` **und**
   `editor/editor.html` ergänzen (Reihenfolge = Kapitelreihenfolge). Die
   Sortierung der Startseite läuft numerisch über `nr` („2” < „2.1” < „2.2”).

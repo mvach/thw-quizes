@@ -9,8 +9,9 @@
  * Validierung wie in app.js, je Block. Reine Funktionen hängen an
  * globalThis.EDITOR_LIB (fuer den Test).
  *
- * Rechte Spalte ("Sidebar"): Zeichen-Vorschau aus signs-manifest.js (alle
- * Zeichen, Bedeutungen aus den Fragen). Klick-Workflow: Option/Feld im Editor
+ * Rechte Spalte ("Sidebar"): Zeichen-Vorschau aus dem Verzeichnislisting von
+ * ../page/signs/ (python3 -m http.server; alle Zeichen, Bedeutungen aus den
+ * Fragen). Klick-Workflow: Option/Feld im Editor
  * anklicken (wird als Ziel markiert), dann Zeichen in der Sidebar anklicken ->
  * bei Zeichen-Feldern der Dateiname, sonst die bekannte Bedeutung wird ins
  * Ziel-Feld eingesetzt (per input-Event, damit Modell/Vorschau mitziehen);
@@ -245,12 +246,32 @@
     return card;
   }
 
+  // Zeichenliste fuer die Sidebar aus dem Verzeichnislisting von
+  // ../page/signs/ (python3 -m http.server erzeugt das Listing; ueber
+  // file:// ist es nicht verfuegbar). Liefert Dateinamen ohne .png,
+  // sortiert – oder null, wenn das Listing nicht ladbar ist.
+  async function fetchSignNames() {
+    try {
+      const r = await fetch('../page/signs/', { cache: 'no-store' });
+      if (!r.ok) return null;
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      const names = [...doc.querySelectorAll('a[href]')].map(a => {
+        const href = decodeURIComponent(a.getAttribute('href') || '');
+        const base = href.slice(href.lastIndexOf('/') + 1);
+        return base.endsWith('.png') ? base.slice(0, -'.png'.length) : null;
+      }).filter(n => n !== null);
+      return [...new Set(names)].sort();
+    } catch (e) {
+      return null;
+    }
+  }
+
   // Sidebar: nach Kategorien gruppiert (Sortierung nach
-  // PDF-Seite), darin die in den Fragen genutzten Zeichen; Manifest-Zeichen
-  // ohne Frage landen in einer eigenen Gruppe am Ende.
-  function buildPreview() {
+  // PDF-Seite), darin die in den Fragen genutzten Zeichen; uebrige Zeichen
+  // aus dem Verzeichnislisting landen in einer eigenen Gruppe am Ende.
+  // signNames = null: nur die in Fragen genutzten Zeichen (Listing fehlgeschlagen).
+  function buildPreview(signNames) {
     previewList.innerHTML = '';
-    const manifest = (typeof SIGNS_MANIFEST !== 'undefined' && Array.isArray(SIGNS_MANIFEST)) ? SIGNS_MANIFEST.slice() : null;
     const groups = [];
     const used = new Set();
     cats.slice().sort(compareChapterNr).forEach(c => {
@@ -264,7 +285,7 @@
         names.forEach(n => used.add(n));
       }
     });
-    const rest = (manifest || [...used]).filter(n => !used.has(n));
+    const rest = (signNames || [...used]).filter(n => !used.has(n));
     if (rest.length) groups.push({ name: 'Nicht in Fragen verwendet', names: rest });
     groups.forEach(g => {
       const sec = el('div', { class: 'preview-group' });
@@ -682,7 +703,13 @@
 
   // ---------- Init ----------
 
-  buildPreview();
+  fetchSignNames().then(names => {
+    buildPreview(names);
+    if (!names) {
+      previewList.appendChild(el('div', { class: 'preview-empty',
+        text: 'Zeichenliste nicht ladbar – das Verzeichnislisting von ../page/signs/ fehlt (Editor ueber python3 -m http.server oeffnen, nicht per file://).' }));
+    }
+  });
   clearPickTarget();
 
   if (typeof showSaveFilePicker !== 'function') {
