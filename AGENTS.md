@@ -22,7 +22,10 @@ Fragen stammen daraus.
   (`1-1`, `2.1-3`), nicht an der ID.
 - `page/signs/` – Zeichen-PNGs, direkt aus dem PDF extrahiert; die
   Editor-Sidebar liest das Verzeichnislisting von `page/signs/` vom lokalen
-  Server (kein Manifest mehr nötig)
+  Server (kein Manifest mehr nötig). Die **Bedeutung** jedes Zeichens steht
+  in `page/signs/metadata.js` (`window.SIGN_METADATA`: Dateiname ohne .png →
+  `{ meaning }`) – Single Source of Truth für die Editor-Anzeige, von Hand
+  gepflegt; der Editor lädt sie per Script-Tag (funktioniert auch per file://)
 - `editor/` – Fragen-Editor (internes Werkzeug, wird nie veröffentlicht)
 - `tools/` – Python-Werkzeuge (Validierung, Extraktions- und
   Analyseskripte) – committet. Kernwerkzeuge sind pfadunabhängig; die
@@ -82,11 +85,15 @@ Fragen stammen daraus.
 
 ## Arbeitsregeln
 
-- Vor jedem Commit: `python3 tools/validate_kategorien.py` muss fehlerfrei
-  laufen (bildet die App-Validierung ab); Einzelfile-Check:
+- Vor jedem Commit: `python3 tools/validate_kategorien.py` und
+  `python3 tools/check_sign_meanings.py` müssen fehlerfrei laufen (App-
+  Validierung bzw. Abgleich metadata.js ↔ Fragen ↔ PNGs, inkl. Regel gegen
+  leere Optionen); Einzelfile-Check:
   `python3 tools/validate_kap.py page/chapter/chap<NR>.js`
 - Neue Zeichen nach der Extraktion tauchen automatisch in der Editor-Sidebar
-  auf (Verzeichnislisting, kein Manifest-Build mehr nötig).
+  auf (Verzeichnislisting). Ihre Bedeutung in `page/signs/metadata.js`
+  eintragen (von Hand; bei vom Agenten aufgenommenen Bildern übernimmt das
+  der Agent) – sonst zeigt der Editor für das Zeichen keine Bedeutung.
 - Neue Kapitel-Datei: Script-Tag in `page/index.html` **und**
   `editor/editor.html` ergänzen (Reihenfolge = Kapitelreihenfolge). Die
   Sortierung der Startseite läuft numerisch über `nr` („2” < „2.1” < „2.2”).

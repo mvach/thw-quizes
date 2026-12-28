@@ -3,6 +3,7 @@
 #
 # Veroeffentlicht wird NUR die Quiz-App aus page/:
 #   - ohne alle Markdowns (chapter/README.md wird gefiltert)
+#   - ohne signs/metadata.js (nur fuer den Fragen-Editor in editor/)
 # Der Editor selbst liegt in editor/ neben page/ und wird nie synchronisiert.
 # Die oeffentliche README kommt aus README.md (Repo-Root).
 #
@@ -33,6 +34,7 @@ find "$WORK" -mindepth 1 -maxdepth 1 -not -name .git -exec rm -rf {} +
 rsync -a --delete \
     --exclude='.git' \
     --exclude='README.md' \
+    --exclude='metadata.js' \
     page/ "$WORK"/
 cp README.md "$WORK/README.md"
 

@@ -205,21 +205,14 @@
     pickStatus.textContent = PICK_HINT;
   }
 
-  // Bedeutung eines Zeichens = richtige Vorwärtsoption der Frage, die es nutzt;
-  // bei "nur Rückfrage" (kein forward-Block) steht die Bedeutung in reverse.text
+  // Bedeutung eines Zeichens steht explizit in page/signs/metadata.js
+  // (window.SIGN_METADATA: Dateiname ohne .png -> { meaning }) – Single Source
+  // of Truth fuer die Editor-Anzeige, KEINE Ableitung aus den Fragen.
+  // Fehlt ein Eintrag, wird nichts angezeigt. Konsistenz mit den Fragen und
+  // PNG-Dateien prueft tools/check_sign_meanings.py (Pflicht vor Commit).
   function meaningOf(sign) {
-    for (const c of cats) {
-      for (const q of c.questions) {
-        if (q.sign !== sign) continue;
-        if (q.forward && Array.isArray(q.forward.options)) {
-          const a = q.forward.options[q.forward.correctIndex];
-          if (a) return a;
-        } else if (q.reverse && q.reverse.text) {
-          return q.reverse.text;
-        }
-      }
-    }
-    return null;
+    const meta = (typeof SIGN_METADATA !== 'undefined') ? SIGN_METADATA[sign] : null;
+    return (meta && meta.meaning) || null;
   }
 
   function insertFromSign(sign, card) {
