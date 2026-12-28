@@ -174,7 +174,7 @@
   const questionCountInput = document.getElementById('question-count');
   const countHint = document.getElementById('count-hint');
   const btnStart = document.getElementById('btn-start');
-  const btnDeselectAll = document.getElementById('btn-deselect-all');
+  const btnToggleAll = document.getElementById('btn-toggle-all');
   const quizCounter = document.getElementById('quiz-counter');
   const progressFill = document.getElementById('progress-fill');
   const questionPrompt = document.getElementById('question-prompt');
@@ -215,6 +215,10 @@
     const available = availableQuestionCount();
     countHint.textContent = `${available} ${EXAMPLES_ONLY ? 'Beispiele' : 'Fragen'} verfügbar`;
     btnStart.disabled = available === 0;
+    // Link-Text haengt am Zustand: sind alle abgewaehlt, bietet er
+    // "Alle auswählen" an, sonst "Alle abwählen" (Element bleibt sichtbar)
+    const noneChecked = ![...categoryList.querySelectorAll('input[data-cat]')].some(cb => cb.checked);
+    btnToggleAll.textContent = noneChecked ? 'Alle auswählen' : 'Alle abwählen';
   }
 
   function renderCategories() {
@@ -501,10 +505,13 @@
   }
   renderCategories();
 
-  // Alle Kapitel-Checkboxen abwaehlen – Start-Button deaktiviert sich
-  // daraufhin automatisch (refreshSetupState: 0 Fragen verfuegbar)
-  btnDeselectAll.addEventListener('click', () => {
-    categoryList.querySelectorAll('input[data-cat]').forEach(cb => { cb.checked = false; });
+  // Kapitel-Checkboxen gesamt umschalten: alle abwählen – sind bereits alle
+  // abgewählt, alle auswählen. Der Link-Text wechselt in refreshSetupState mit;
+  // der Start-Button aktiviert/deaktiviert sich dort ebenfalls automatisch.
+  btnToggleAll.addEventListener('click', () => {
+    const boxes = [...categoryList.querySelectorAll('input[data-cat]')];
+    const noneChecked = !boxes.some(cb => cb.checked);
+    boxes.forEach(cb => { cb.checked = noneChecked; });
     refreshSetupState();
   });
 })();
