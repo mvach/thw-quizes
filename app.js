@@ -51,7 +51,7 @@
   // Release-Modus: ohne den Query-Parameter "?dev" werden nur die fuer die
   // Veroeffentlichung freigegebenen Kategorien angezeigt, mit "?dev" alle.
   const IS_DEV = new URLSearchParams(window.location.search).has('dev');
-  const RELEASED_CATEGORIES = ['chap1', 'chap2', 'chap2-1', 'chap2-2', 'chap3', 'chap4', 'chap5', 'chap6', 'chap7', 'chap8'];
+  const RELEASED_CATEGORIES = ['chap1', 'chap2', 'chap3', 'chap4', 'chap5', 'chap6', 'chap7', 'chap8'];
   if (!IS_DEV) CATEGORIES = CATEGORIES.filter(c => RELEASED_CATEGORIES.includes(c.id));
   // Nur-Beispiel-Modus: der Query-Parameter "eg" (exempli gratia) beschraenkt
   // den Fragen-Pool auf die Beispiel-Fragen (example: true) – reine Anzeige.
@@ -174,6 +174,7 @@
   const questionCountInput = document.getElementById('question-count');
   const countHint = document.getElementById('count-hint');
   const btnStart = document.getElementById('btn-start');
+  const btnDeselectAll = document.getElementById('btn-deselect-all');
   const quizCounter = document.getElementById('quiz-counter');
   const progressFill = document.getElementById('progress-fill');
   const questionPrompt = document.getElementById('question-prompt');
@@ -499,4 +500,11 @@
     }
   }
   renderCategories();
+
+  // Alle Kapitel-Checkboxen abwaehlen – Start-Button deaktiviert sich
+  // daraufhin automatisch (refreshSetupState: 0 Fragen verfuegbar)
+  btnDeselectAll.addEventListener('click', () => {
+    categoryList.querySelectorAll('input[data-cat]').forEach(cb => { cb.checked = false; });
+    refreshSetupState();
+  });
 })();
