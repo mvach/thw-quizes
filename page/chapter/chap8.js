@@ -7,8 +7,8 @@ CATEGORIES_DATA.push({
     {
       "nr": "8-1",
       "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Taktische Zeit: 091505may19",
+        "prompt": "Was bedeutet diese Taktische Zeit?",
+        "text": "091505may19",
         "options": [
           "09. Mai 2019, 15:05 Uhr",
           "19. Mai 2009, 15:05 Uhr",
@@ -21,8 +21,8 @@ CATEGORIES_DATA.push({
     {
       "nr": "8-2",
       "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Taktische Zeit: 311200dec21",
+        "prompt": "Was bedeutet diese Taktische Zeit?",
+        "text": "311200dec21",
         "options": [
           "03. November 2021, 12:00 Uhr",
           "31. Dezember 2012, 12:00 Uhr",
@@ -36,7 +36,7 @@ CATEGORIES_DATA.push({
       "nr": "8-3",
       "forward": {
         "prompt": "Was ist hier richtig?",
-        "text": "Monatsabkürzungen in der taktischen Zeit",
+        "text": "Welche Sprache verwenden Monatsabkürzungen in der taktischen Zeit?",
         "options": [
           "Englisch (jan, feb, mar, ...)",
           "Deutsch (jan, feb, mär, ...)",
@@ -50,7 +50,7 @@ CATEGORIES_DATA.push({
       "nr": "8-4",
       "forward": {
         "prompt": "Was ist hier richtig?",
-        "text": "Format der taktischen Zeit",
+        "text": "Welches Format hat die taktische Zeit?",
         "options": [
           "TT HHMM mon JJ (z. B. 091505may19)",
           "HHMM TT mon JJ",

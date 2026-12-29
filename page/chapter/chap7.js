@@ -8,7 +8,7 @@ CATEGORIES_DATA.push({
       "nr": "7-1",
       "sign": "tk_datenuebertragung",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Sprechfunkverbindung",
           "Fernsprechen",
@@ -18,7 +18,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Datenübertragung",
         "options": [
           "tk_sprechfunk",
@@ -33,7 +33,7 @@ CATEGORIES_DATA.push({
       "nr": "7-2",
       "sign": "tk_fax",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Datenübertragung",
           "Fax",
@@ -47,7 +47,7 @@ CATEGORIES_DATA.push({
       "nr": "7-3",
       "sign": "tk_fernsprechen",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Datenübertragung",
           "Sprechfunkverbindung",
@@ -57,7 +57,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Fernsprechen",
         "options": [
           "tk_datenuebertragung",
@@ -72,7 +72,7 @@ CATEGORIES_DATA.push({
       "nr": "7-4",
       "sign": "tk_sprechfunk",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Relaisfunkbetrieb",
           "Richtbetrieb",
@@ -82,7 +82,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Sprechfunkverbindung",
         "options": [
           "tk_relaisfunk",
@@ -97,7 +97,7 @@ CATEGORIES_DATA.push({
       "nr": "7-5",
       "sign": "tk_relaisfunk",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Sprechfunkverbindung",
           "Wechselverkehr",
@@ -107,7 +107,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Relaisfunkbetrieb",
         "options": [
           "tk_sprechfunk",
@@ -122,7 +122,7 @@ CATEGORIES_DATA.push({
       "nr": "7-6",
       "sign": "tk_richtbetrieb",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Kabelbau",
           "Richtbetrieb",
@@ -132,7 +132,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Richtbetrieb",
         "options": [
           "tk_kabelbau",
@@ -147,7 +147,7 @@ CATEGORIES_DATA.push({
       "nr": "7-7",
       "sign": "tk_wechselverkehr",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Wechselverkehr",
           "Gegenverkehr",
@@ -157,7 +157,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Wechselverkehr",
         "options": [
           "tk_wechselverkehr",
@@ -172,7 +172,7 @@ CATEGORIES_DATA.push({
       "nr": "7-8",
       "sign": "tk_gegenverkehr",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Richtbetrieb",
           "Wechselverkehr",
@@ -182,7 +182,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Gegenverkehr",
         "options": [
           "tk_richtbetrieb",
@@ -197,7 +197,7 @@ CATEGORIES_DATA.push({
       "nr": "7-9",
       "sign": "tk_kabelbau",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Kabelbau",
           "Antenne",
@@ -207,7 +207,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Kabelbau",
         "options": [
           "tk_kabelbau",
@@ -222,7 +222,7 @@ CATEGORIES_DATA.push({
       "nr": "7-10",
       "sign": "tk_antenne",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Kabelbau",
           "Antenne",
@@ -232,7 +232,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Antenne",
         "options": [
           "tk_kabelbau",
@@ -247,7 +247,7 @@ CATEGORIES_DATA.push({
       "nr": "7-11",
       "sign": "tk_feldkabel",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Fernsprechen",
           "Feldkabel (FKb)",
@@ -257,7 +257,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Feldkabel (FKb)",
         "options": [
           "tk_fernsprechen",
@@ -272,7 +272,7 @@ CATEGORIES_DATA.push({
       "nr": "7-12",
       "sign": "tk_feldfernkabel",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Feldkabel (FKb)",
           "Feldfernkabel (FFKb)",
@@ -282,7 +282,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Feldfernkabel (FFKb)",
         "options": [
           "tk_feldkabel",
@@ -297,7 +297,7 @@ CATEGORIES_DATA.push({
       "nr": "7-13",
       "sign": "tk_anschlusskabel",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Feldkabel (FKb)",
           "Anschlusskabel (AKb)",
@@ -311,7 +311,7 @@ CATEGORIES_DATA.push({
       "nr": "7-14",
       "sign": "tk_verbindungskabel",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Feldfernkabel (FFKb)",
           "Längenverbindung",
@@ -325,7 +325,7 @@ CATEGORIES_DATA.push({
       "nr": "7-15",
       "sign": "tk_laengenverbindung",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Kabelbau",
           "Längenverbindung",
@@ -339,7 +339,7 @@ CATEGORIES_DATA.push({
       "nr": "7-16",
       "sign": "tk_anschlusspunkt",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Abholpunkt",
           "Anschlusspunkt",
@@ -353,7 +353,7 @@ CATEGORIES_DATA.push({
       "nr": "7-17",
       "sign": "tk_abholpunkt",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Endgerät",
           "Abholpunkt",
@@ -363,7 +363,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Abholpunkt",
         "options": [
           "tk_endgeraet",
@@ -378,7 +378,7 @@ CATEGORIES_DATA.push({
       "nr": "7-18",
       "sign": "tk_kreuzung",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Kreuzung von Verbindung",
           "Anschlusspunkt",
@@ -388,7 +388,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Kreuzung von Verbindung",
         "options": [
           "tk_kreuzung",
@@ -403,7 +403,7 @@ CATEGORIES_DATA.push({
       "nr": "7-19",
       "sign": "tk_netzuebergang",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Abholpunkt",
           "Netzübergang",
@@ -413,7 +413,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Netzübergang",
         "options": [
           "tk_abholpunkt",
@@ -428,7 +428,7 @@ CATEGORIES_DATA.push({
       "nr": "7-20",
       "sign": "tk_endgeraet",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Kommunikationszeichen?",
         "options": [
           "Netzübergang",
           "Endgerät",
@@ -438,7 +438,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Kommunikationszeichen steht für diese Bedeutung?",
         "text": "Endgerät",
         "options": [
           "tk_netzuebergang",
@@ -452,7 +452,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-21",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Ortsbatteriebetrieb",
         "options": [
           "ZB",
@@ -463,7 +463,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "OB",
         "options": [
           "Zentralbatteriebetrieb",
@@ -477,7 +477,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-22",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Zentralbatteriebetrieb",
         "options": [
           "OB",
@@ -488,7 +488,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "ZB",
         "options": [
           "Ortsbatteriebetrieb",
@@ -502,7 +502,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-23",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Wählbetrieb",
         "options": [
           "O",
@@ -516,7 +516,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-24",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Oberband",
         "options": [
           "U",
@@ -527,7 +527,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "O",
         "options": [
           "Unterband",
@@ -541,7 +541,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-25",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Unterband",
         "options": [
           "O",
@@ -552,7 +552,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "U",
         "options": [
           "Oberband",
@@ -566,7 +566,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-26",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Wechselverkehr",
         "options": [
           "G",
@@ -580,7 +580,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-27",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Gegenverkehr",
         "options": [
           "bG",
@@ -591,7 +591,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "G",
         "options": [
           "bedingtes Gegensprechen",
@@ -605,7 +605,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-28",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "bedingtes Gegensprechen",
         "options": [
           "G",
@@ -616,7 +616,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "bG",
         "options": [
           "Gegenverkehr",
@@ -630,7 +630,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-29",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Trunked Mode Operation",
         "options": [
           "DMO",
@@ -641,7 +641,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "TMO",
         "options": [
           "Direct Mode Operation",
@@ -655,7 +655,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-30",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Direct Mode Operation",
         "options": [
           "TMO",
@@ -666,7 +666,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "DMO",
         "options": [
           "Trunked Mode Operation",
@@ -680,7 +680,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-31",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Repeater",
         "options": [
           "Gateway",
@@ -691,7 +691,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "Repeater",
         "options": [
           "Gateway",
@@ -705,7 +705,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-32",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Gateway",
         "options": [
           "Repeater",
@@ -716,7 +716,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "Gateway",
         "options": [
           "Repeater",
@@ -730,7 +730,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-33",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Sprechfunkgerät",
         "options": [
           "HFuG",
@@ -741,7 +741,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "FuG",
         "options": [
           "Handsprechfunkgerät",
@@ -755,7 +755,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-34",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Handsprechfunkgerät",
         "options": [
           "FuG",
@@ -766,7 +766,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "HFuG",
         "options": [
           "Sprechfunkgerät",
@@ -780,7 +780,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-35",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Mobile Radio Terminal (digital)",
         "options": [
           "HRT",
@@ -791,7 +791,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "MRT",
         "options": [
           "Handheld Radio Terminal (digital)",
@@ -805,7 +805,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-36",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Handheld Radio Terminal (digital)",
         "options": [
           "MRT",
@@ -816,7 +816,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "HRT",
         "options": [
           "Mobile Radio Terminal (digital)",
@@ -830,7 +830,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-37",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Relaistellenbetrieb",
         "options": [
           "HVt",
@@ -841,7 +841,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "RS",
         "options": [
           "Hauptverteiler",
@@ -855,7 +855,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-38",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Hauptverteiler",
         "options": [
           "RS",
@@ -866,7 +866,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "HVt",
         "options": [
           "Anschaltkasten",
@@ -880,7 +880,7 @@ CATEGORIES_DATA.push({
     {
       "nr": "7-39",
       "forward": {
-        "prompt": "Welche Abkürzung steht für diesen Begriff?",
+        "prompt": "Welche Abkürzung steht für diesen Kommunikationsbegriff?",
         "text": "Anschaltkasten",
         "options": [
           "RS",
@@ -891,7 +891,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welcher Begriff steht hinter dieser Abkürzung?",
+        "prompt": "Welcher Kommunikationsbegriff steht hinter dieser Abkürzung?",
         "text": "AK",
         "options": [
           "Hauptverteiler",

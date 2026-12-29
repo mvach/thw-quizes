@@ -8,7 +8,7 @@ CATEGORIES_DATA.push({
       "nr": "4-1",
       "sign": "fz_land",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Kraftrad",
           "Fahrzeug, landgebunden",
@@ -18,7 +18,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Fahrzeug, landgebunden",
         "options": [
           "fz_kraftrad",
@@ -33,7 +33,7 @@ CATEGORIES_DATA.push({
       "nr": "4-2",
       "sign": "fz_nicht_gelaende",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Kraftfahrzeug, nicht geländegängig",
           "Kraftfahrzeug, geländegängig/geländefähig",
@@ -43,7 +43,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Kraftfahrzeug, nicht geländegängig",
         "options": [
           "fz_nicht_gelaende",
@@ -58,7 +58,7 @@ CATEGORIES_DATA.push({
       "nr": "4-3",
       "sign": "fz_gelaende",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Anhänger",
           "Schienenfahrzeug",
@@ -68,7 +68,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Kraftfahrzeug, geländegängig/geländefähig",
         "options": [
           "fz_anhaenger",
@@ -83,7 +83,7 @@ CATEGORIES_DATA.push({
       "nr": "4-4",
       "sign": "fz_wasser",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Hubschrauber",
           "Flugzeug",
@@ -93,7 +93,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Wasserfahrzeug",
         "options": [
           "fz_hubschrauber",
@@ -108,7 +108,7 @@ CATEGORIES_DATA.push({
       "nr": "4-5",
       "sign": "fz_hubschrauber",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Hubschrauber",
           "Wasserfahrzeug",
@@ -118,7 +118,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Hubschrauber",
         "options": [
           "fz_hubschrauber",
@@ -133,7 +133,7 @@ CATEGORIES_DATA.push({
       "nr": "4-6",
       "sign": "fz_fahrrad",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Kraftrad",
           "Fahrrad",
@@ -143,7 +143,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Fahrrad",
         "options": [
           "fz_kraftrad",
@@ -158,7 +158,7 @@ CATEGORIES_DATA.push({
       "nr": "4-7",
       "sign": "fz_kraftrad",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Fahrrad",
           "Anhänger",
@@ -168,7 +168,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Kraftrad",
         "options": [
           "fz_fahrrad",
@@ -183,7 +183,7 @@ CATEGORIES_DATA.push({
       "nr": "4-8",
       "sign": "fz_flugzeug",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Wasserfahrzeug",
           "Hubschrauber",
@@ -193,7 +193,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Flugzeug",
         "options": [
           "fz_wasser",
@@ -208,7 +208,7 @@ CATEGORIES_DATA.push({
       "nr": "4-9",
       "sign": "fz_kette",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Kraftfahrzeug, geländegängig/geländefähig",
           "Schienenfahrzeug",
@@ -218,7 +218,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Kettenfahrzeug",
         "options": [
           "fz_gelaende",
@@ -233,7 +233,7 @@ CATEGORIES_DATA.push({
       "nr": "4-10",
       "sign": "fz_schiene",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Anhänger",
           "Schienenfahrzeug",
@@ -243,7 +243,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Schienenfahrzeug",
         "options": [
           "fz_anhaenger",
@@ -258,7 +258,7 @@ CATEGORIES_DATA.push({
       "nr": "4-11",
       "sign": "fz_wechsellader",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Kettenfahrzeug",
           "Wechselbrücke/Abrollbehälter",
@@ -268,7 +268,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Wechselladefahrzeug",
         "options": [
           "fz_kette",
@@ -283,7 +283,7 @@ CATEGORIES_DATA.push({
       "nr": "4-12",
       "sign": "fz_wechselbruecke",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Anhänger",
           "Wechselladefahrzeug",
@@ -293,7 +293,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Wechselbrücke/Abrollbehälter",
         "options": [
           "fz_anhaenger",
@@ -308,7 +308,7 @@ CATEGORIES_DATA.push({
       "nr": "4-13",
       "sign": "fz_anhaenger",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welchem Fahrzeug entspricht dieses Zeichen?",
         "options": [
           "Kraftrad",
           "Anhänger",
@@ -318,7 +318,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für dieses Fahrzeug?",
         "text": "Anhänger",
         "options": [
           "fz_kraftrad",
@@ -393,8 +393,8 @@ CATEGORIES_DATA.push({
         "options": [
           "FmKW",
           "FeKW",
-          "FMW",
-          "FmK"
+          "FKW",
+          "FNKW"
         ],
         "correctIndex": 0
       }
@@ -406,7 +406,7 @@ CATEGORIES_DATA.push({
         "text": "Führungs- und Kommunikationskraftwagen",
         "options": [
           "FüKoKW",
-          "FüKommKW",
+          "FüKKW",
           "FüKomKW",
           "FKKW"
         ],
@@ -434,7 +434,7 @@ CATEGORIES_DATA.push({
         "text": "Gerätekraftwagen",
         "options": [
           "GeKW",
-          "GWK",
+          "GeKaWe",
           "GerKW",
           "GKW"
         ],
@@ -461,10 +461,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
         "text": "Lastkraftwagen mit Ladebordwand",
         "options": [
-          "LKW-Lbw",
-          "LKW LBW",
+          "Lbw",
+          "LKWLBW",
           "LKW Lbw",
-          "LKW-Lb"
+          "LBW"
         ],
         "correctIndex": 2
       }
@@ -475,12 +475,12 @@ CATEGORIES_DATA.push({
         "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
         "text": "Lastkraftwagen mit Ladekran",
         "options": [
-          "LKW-Lkr",
+          "Lkr",
+          "LKWLKR",
           "LKW Lkr",
-          "LKW LKR",
-          "LKW-Lk"
+          "LKWL"
         ],
-        "correctIndex": 1
+        "correctIndex": 2
       }
     },
     {
@@ -489,9 +489,9 @@ CATEGORIES_DATA.push({
         "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
         "text": "Lastkraftwagen Kipper",
         "options": [
-          "LKW K",
+          "K",
           "LKW-Kip",
-          "LKWK",
+          "KIP",
           "LKW-K"
         ],
         "correctIndex": 3
@@ -545,10 +545,10 @@ CATEGORIES_DATA.push({
         "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
         "text": "Mehrzweckgerätewagen",
         "options": [
-          "MZGW",
+          "MGW",
           "MzGW",
           "MzGerW",
-          "MGW"
+          "MG"
         ],
         "correctIndex": 1
       }
@@ -560,7 +560,7 @@ CATEGORIES_DATA.push({
         "text": "Mehrzweckarbeitsboot",
         "options": [
           "MzArbB",
-          "MZAB",
+          "MAB",
           "MzAB",
           "MzArb"
         ],
@@ -573,7 +573,7 @@ CATEGORIES_DATA.push({
         "prompt": "Welche Abkürzung verwendet das THW für dieses Fahrzeug?",
         "text": "Mehrzweckboot",
         "options": [
-          "MZB",
+          "MZBT",
           "MzBoot",
           "MzB",
           "MehrzB"
@@ -588,7 +588,7 @@ CATEGORIES_DATA.push({
         "text": "Mehrzweckkraftwagen",
         "options": [
           "MzKW",
-          "MZKW",
+          "MZW",
           "MzKraW",
           "MzK"
         ],

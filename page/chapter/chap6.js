@@ -8,7 +8,7 @@ CATEGORIES_DATA.push({
       "nr": "6-1",
       "sign": "grenze_gruppe",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Grenzzeichen?",
         "options": [
           "Grenze des Einsatzraumes des Zuges",
           "Grenze des Einsatzraumes der Gruppe",
@@ -18,7 +18,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Grenzzeichen steht für diese Bedeutung?",
         "text": "Grenze des Einsatzraumes der Gruppe",
         "options": [
           "grenze_zug",
@@ -33,7 +33,7 @@ CATEGORIES_DATA.push({
       "nr": "6-2",
       "sign": "grenze_zug",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Grenzzeichen?",
         "options": [
           "Grenze des Einsatzraumes der Gruppe",
           "Grenze des Einsatzraumes der Technischen Einsatzleitung",
@@ -43,7 +43,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Grenzzeichen steht für diese Bedeutung?",
         "text": "Grenze des Einsatzraumes des Zuges",
         "options": [
           "grenze_gruppe",
@@ -58,7 +58,7 @@ CATEGORIES_DATA.push({
       "nr": "6-3",
       "sign": "grenze_uea",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Grenzzeichen?",
         "options": [
           "Grenze der Untereinsatzabschnitte",
           "Grenze der Einsatzabschnitte",
@@ -72,7 +72,7 @@ CATEGORIES_DATA.push({
       "nr": "6-4",
       "sign": "grenze_ea",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Grenzzeichen?",
         "options": [
           "Grenze des Einsatzraumes der Gruppe",
           "Grenze des Einsatzraumes der Technischen Einsatzleitung",
@@ -86,7 +86,7 @@ CATEGORIES_DATA.push({
       "nr": "6-5",
       "sign": "grenze_tel",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet dieses Grenzzeichen?",
         "options": [
           "Grenze der Untereinsatzabschnitte",
           "Grenze des Einsatzraumes des Zuges",
@@ -140,52 +140,24 @@ CATEGORIES_DATA.push({
     },
     {
       "nr": "6-9",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Wie werden Planungen in der Lagekarte signalisiert?",
-        "options": [
-          "Durch farbige Unterlegung",
-          "Durch Schraffur",
-          "Durch durchgezogene Doppellinien",
-          "Durch unterbrochene Linien"
-        ],
-        "correctIndex": 3
-      }
-    },
-    {
-      "nr": "6-10",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Was genügt zur Planungsdarstellung, wenn das Zeichen bereits vorbereitet ist?",
-        "options": [
-          "Ein laut durchgesagter Vermerk",
-          "Ein unterbrochener Rahmen",
-          "Ein blinkendes Zeichen",
-          "Eine separate Legende"
-        ],
-        "correctIndex": 1
-      }
-    },
-    {
-      "nr": "6-11",
       "sign": "bsp_verpflegungsausgabe_geplant",
       "example": true,
       "text": "Beispiel einer geplanten Stelle Verpflegungsausgabe"
     },
     {
-      "nr": "6-12",
+      "nr": "6-10",
       "sign": "bsp_einsatznachsorgeteam_thw_geplant",
       "example": true,
       "text": "Beispiel eines geplanten Einsatznachsorgeteam des THW"
     },
     {
-      "nr": "6-13",
+      "nr": "6-11",
       "sign": "bsp_grenze_einsatzabschnitt_geplant",
       "example": true,
       "text": "Beispiel einer geplanten Einsatzabschnittsgrenze"
     },
     {
-      "nr": "6-14",
+      "nr": "6-12",
       "sign": "bsp_bereitstellungsraum_fuehrungsstelle_geplant",
       "example": true,
       "text": "Beispiel eines geplanten Bereitstellungsraum mit Führungsstelle des THW"
