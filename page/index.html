@@ -47,6 +47,13 @@
       <div id="question-display" class="question-display"></div>
       <div id="example-text" class="example-text hidden"></div>
       <div id="answer-options" class="answer-options"></div>
+      <!-- Ladeanzeige: solange die Zeichen vorgeladen werden, steht sie
+           anstelle von Frage und Optionen im Fragenbereich -->
+      <div id="quiz-loading" class="quiz-loading hidden" aria-live="polite">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <p>Zeichen werden geladen … <span id="loading-count"></span></p>
+        <div class="progress-bar"><div id="loading-fill" class="progress-fill"></div></div>
+      </div>
     </div>
 
     <div id="feedback" class="feedback hidden"></div>
@@ -75,15 +82,6 @@
       <button id="btn-home" class="btn btn-secondary">Zurück zur Übersicht</button>
     </div>
   </section>
-
-  <!-- Ladeanzeige: solange die Zeichenbilder vorgeladen werden -->
-  <div id="preload-overlay" class="preload-overlay hidden" aria-live="polite">
-    <div class="preload-card">
-      <div class="preload-spinner" aria-hidden="true"></div>
-      <p id="preload-text">Zeichen werden geladen …</p>
-      <div class="progress-bar"><div id="preload-fill" class="progress-fill"></div></div>
-    </div>
-  </div>
 
   <footer>
     <p>Quelle: THW-Leitung, Referat EA 3 – Handbuch Taktische Zeichen Grundlagen, Version 1.5 (November 2021)</p>
