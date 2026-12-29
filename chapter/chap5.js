@@ -8,7 +8,7 @@ CATEGORIES_DATA.push({
       "nr": "5-2",
       "sign": "g_vermutete_gefahr",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
           "Gefahr",
           "Akute Gefahr",
@@ -18,7 +18,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für diese Gefahr?",
         "text": "Vermutete Gefahr",
         "options": [
           "g_gefahr",
@@ -33,7 +33,7 @@ CATEGORIES_DATA.push({
       "nr": "5-3",
       "sign": "g_akute_gefahr",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
           "Akute Gefahr",
           "Vermutete Gefahr",
@@ -43,7 +43,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für diese Gefahr?",
         "text": "Akute Gefahr",
         "options": [
           "g_akute_gefahr",
@@ -68,7 +68,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für diese Gefahr?",
         "text": "Radioaktivität",
         "options": [
           "g_explosion",
@@ -121,7 +121,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für diese Gefahr?",
         "text": "Öl",
         "options": [
           "g_oel",
@@ -192,7 +192,7 @@ CATEGORIES_DATA.push({
       "nr": "5-12",
       "sign": "g_entstehungsbrand",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
           "Vollbrand",
           "Fortentwickelter Brand",
@@ -206,7 +206,7 @@ CATEGORIES_DATA.push({
       "nr": "5-13",
       "sign": "g_fortentwickelt",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
           "Explosion",
           "Vollbrand",
@@ -220,7 +220,7 @@ CATEGORIES_DATA.push({
       "nr": "5-14",
       "sign": "g_flaechenbrand",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "options": [
           "Entstehungsbrand",
           "Vollbrand",
@@ -230,7 +230,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Zeichen steht für diese Gefahr?",
         "text": "Flächenbrand",
         "options": [
           "g_entstehungsbrand",
@@ -245,7 +245,7 @@ CATEGORIES_DATA.push({
       "nr": "5-15",
       "sign": "g_ueberschwemmt",
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welches Gefahrzeichen ist hier dargestellt?",
         "text": "Überschwemmtes Gebiet",
         "options": [
           "g_wasser",

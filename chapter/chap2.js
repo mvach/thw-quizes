@@ -1,11 +1,4 @@
-// Kategorie: 2. Informationsanordnung (S. 14–47)
-// Reine Textfragen: Die beiden Modi sind hier "Position -> Information" und
-// "Information -> Position" (modes). Fragen 2-1 bis 2-5 haben dafuer einen
-// reverse-Block (Information zeigen, Positionen als Optionen); 2-6 ist eine
-// allgemeine Theoriefrage ohne Rückrichtung.
-// Enthält zusätzlich die bisherigen Kapitel 2.1 (Informationen außerhalb
-// des Zeichens) und 2.2 (Informationen innerhalb des Zeichens), fortlaufend
-// nummeriert ab 2-7.
+// Kategorie: 2 Informationsanordnung
 CATEGORIES_DATA.push({
   "id": "chap2",
   "nr": "2",
@@ -140,6 +133,20 @@ CATEGORIES_DATA.push({
       "nr": "2-6",
       "forward": {
         "prompt": "Was ist hier richtig?",
+        "text": "Wo werden Herkunft und Name am taktischen Zeichen notiert?",
+        "options": [
+          "Neben dem Zeichen links",
+          "Unter dem Taktischen Zeichen",
+          "Innerhalb rechts im Zeichen",
+          "Über dem Taktischen Zeichen"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "2-7",
+      "forward": {
+        "prompt": "Was ist hier richtig?",
         "text": "Wozu dient die Abkürzung innerhalb des Zeichens zusätzlich zur Farbe?",
         "options": [
           "Die Stärke wird lesbarer",
@@ -151,10 +158,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-7",
+      "nr": "2-8",
       "sign": "groesse_trupp",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet diese Größenordnung?",
         "options": [
           "Zug",
           "Trupp",
@@ -164,7 +171,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Was entspricht dieser Größenordnung?",
         "text": "Trupp",
         "options": [
           "groesse_vbd1",
@@ -176,10 +183,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-8",
+      "nr": "2-9",
       "sign": "groesse_staffel",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet diese Größenordnung?",
         "options": [
           "Zug",
           "Trupp",
@@ -189,7 +196,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Was entspricht dieser Größenordnung?",
         "text": "Staffel",
         "options": [
           "groesse_vbd2",
@@ -201,10 +208,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-9",
+      "nr": "2-10",
       "sign": "groesse_gruppe",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet diese Größenordnung?",
         "options": [
           "Gruppe",
           "Zug",
@@ -214,7 +221,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Was entspricht dieser Größenordnung?",
         "text": "Gruppe",
         "options": [
           "groesse_gruppe",
@@ -226,10 +233,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-10",
+      "nr": "2-11",
       "sign": "groesse_zug",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet diese Größenordnung?",
         "options": [
           "Zug",
           "Trupp",
@@ -239,7 +246,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Was entspricht dieser Größenordnung?",
         "text": "Zug",
         "options": [
           "groesse_zug",
@@ -251,10 +258,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-11",
+      "nr": "2-12",
       "sign": "groesse_vbd1",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet diese Größenordnung?",
         "options": [
           "Gruppe",
           "Verband Stufe I",
@@ -264,7 +271,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Was entspricht dieser Größenordnung?",
         "text": "Verband Stufe I",
         "options": [
           "groesse_gruppe",
@@ -276,10 +283,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-12",
+      "nr": "2-13",
       "sign": "groesse_vbd2",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet diese Größenordnung?",
         "options": [
           "Verband Stufe II",
           "Zug",
@@ -289,7 +296,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Was entspricht dieser Größenordnung?",
         "text": "Verband Stufe II",
         "options": [
           "groesse_vbd2",
@@ -301,10 +308,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-13",
+      "nr": "2-14",
       "sign": "groesse_vbd3",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet diese Größenordnung?",
         "options": [
           "Bezirk",
           "Verband Stufe III",
@@ -314,7 +321,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 1
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Was entspricht dieser Größenordnung?",
         "text": "Verband Stufe III",
         "options": [
           "groesse_zug",
@@ -326,7 +333,157 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-14",
+      "nr": "2-15",
+      "sign": "vs_gemeinde",
+      "forward": {
+        "prompt": "Was bedeutet diese Verwaltungsstufe?",
+        "options": [
+          "Bezirk",
+          "Gemeinde/kreisangehörige Stadt",
+          "Bundesland/Freistaat",
+          "(Land-)Kreis/kreisfreie Stadt"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Was entspricht dieser Verwaltungsstufe?",
+        "text": "Gemeinde/kreisangehörige Stadt",
+        "options": [
+          "vs_bezirk",
+          "vs_gemeinde",
+          "vs_bundesland",
+          "vs_kreis"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "2-16",
+      "sign": "vs_kreis",
+      "forward": {
+        "prompt": "Was bedeutet diese Verwaltungsstufe?",
+        "options": [
+          "Europäische Union",
+          "Gemeinde/kreisangehörige Stadt",
+          "(Land-)Kreis/kreisfreie Stadt",
+          "Bezirk"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Was entspricht dieser Verwaltungsstufe?",
+        "text": "(Land-)Kreis/kreisfreie Stadt",
+        "options": [
+          "vs_eu",
+          "vs_gemeinde",
+          "vs_kreis",
+          "vs_bezirk"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "2-17",
+      "sign": "vs_bezirk",
+      "forward": {
+        "prompt": "Was bedeutet diese Verwaltungsstufe?",
+        "options": [
+          "Bundesrepublik Deutschland",
+          "Bezirk",
+          "(Land-)Kreis/kreisfreie Stadt",
+          "Bundesland/Freistaat"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Was entspricht dieser Verwaltungsstufe?",
+        "text": "Bezirk",
+        "options": [
+          "vs_brd",
+          "vs_bezirk",
+          "vs_kreis",
+          "vs_bundesland"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "2-18",
+      "sign": "vs_bundesland",
+      "forward": {
+        "prompt": "Was bedeutet diese Verwaltungsstufe?",
+        "options": [
+          "Bundesland/Freistaat",
+          "Bezirk",
+          "Europäische Union",
+          "Bundesrepublik Deutschland"
+        ],
+        "correctIndex": 0
+      },
+      "reverse": {
+        "prompt": "Was entspricht dieser Verwaltungsstufe?",
+        "text": "Bundesland/Freistaat",
+        "options": [
+          "vs_bundesland",
+          "vs_bezirk",
+          "vs_eu",
+          "vs_brd"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "nr": "2-19",
+      "sign": "vs_brd",
+      "forward": {
+        "prompt": "Was bedeutet diese Verwaltungsstufe?",
+        "options": [
+          "Europäische Union",
+          "Bundesland/Freistaat",
+          "Bundesrepublik Deutschland",
+          "Bezirk"
+        ],
+        "correctIndex": 2
+      },
+      "reverse": {
+        "prompt": "Was entspricht dieser Verwaltungsstufe?",
+        "text": "Bundesrepublik Deutschland",
+        "options": [
+          "vs_eu",
+          "vs_bundesland",
+          "vs_brd",
+          "vs_bezirk"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "nr": "2-20",
+      "sign": "vs_eu",
+      "forward": {
+        "prompt": "Was bedeutet diese Verwaltungsstufe?",
+        "options": [
+          "Bundesrepublik Deutschland",
+          "Europäische Union",
+          "Bundesland/Freistaat",
+          "Bezirk"
+        ],
+        "correctIndex": 1
+      },
+      "reverse": {
+        "prompt": "Was entspricht dieser Verwaltungsstufe?",
+        "text": "Europäische Union",
+        "options": [
+          "vs_brd",
+          "vs_eu",
+          "vs_bundesland",
+          "vs_bezirk"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "nr": "2-21",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Was ist der Trupp?",
@@ -351,7 +508,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-15",
+      "nr": "2-22",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Was ist der Zug",
@@ -376,7 +533,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-16",
+      "nr": "2-23",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Wie viele Verbandsstufen gibt es?",
@@ -390,10 +547,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-17",
+      "nr": "2-24",
       "forward": {
         "prompt": "Was ist hier richtig?",
-        "text": "In wie vielen Teile wird die Stärke einer Einheit/Teileinheit angegeben?",
+        "text": "In wie vielen Teilen wird die Stärke einer Einheit/Teileinheit angegeben?",
         "options": [
           "Fünf Teile",
           "Zwei Teile (Führung und Mannschaft)",
@@ -415,7 +572,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-18",
+      "nr": "2-25",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Was gibt die letzte Zahl der Stärkeangabe an?",
@@ -434,13 +591,13 @@ CATEGORIES_DATA.push({
           "Die erste Zahl der Stärkeangabe",
           "Die zweite Zahl der Stärkeangabe",
           "Die dritte Zahl der Stärkeangabe",
-          "Die letzte Zahl der Stärkeangabe"
+          "Die vierte Zahl der Stärkeangabe"
         ],
         "correctIndex": 3
       }
     },
     {
-      "nr": "2-19",
+      "nr": "2-26",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Wie wird in der Stärkeangabe die Null behandelt?",
@@ -454,21 +611,21 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-20",
+      "nr": "2-27",
       "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Wer zählt zu den Einheitsführer/innen (1. Zahl der Stärke)?",
+        "prompt": "Was ist bei der Stärkeangabe richtig?",
+        "text": "Wer zählt zu den Einheitsführern (1. Zahl der Stärke)?",
         "options": [
-          "Alle Helfer/in der Einheit",
-          "Gruppenführer/innen und Truppführer/innen",
-          "Verbandsführer/innen, Zugführer/innen, Sachgebietsleiter/innen, Ärzte/Ärztinnen",
+          "Alle Helfer der Einheit",
+          "Gruppenführer und Truppführer",
+          "Verbandsführer, Zugführer, Sachgebietsleiter, Ärzte",
           "Nur Ortsbeauftragte"
         ],
         "correctIndex": 2
       },
       "reverse": {
         "prompt": "Wo nennt die Stärkeangabe folgende Personen?",
-        "text": "Verbandsführer/innen, Zugführer/innen, Sachgebietsleiter/innen, Ärzte/Ärztinnen",
+        "text": "Verbandsführer, Zugführer, Sachgebietsleiter, Ärzte",
         "options": [
           "1. Zahl der Stärkeangabe",
           "2. Zahl der Stärkeangabe",
@@ -479,21 +636,21 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-21",
+      "nr": "2-28",
       "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Wer zählt zu den Unterführer/innen (2. Zahl der Stärke)?",
+        "prompt": "Was ist bei der Stärkeangabe richtig?",
+        "text": "Wer zählt zu den Unterführern (2. Zahl der Stärke)?",
         "options": [
-          "Alle Helfer/in ohne Führungsfunktion",
-          "Sachgebietsleiter/in und Ärzte/Ärztinnen",
-          "Zugtruppführer/in, Gruppenführer/in, Staffelführer/in, Truppführer/in",
-          "Verbandsführer/in"
+          "Alle Helfer ohne Führungsfunktion",
+          "Sachgebietsleiter und Ärzte",
+          "Zugtruppführer, Gruppenführer, Staffelführer, Truppführer",
+          "Verbandsführer"
         ],
         "correctIndex": 2
       },
       "reverse": {
         "prompt": "Wo nennt die Stärkeangabe folgende Personen?",
-        "text": "Zugtruppführer/in, Gruppenführer/in, Staffelführer/in, Truppführer/in",
+        "text": "Zugtruppführer, Gruppenführer, Staffelführer, Truppführer",
         "options": [
           "1. Zahl der Stärkeangabe",
           "2. Zahl der Stärkeangabe",
@@ -504,21 +661,21 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-22",
+      "nr": "2-29",
       "forward": {
-        "prompt": "Was ist hier richtig?",
+        "prompt": "Was ist bei der Stärkeangabe richtig?",
         "text": "Wer zählt zur Mannschaft (3. Zahl der Stärke)?",
         "options": [
-          "Nur Sachgebietsleiter/in",
-          "Ärzte/Ärztinnen und Sanitäter/in",
-          "Nur Zugführer/in",
-          "Helfer/in, Truppführer/in unselbstständiger FW-Trupps, Truppmänner"
+          "Nur Sachgebietsleiter",
+          "Ärzte und Sanitäter",
+          "Nur Zugführer",
+          "Helfer, Truppführer unselbstständiger FW-Trupps, Truppmänner"
         ],
         "correctIndex": 3
       },
       "reverse": {
         "prompt": "Wo nennt die Stärkeangabe folgende Personen?",
-        "text": "Helfer/in, Truppführer/in unselbstständiger FW-Trupps, Truppmänner",
+        "text": "Helfer, Truppführer unselbstständiger FW-Trupps, Truppmänner",
         "options": [
           "1. Zahl der Stärkeangabe",
           "2. Zahl der Stärkeangabe",
@@ -529,7 +686,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-23",
+      "nr": "2-30",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Welche Größenordnungen gibt es?",
@@ -554,7 +711,7 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-24",
+      "nr": "2-31",
       "forward": {
         "prompt": "Was ist hier richtig?",
         "text": "Welche Verwaltungsstufen gibt es?",
@@ -579,10 +736,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-25",
+      "nr": "2-32",
       "sign": "richtung",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet diese Richtungsangabe?",
         "options": [
           "Richtung / gerichtete Bewegung / Verbindung",
           "Endpunkt einer Bewegung",
@@ -592,7 +749,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welche Richtungsangabe steht für diese Bedeutung?",
         "text": "Richtung / gerichtete Bewegung / Verbindung",
         "options": [
           "richtung",
@@ -604,10 +761,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-26",
+      "nr": "2-33",
       "sign": "ausgangspunkt",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet diese Richtungsangabe?",
         "options": [
           "Sammeln",
           "Endpunkt einer Bewegung",
@@ -617,7 +774,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 2
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welche Richtungsangabe steht für diese Bedeutung?",
         "text": "Ausgangspunkt einer Bewegung",
         "options": [
           "sammeln",
@@ -629,10 +786,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-27",
+      "nr": "2-34",
       "sign": "endpunkt",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet diese Richtungsangabe?",
         "options": [
           "Richtung / gerichtete Bewegung / Verbindung",
           "Sammeln",
@@ -642,7 +799,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 3
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welche Richtungsangabe steht für diese Bedeutung?",
         "text": "Endpunkt einer Bewegung",
         "options": [
           "richtung",
@@ -654,10 +811,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-28",
+      "nr": "2-35",
       "sign": "zwei_richtungen",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet diese Richtungsangabe?",
         "options": [
           "Bewegung in zwei Richtungen",
           "Sammeln",
@@ -668,10 +825,10 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-29",
+      "nr": "2-36",
       "sign": "sammeln",
       "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
+        "prompt": "Was bedeutet diese Richtungsangabe?",
         "options": [
           "Sammeln",
           "Richtung / gerichtete Bewegung / Verbindung",
@@ -681,7 +838,7 @@ CATEGORIES_DATA.push({
         "correctIndex": 0
       },
       "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
+        "prompt": "Welche Richtungsangabe steht für diese Bedeutung?",
         "text": "Sammeln",
         "options": [
           "sammeln",
@@ -693,170 +850,6 @@ CATEGORIES_DATA.push({
       }
     },
     {
-      "nr": "2-30",
-      "forward": {
-        "prompt": "Was ist hier richtig?",
-        "text": "Wo werden Herkunft und Name am taktischen Zeichen notiert?",
-        "options": [
-          "Neben dem Zeichen links",
-          "Unter dem Taktischen Zeichen",
-          "Innerhalb rechts im Zeichen",
-          "Über dem Taktischen Zeichen"
-        ],
-        "correctIndex": 1
-      }
-    },
-    {
-      "nr": "2-31",
-      "sign": "vs_gemeinde",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Bezirk",
-          "Gemeinde/kreisangehörige Stadt",
-          "Bundesland/Freistaat",
-          "(Land-)Kreis/kreisfreie Stadt"
-        ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Gemeinde/kreisangehörige Stadt",
-        "options": [
-          "vs_bezirk",
-          "vs_gemeinde",
-          "vs_bundesland",
-          "vs_kreis"
-        ],
-        "correctIndex": 1
-      }
-    },
-    {
-      "nr": "2-32",
-      "sign": "vs_kreis",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Europäische Union",
-          "Gemeinde/kreisangehörige Stadt",
-          "(Land-)Kreis/kreisfreie Stadt",
-          "Bezirk"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "(Land-)Kreis/kreisfreie Stadt",
-        "options": [
-          "vs_eu",
-          "vs_gemeinde",
-          "vs_kreis",
-          "vs_bezirk"
-        ],
-        "correctIndex": 2
-      }
-    },
-    {
-      "nr": "2-33",
-      "sign": "vs_bezirk",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Bundesrepublik Deutschland",
-          "Bezirk",
-          "(Land-)Kreis/kreisfreie Stadt",
-          "Bundesland/Freistaat"
-        ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Bezirk",
-        "options": [
-          "vs_brd",
-          "vs_bezirk",
-          "vs_kreis",
-          "vs_bundesland"
-        ],
-        "correctIndex": 1
-      }
-    },
-    {
-      "nr": "2-34",
-      "sign": "vs_bundesland",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Bundesland/Freistaat",
-          "Bezirk",
-          "Europäische Union",
-          "Bundesrepublik Deutschland"
-        ],
-        "correctIndex": 0
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Bundesland/Freistaat",
-        "options": [
-          "vs_bundesland",
-          "vs_bezirk",
-          "vs_eu",
-          "vs_brd"
-        ],
-        "correctIndex": 0
-      }
-    },
-    {
-      "nr": "2-35",
-      "sign": "vs_brd",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Europäische Union",
-          "Bundesland/Freistaat",
-          "Bundesrepublik Deutschland",
-          "Bezirk"
-        ],
-        "correctIndex": 2
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Bundesrepublik Deutschland",
-        "options": [
-          "vs_eu",
-          "vs_bundesland",
-          "vs_brd",
-          "vs_bezirk"
-        ],
-        "correctIndex": 2
-      }
-    },
-    {
-      "nr": "2-36",
-      "sign": "vs_eu",
-      "forward": {
-        "prompt": "Was bedeutet dieses Zeichen?",
-        "options": [
-          "Bundesrepublik Deutschland",
-          "Europäische Union",
-          "Bundesland/Freistaat",
-          "Bezirk"
-        ],
-        "correctIndex": 1
-      },
-      "reverse": {
-        "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Europäische Union",
-        "options": [
-          "vs_brd",
-          "vs_eu",
-          "vs_bundesland",
-          "vs_bezirk"
-        ],
-        "correctIndex": 1
-      }
-    },
-    {
       "nr": "2-37",
       "sign": "bsp_trupp",
       "forward": {
@@ -865,7 +858,7 @@ CATEGORIES_DATA.push({
           "Zug",
           "Trupp",
           "Zugtrupp",
-          "Truppführer/in"
+          "Truppführer"
         ],
         "correctIndex": 1
       },
@@ -890,7 +883,7 @@ CATEGORIES_DATA.push({
           "Zug",
           "Trupp",
           "Zugtrupp",
-          "Truppführer/in"
+          "Truppführer"
         ],
         "correctIndex": 0
       },
@@ -915,7 +908,7 @@ CATEGORIES_DATA.push({
           "Zug",
           "Trupp",
           "Zugtrupp",
-          "Truppführer/in"
+          "Truppführer"
         ],
         "correctIndex": 2
       },
@@ -935,12 +928,12 @@ CATEGORIES_DATA.push({
       "nr": "2-40",
       "sign": "bsp_truppfuehrer",
       "forward": {
-        "prompt": "Welche Kraft ist hier dargestellt?",
+        "prompt": "Was ist hier dargestellt?",
         "options": [
-          "Verbandsführer/in Stufe I",
-          "Truppführer/in",
+          "Verbandsführer Stufe I",
+          "Truppführer",
           "Führungskraft des Kreises/der kreisfreien Stadt",
-          "Gruppenführer/in"
+          "Gruppenführer"
         ],
         "correctIndex": 1
       }
@@ -949,12 +942,12 @@ CATEGORIES_DATA.push({
       "nr": "2-41",
       "sign": "bsp_verbandsfuehrer1",
       "forward": {
-        "prompt": "Welche Kraft ist hier dargestellt?",
+        "prompt": "Was ist hier dargestellt?",
         "options": [
-          "Verbandsführer/in Stufe I",
-          "Truppführer/in",
+          "Verbandsführer Stufe I",
+          "Truppführer",
           "Führungskraft des Kreises/der kreisfreien Stadt",
-          "Gruppenführer/in"
+          "Gruppenführer"
         ],
         "correctIndex": 0
       }
@@ -963,12 +956,12 @@ CATEGORIES_DATA.push({
       "nr": "2-42",
       "sign": "bsp_fuehrungskraft_kreis",
       "forward": {
-        "prompt": "Welche Kraft ist hier dargestellt?",
+        "prompt": "Was ist hier dargestellt?",
         "options": [
-          "Verbandsführer/in Stufe I",
-          "Truppführer/in",
+          "Verbandsführer Stufe I",
+          "Truppführer",
           "Führungskraft des Kreises/der kreisfreien Stadt",
-          "Gruppenführer/in"
+          "Gruppenführer"
         ],
         "correctIndex": 2
       }
@@ -1054,7 +1047,7 @@ CATEGORIES_DATA.push({
           "Tier - Hund",
           "Stelle namens Hund"
         ],
-        "correctIndex": 2
+        "correctIndex": 3
       }
     },
     {
@@ -1063,9 +1056,9 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Truppführer/in namens MAIER",
+          "Truppführer namens MAIER",
           "Trupp namens MAIER",
-          "Gruppenführer/in namens MAIER",
+          "Gruppenführer namens MAIER",
           "Stelle namens MAIER"
         ],
         "correctIndex": 0
@@ -1105,10 +1098,10 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Gefahr breitet sich zum VETERINÄR aus",
-          "Tier wird zum VETERINÄR gebracht",
-          "Fahrzeug wird zum VETERINÄR gebracht",
-          "Tier bewegt sich vom VETERINÄR weg"
+          "Gefahr breitet sich zum Veterinär aus",
+          "Tier wird zum Veterinär gebracht",
+          "Fahrzeug wird zum Veterinär gebracht",
+          "Tier bewegt sich vom Veterinär weg"
         ],
         "correctIndex": 1
       }
@@ -1536,7 +1529,7 @@ CATEGORIES_DATA.push({
       "forward": {
         "prompt": "Was bedeutet dieses Zeichen?",
         "options": [
-          "Beseitigung von Umweltschäden auf dem Wasser, z. B. Ölschadenbekämpfung",
+          "Beseitigung von Umweltschäden auf dem Wasser",
           "Einsatz von Wasserfahrzeugen",
           "Pumpen, Lenzen, Beseitigen von Wasserschäden",
           "Abwehr von Wassergefahren, Deichverteidigung"
@@ -1545,7 +1538,7 @@ CATEGORIES_DATA.push({
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Beseitigung von Umweltschäden auf dem Wasser, z. B. Ölschadenbekämpfung",
+        "text": "Beseitigung von Umweltschäden auf dem Wasser",
         "options": [
           "fa_wasserfahrzeuge",
           "fa_pumpen_lenzen",
@@ -1638,7 +1631,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Einsatz von Wasserfahrzeugen",
           "Einsatz von Luftfahrzeugen",
-          "Wasserrettung (einschließlich Tauchen)",
+          "Wasserrettung",
           "Transport"
         ],
         "correctIndex": 0
@@ -1714,13 +1707,13 @@ CATEGORIES_DATA.push({
           "Dekontamination",
           "Entschärfung, Kampfmittelbeseitigung",
           "Beseitigung von Umweltschäden auf dem Wasser, z. B. Ölschadenbekämpfung",
-          "Gefahrenabwehr bei gefährlichen Stoffen und Gütern/CBRN-Schutz"
+          "Gefahrenabwehr bei gefährlichen Stoffen und Gütern"
         ],
         "correctIndex": 3
       },
       "reverse": {
         "prompt": "Welches Zeichen steht für diese Bedeutung?",
-        "text": "Gefahrenabwehr bei gefährlichen Stoffen und Gütern/CBRN-Schutz",
+        "text": "Gefahrenabwehr bei gefährlichen Stoffen und Gütern",
         "options": [
           "fa_dekontamination",
           "fa_cbrn_schutz",
@@ -2238,7 +2231,7 @@ CATEGORIES_DATA.push({
         "options": [
           "Versorgung mit Betriebsstoffen und Verbrauchsgütern",
           "Verpflegung",
-          "Wasserversorgung und Förderung",
+          "Sandsackbefüllung",
           "Unterbringung"
         ],
         "correctIndex": 0
@@ -2248,7 +2241,7 @@ CATEGORIES_DATA.push({
         "text": "Versorgung mit Betriebsstoffen und Verbrauchsgütern",
         "options": [
           "fa_verpflegung",
-          "fa_wasserversorgung",
+          "fa_sandsackbefuellung",
           "fa_versorgung_betriebsstoffe",
           "fa_unterbringung"
         ],
@@ -3109,7 +3102,7 @@ CATEGORIES_DATA.push({
       "nr": "2-134",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Ausbildungsbeauftragte/r",
+        "text": "Ausbildungsbeauftragter",
         "options": [
           "AB",
           "BA",
@@ -3122,10 +3115,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "AB",
         "options": [
-          "Bereichsausbilder/in",
-          "Atemschutzgeräteträger/in",
-          "Ausbildungsbeauftragte/r",
-          "Beauftragte/r für Öffentlichkeitsarbeit"
+          "Bereichsausbilder",
+          "Atemschutzgeräteträger",
+          "Ausbildungsbeauftragter",
+          "Beauftragter für Öffentlichkeitsarbeit"
         ],
         "correctIndex": 2
       }
@@ -3134,7 +3127,7 @@ CATEGORIES_DATA.push({
       "nr": "2-135",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Atemschutzgeräteträger/in",
+        "text": "Atemschutzgeräteträger",
         "options": [
           "AB",
           "AGT",
@@ -3147,10 +3140,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "AGT",
         "options": [
-          "Ausbildungsbeauftragte/r",
-          "Beauftragte/r für Öffentlichkeitsarbeit",
-          "Sanitätshelfer/in",
-          "Atemschutzgeräteträger/in"
+          "Ausbildungsbeauftragter",
+          "Beauftragter für Öffentlichkeitsarbeit",
+          "Sanitätshelfer",
+          "Atemschutzgeräteträger"
         ],
         "correctIndex": 3
       }
@@ -3159,7 +3152,7 @@ CATEGORIES_DATA.push({
       "nr": "2-136",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Bediener/in",
+        "text": "Bediener",
         "options": [
           "Ko",
           "Masch",
@@ -3172,10 +3165,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "Bed",
         "options": [
-          "Bediener/in",
-          "Koch/Köchin",
-          "Maschinist/in",
-          "Sprechfunker/in"
+          "Bediener",
+          "Koch",
+          "Maschinist",
+          "Sprechfunker"
         ],
         "correctIndex": 0
       }
@@ -3184,7 +3177,7 @@ CATEGORIES_DATA.push({
       "nr": "2-137",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Beauftragte/r für Öffentlichkeitsarbeit",
+        "text": "Beauftragter für Öffentlichkeitsarbeit",
         "options": [
           "AB",
           "OJB",
@@ -3197,10 +3190,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "BÖ",
         "options": [
-          "Ausbildungsbeauftragte/r",
-          "Beauftragte/r für Öffentlichkeitsarbeit",
-          "Ortsjugendbeauftragte/r",
-          "Verwaltungsbeauftragte/r"
+          "Ausbildungsbeauftragter",
+          "Beauftragter für Öffentlichkeitsarbeit",
+          "Ortsjugendbeauftragter",
+          "Verwaltungsbeauftragter"
         ],
         "correctIndex": 1
       }
@@ -3222,10 +3215,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "BP",
         "options": [
-          "Bereichsausbilder/in",
-          "Ausbildungsbeauftragte/r",
+          "Bereichsausbilder",
+          "Ausbildungsbeauftragter",
           "Befähigte Person",
-          "Bediener/in"
+          "Bediener"
         ],
         "correctIndex": 2
       }
@@ -3234,7 +3227,7 @@ CATEGORIES_DATA.push({
       "nr": "2-139",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Bereichsausbilder/in",
+        "text": "Bereichsausbilder",
         "options": [
           "AB",
           "BA",
@@ -3247,10 +3240,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "BA",
         "options": [
-          "Ausbildungsbeauftragte/r",
-          "Ortsjugendbeauftragte/r",
+          "Ausbildungsbeauftragter",
+          "Ortsjugendbeauftragter",
           "Befähigte Person",
-          "Bereichsausbilder/in"
+          "Bereichsausbilder"
         ],
         "correctIndex": 3
       }
@@ -3259,7 +3252,7 @@ CATEGORIES_DATA.push({
       "nr": "2-140",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Bootsführer/in",
+        "text": "Bootsführer",
         "options": [
           "FmFü",
           "LkrFü",
@@ -3272,10 +3265,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "BoFü",
         "options": [
-          "Bootsführer/in",
-          "Fernmeldeführer/in",
-          "Ladekranführer/in",
-          "Sprechfunker/in"
+          "Bootsführer",
+          "Fernmeldeführer",
+          "Ladekranführer",
+          "Sprechfunker"
         ],
         "correctIndex": 0
       }
@@ -3284,7 +3277,7 @@ CATEGORIES_DATA.push({
       "nr": "2-141",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Fachberater/in",
+        "text": "Fachberater",
         "options": [
           "TeBe",
           "VerP",
@@ -3297,10 +3290,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "FaBe",
         "options": [
-          "Technische/r Berater/in",
-          "Fachberater/in",
+          "Technischer Berater",
+          "Fachberater",
           "Verbindungsperson",
-          "Sprengberechtigte/r"
+          "Sprengberechtigter"
         ],
         "correctIndex": 1
       }
@@ -3309,7 +3302,7 @@ CATEGORIES_DATA.push({
       "nr": "2-142",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Führungsgehilfe/gehilfin",
+        "text": "Führungsgehilfe",
         "options": [
           "FüGeh",
           "FmFü",
@@ -3322,10 +3315,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "FüGeh",
         "options": [
-          "Fernmeldeführer/in",
-          "Logistikführer/in",
-          "Führungsgehilfe/gehilfin",
-          "Nachweisführer/in"
+          "Fernmeldeführer",
+          "Logistikführer",
+          "Führungsgehilfe",
+          "Nachweisführer"
         ],
         "correctIndex": 2
       }
@@ -3334,7 +3327,7 @@ CATEGORIES_DATA.push({
       "nr": "2-143",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Fernmeldeführer/in",
+        "text": "Fernmeldeführer",
         "options": [
           "FüGeh",
           "FmFü",
@@ -3347,10 +3340,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "FmFü",
         "options": [
-          "Führungsgehilfe/gehilfin",
-          "Sprechfunker/in",
-          "Leiter/in des Fernmeldebetriebs",
-          "Fernmeldeführer/in"
+          "Führungsgehilfe",
+          "Sprechfunker",
+          "Leiter des Fernmeldebetriebs",
+          "Fernmeldeführer"
         ],
         "correctIndex": 3
       }
@@ -3359,7 +3352,7 @@ CATEGORIES_DATA.push({
       "nr": "2-144",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Koch/Köchin",
+        "text": "Koch",
         "options": [
           "Bed",
           "Masch",
@@ -3372,10 +3365,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "Ko",
         "options": [
-          "Koch/Köchin",
-          "Bediener/in",
-          "Maschinist/in",
-          "Sanitätshelfer/in"
+          "Koch",
+          "Bediener",
+          "Maschinist",
+          "Sanitätshelfer"
         ],
         "correctIndex": 0
       }
@@ -3384,7 +3377,7 @@ CATEGORIES_DATA.push({
       "nr": "2-145",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Ladekranführer/in",
+        "text": "Ladekranführer",
         "options": [
           "BoFü",
           "Masch",
@@ -3397,10 +3390,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "LkrFü",
         "options": [
-          "Bootsführer/in",
-          "Ladekranführer/in",
-          "Maschinist/in",
-          "Leiter/in des Fernmeldebetriebs"
+          "Bootsführer",
+          "Ladekranführer",
+          "Maschinist",
+          "Leiter des Fernmeldebetriebs"
         ],
         "correctIndex": 1
       }
@@ -3409,7 +3402,7 @@ CATEGORIES_DATA.push({
       "nr": "2-146",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Leiter/in des Fernmeldebetriebs",
+        "text": "Leiter des Fernmeldebetriebs",
         "options": [
           "LdF",
           "FmFü",
@@ -3422,10 +3415,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "LdF",
         "options": [
-          "Fernmeldeführer/in",
-          "Leiter/in",
-          "Leiter/in des Fernmeldebetriebs",
-          "Sprechfunker/in"
+          "Fernmeldeführer",
+          "Leiter",
+          "Leiter des Fernmeldebetriebs",
+          "Sprechfunker"
         ],
         "correctIndex": 2
       }
@@ -3434,7 +3427,7 @@ CATEGORIES_DATA.push({
       "nr": "2-147",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Leiter/in",
+        "text": "Leiter",
         "options": [
           "LdF",
           "Ltr",
@@ -3447,10 +3440,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "Ltr",
         "options": [
-          "Leiter/in des Fernmeldebetriebs",
-          "Sachgebietsleiter/in",
-          "Logistikführer/in",
-          "Leiter/in"
+          "Leiter des Fernmeldebetriebs",
+          "Sachgebietsleiter",
+          "Logistikführer",
+          "Leiter"
         ],
         "correctIndex": 3
       }
@@ -3459,7 +3452,7 @@ CATEGORIES_DATA.push({
       "nr": "2-148",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Logistikführer/in",
+        "text": "Logistikführer",
         "options": [
           "LkrFü",
           "FmFü",
@@ -3472,10 +3465,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "LogFü",
         "options": [
-          "Logistikführer/in",
-          "Ladekranführer/in",
-          "Fernmeldeführer/in",
-          "Leiter/in des Fernmeldebetriebs"
+          "Logistikführer",
+          "Ladekranführer",
+          "Fernmeldeführer",
+          "Leiter des Fernmeldebetriebs"
         ],
         "correctIndex": 0
       }
@@ -3484,7 +3477,7 @@ CATEGORIES_DATA.push({
       "nr": "2-149",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Maschinist/in",
+        "text": "Maschinist",
         "options": [
           "Ko",
           "Bed",
@@ -3497,10 +3490,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "Masch",
         "options": [
-          "Koch/Köchin",
-          "Maschinist/in",
-          "Bediener/in",
-          "Schirrmeister/in"
+          "Koch",
+          "Maschinist",
+          "Bediener",
+          "Schirrmeister"
         ],
         "correctIndex": 1
       }
@@ -3509,7 +3502,7 @@ CATEGORIES_DATA.push({
       "nr": "2-150",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Ortsbeauftragte/r",
+        "text": "Ortsbeauftragter",
         "options": [
           "OB",
           "OJB",
@@ -3522,10 +3515,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "OB",
         "options": [
-          "Ortsjugendbeauftragte/r",
-          "stellvertretende/r Ortsbeauftragte/r",
-          "Ortsbeauftragte/r",
-          "Verwaltungsbeauftragte/r"
+          "Ortsjugendbeauftragter",
+          "stellvertretender Ortsbeauftragter",
+          "Ortsbeauftragter",
+          "Verwaltungsbeauftragter"
         ],
         "correctIndex": 2
       }
@@ -3534,7 +3527,7 @@ CATEGORIES_DATA.push({
       "nr": "2-151",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Ortsjugendbeauftragte/r",
+        "text": "Ortsjugendbeauftragter",
         "options": [
           "OB",
           "OJB",
@@ -3547,10 +3540,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "OJB",
         "options": [
-          "Ortsbeauftragte/r",
-          "Ausbildungsbeauftragte/r",
-          "Beauftragte/r für Öffentlichkeitsarbeit",
-          "Ortsjugendbeauftragte/r"
+          "Ortsbeauftragter",
+          "Ausbildungsbeauftragter",
+          "Beauftragter für Öffentlichkeitsarbeit",
+          "Ortsjugendbeauftragter"
         ],
         "correctIndex": 3
       }
@@ -3559,7 +3552,7 @@ CATEGORIES_DATA.push({
       "nr": "2-152",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Nachweisführer/in",
+        "text": "Nachweisführer",
         "options": [
           "FüGeh",
           "SprFu",
@@ -3572,10 +3565,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "NwFü",
         "options": [
-          "Nachweisführer/in",
-          "Führungsgehilfe/gehilfin",
-          "Sprechfunker/in",
-          "Logistikführer/in"
+          "Nachweisführer",
+          "Führungsgehilfe",
+          "Sprechfunker",
+          "Logistikführer"
         ],
         "correctIndex": 0
       }
@@ -3584,7 +3577,7 @@ CATEGORIES_DATA.push({
       "nr": "2-153",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Sachgebietsleiter/in",
+        "text": "Sachgebietsleiter",
         "options": [
           "Ltr",
           "LdF",
@@ -3597,10 +3590,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "SGL",
         "options": [
-          "Leiter/in",
-          "Sachgebietsleiter/in",
-          "Leiter/in des Fernmeldebetriebs",
-          "Verwaltungsbeauftragte/r"
+          "Leiter",
+          "Sachgebietsleiter",
+          "Leiter des Fernmeldebetriebs",
+          "Verwaltungsbeauftragter"
         ],
         "correctIndex": 1
       }
@@ -3609,7 +3602,7 @@ CATEGORIES_DATA.push({
       "nr": "2-154",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Sanitätshelfer/in",
+        "text": "Sanitätshelfer",
         "options": [
           "SanHe",
           "Ko",
@@ -3622,10 +3615,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "SanHe",
         "options": [
-          "Koch/Köchin",
-          "Bediener/in",
-          "Sanitätshelfer/in",
-          "Schirrmeister/in"
+          "Koch",
+          "Bediener",
+          "Sanitätshelfer",
+          "Schirrmeister"
         ],
         "correctIndex": 2
       }
@@ -3634,7 +3627,7 @@ CATEGORIES_DATA.push({
       "nr": "2-155",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Schirrmeister/in",
+        "text": "Schirrmeister",
         "options": [
           "Masch",
           "SM",
@@ -3647,10 +3640,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "SM",
         "options": [
-          "Maschinist/in",
-          "Koch/Köchin",
-          "Sanitätshelfer/in",
-          "Schirrmeister/in"
+          "Maschinist",
+          "Koch",
+          "Sanitätshelfer",
+          "Schirrmeister"
         ],
         "correctIndex": 3
       }
@@ -3659,7 +3652,7 @@ CATEGORIES_DATA.push({
       "nr": "2-156",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Sprechfunker/in",
+        "text": "Sprechfunker",
         "options": [
           "FmFü",
           "LdF",
@@ -3672,10 +3665,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "SprFu",
         "options": [
-          "Sprechfunker/in",
-          "Fernmeldeführer/in",
-          "Leiter/in des Fernmeldebetriebs",
-          "Bediener/in"
+          "Sprechfunker",
+          "Fernmeldeführer",
+          "Leiter des Fernmeldebetriebs",
+          "Bediener"
         ],
         "correctIndex": 0
       }
@@ -3684,7 +3677,7 @@ CATEGORIES_DATA.push({
       "nr": "2-157",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Sprengberechtigte/r",
+        "text": "Sprengberechtigter",
         "options": [
           "FaBe",
           "TeBe",
@@ -3697,10 +3690,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "SpBe",
         "options": [
-          "Fachberater/in",
-          "Sprengberechtigte/r",
-          "Technische/r Berater/in",
-          "Schirrmeister/in"
+          "Fachberater",
+          "Sprengberechtigter",
+          "Technischer Berater",
+          "Schirrmeister"
         ],
         "correctIndex": 1
       }
@@ -3709,7 +3702,7 @@ CATEGORIES_DATA.push({
       "nr": "2-158",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "stellvertretende/r Ortsbeauftragte/r",
+        "text": "stellvertretender Ortsbeauftragter",
         "options": [
           "stv. OB",
           "OB",
@@ -3722,10 +3715,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "stv. OB",
         "options": [
-          "Ortsbeauftragte/r",
-          "Ortsjugendbeauftragte/r",
-          "stellvertretende/r Ortsbeauftragte/r",
-          "Ausbildungsbeauftragte/r"
+          "Ortsbeauftragter",
+          "Ortsjugendbeauftragter",
+          "stellvertretender Ortsbeauftragter",
+          "Ausbildungsbeauftragter"
         ],
         "correctIndex": 2
       }
@@ -3734,7 +3727,7 @@ CATEGORIES_DATA.push({
       "nr": "2-159",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Technische/r Berater/in",
+        "text": "Technischer Berater",
         "options": [
           "FaBe",
           "TeBe",
@@ -3747,10 +3740,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "TeBe",
         "options": [
-          "Fachberater/in",
+          "Fachberater",
           "Verbindungsperson",
-          "Sprengberechtigte/r",
-          "Technische/r Berater/in"
+          "Sprengberechtigter",
+          "Technischer Berater"
         ],
         "correctIndex": 3
       }
@@ -3773,9 +3766,9 @@ CATEGORIES_DATA.push({
         "text": "VerP",
         "options": [
           "Verbindungsperson",
-          "Fachberater/in",
-          "Technische/r Berater/in",
-          "Verwaltungsbeauftragte/r"
+          "Fachberater",
+          "Technischer Berater",
+          "Verwaltungsbeauftragter"
         ],
         "correctIndex": 0
       }
@@ -3784,7 +3777,7 @@ CATEGORIES_DATA.push({
       "nr": "2-161",
       "forward": {
         "prompt": "Welche Abkürzung verwendet das THW für diese Funktion?",
-        "text": "Verwaltungsbeauftragte/r",
+        "text": "Verwaltungsbeauftragter",
         "options": [
           "AB",
           "BÖ",
@@ -3797,10 +3790,10 @@ CATEGORIES_DATA.push({
         "prompt": "Was bedeutet diese Funktionen Abkürzung?",
         "text": "VwB",
         "options": [
-          "Ausbildungsbeauftragte/r",
-          "Verwaltungsbeauftragte/r",
-          "Beauftragte/r für Öffentlichkeitsarbeit",
-          "Ortsjugendbeauftragte/r"
+          "Ausbildungsbeauftragter",
+          "Verwaltungsbeauftragter",
+          "Beauftragter für Öffentlichkeitsarbeit",
+          "Ortsjugendbeauftragter"
         ],
         "correctIndex": 1
       }
@@ -3881,19 +3874,19 @@ CATEGORIES_DATA.push({
       "nr": "2-174",
       "sign": "pers_el",
       "example": true,
-      "text": "Beispiel einer Einsatzleiter/in der Feuerwehr"
+      "text": "Beispiel einer Einsatzleiter der Feuerwehr"
     },
     {
       "nr": "2-175",
       "sign": "pers_orgl",
       "example": true,
-      "text": "Beispiel eines Organisatorischen Leiters/in des Arbeiter-Samariter-Bundes"
+      "text": "Beispiel eines Organisatorischen Leiters des Arbeiter-Samariter-Bundes"
     },
     {
       "nr": "2-176",
       "sign": "pers_sgl",
       "example": true,
-      "text": "Beispiel eines Sachgebietsleiter/in des THW"
+      "text": "Beispiel eines Sachgebietsleiter des THW"
     },
     {
       "nr": "2-177",
