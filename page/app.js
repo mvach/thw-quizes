@@ -41,6 +41,9 @@
   // Anteil der Beispiele im Quiz: hoechstens 16% aller Fragen (Beispiele
   // muessen nicht vorkommen)
   const MAX_EXAMPLE_SHARE = 0.16;
+  // Karenzzeit fuer die Ladeanzeige: dauert das Vorladen kuerzer, erscheint
+  // der Overlay gar nicht (kein Aufblitzen auf schnellem Netz/Cache)
+  const OVERLAY_DELAY_MS = 500;
 
   function img(name, height = 100) {
     return `<img src="signs/${name}.png" alt="" style="height:${height}px;width:auto;">`;
@@ -375,14 +378,25 @@
       const names = collectSignNames(currentQuestions);
       if (names.length) {
         // Ladeanzeige ueber allem: funktioniert von jedem Screen aus
-        // (Quiz-Start von der Startseite, Retry vom Ergebnis-Screen)
-        preloadText.textContent = 'Zeichen werden geladen …';
-        preloadFill.style.width = '0%';
-        preloadOverlay.classList.remove('hidden');
-        await prefetchSigns(names, (done, total) => {
+        // (Quiz-Start von der Startseite, Retry vom Ergebnis-Screen).
+        // Karenzzeit: erst wenn das Laden nach OVERLAY_DELAY_MS noch laeuft,
+        // erscheint der Overlay – mit dem dann aktuellen Fortschritt.
+        let done = 0;
+        const total = names.length;
+        const overlayShown = () => !preloadOverlay.classList.contains('hidden');
+        const updateOverlay = () => {
           preloadText.textContent = `Zeichen werden geladen … ${done}/${total}`;
           preloadFill.style.width = `${(done / total) * 100}%`;
+        };
+        const timer = setTimeout(() => {
+          updateOverlay();
+          preloadOverlay.classList.remove('hidden');
+        }, OVERLAY_DELAY_MS);
+        await prefetchSigns(names, (d, t) => {
+          done = d;
+          if (overlayShown()) updateOverlay();
         });
+        clearTimeout(timer);
         preloadOverlay.classList.add('hidden');
       }
       showScreen('quiz');
