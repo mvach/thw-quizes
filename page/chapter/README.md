@@ -5,7 +5,7 @@ per `<script src>` in dieser Reihenfolge geladen (neu = Datei anlegen + Script-T
 
 ## Bearbeiten mit Zeichen-Vorschau
 
-`../editor.html` zeigt jede Frage als Formular im gleichen Aufbau wie im Quiz:
+`../../editor/editor.html` zeigt jede Frage als Formular im gleichen Aufbau wie im Quiz:
 Vorwärtsblock mit dem Zeichen zwischen Fragentitel und Optionen (Optionen als reiner
 Text), Rückwärtsblock mit dem angezeigten Begriff zwischen Titel und Optionen
 (bei Zeichenfragen readonly – ergibt sich aus der richtigen Vorwärtsoption; bei
@@ -20,6 +20,17 @@ Firefox unterstützt das direkte Speichern nicht, der „Speichern“-Button ist
 Der Header-Kommentar der Datei bleibt erhalten, wenn der Editor über einen lokalen
 Server läuft (`python3 -m http.server` im `page/`-Verzeichnis); über `file://` wird
 ein Standard-Kopf erzeugt.
+
+Rechts neben dem Formular listet die Sidebar alle Zeichen aus `../signs/`
+(Verzeichnislisting des lokalen Servers, nach Kategorien gruppiert, Restgruppe
+„Nicht in Fragen verwendet", mit Textfilter). Einfügen per Klick-Workflow:
+erst das Zielfeld anklicken (Optionsfeld oder `sign`-Feld, wird als Ziel
+markiert), dann in der Sidebar ein Zeichen anklicken – bei Zeichen-Feldern
+und Rückwärts-Optionen wird der Dateiname (ohne `.png`) eingesetzt, bei
+Text-Optionen die Bedeutung aus `../signs/metadata.js`; Freitext bleibt
+erlaubt. Der Einsatz erfolgt per `input`-Event, damit Validierung und
+Vorschau mitziehen. Die gewählte Kategorie bleibt beim Reload über den
+Query-Parameter `?cat=<id>` erhalten.
 
 ## Format
 
