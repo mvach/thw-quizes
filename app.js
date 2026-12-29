@@ -190,6 +190,9 @@
   const btnRetry = document.getElementById('btn-retry');
   const subtitle = document.getElementById('subtitle');
   const btnHome = document.getElementById('btn-home');
+  const preloadOverlay = document.getElementById('preload-overlay');
+  const preloadText = document.getElementById('preload-text');
+  const preloadFill = document.getElementById('preload-fill');
 
   function showScreen(name) {
     Object.values(screens).forEach(s => s.classList.remove('active'));
@@ -371,13 +374,16 @@
       score = 0;
       const names = collectSignNames(currentQuestions);
       if (names.length) {
-        const label = btnStart.textContent;
-        btnStart.disabled = true;
+        // Ladeanzeige ueber allem: funktioniert von jedem Screen aus
+        // (Quiz-Start von der Startseite, Retry vom Ergebnis-Screen)
+        preloadText.textContent = 'Zeichen werden geladen …';
+        preloadFill.style.width = '0%';
+        preloadOverlay.classList.remove('hidden');
         await prefetchSigns(names, (done, total) => {
-          btnStart.textContent = `Zeichen laden … ${done}/${total}`;
+          preloadText.textContent = `Zeichen werden geladen … ${done}/${total}`;
+          preloadFill.style.width = `${(done / total) * 100}%`;
         });
-        btnStart.disabled = false;
-        btnStart.textContent = label;
+        preloadOverlay.classList.add('hidden');
       }
       showScreen('quiz');
       renderQuestion();
