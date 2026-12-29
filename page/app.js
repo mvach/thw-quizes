@@ -150,7 +150,10 @@
       // Zeichen-Dateinamen (reverse-Option) mit dem rohen sign-Namen
       loadErrors.push(...validateCategory(cat, `chapter/${cat.id}.js`));
       (cat.questions || []).forEach(qq => {
-        if (qq.sign && !qq.sign.startsWith('<')) qq.sign = img(qq.sign, qq.height || 100);
+        if (qq.sign && !qq.sign.startsWith('<')) {
+          qq.signName = qq.sign; // roher Dateiname, fuer das Preloading der Bilder
+          qq.sign = img(qq.sign, qq.height || 100);
+        }
       });
     });
     sortedCategories = [...CATEGORIES].sort(compareChapterNr);
@@ -241,8 +244,9 @@
   }
 
   // ---- Quiz flow ----
-  function startQuiz(quiz) {
-    currentQuiz = quiz;
+  // Fragen ziehen (noch ohne Anzeige): fuellt das Fragen-Array, damit startQuiz
+  // vor dem Rendern die Zeichenbilder vorab laden kann.
+  function drawQuestions(quiz) {
     // Pool: alle Fragen der gewaehlten Kategorien, gemischt, auf die gewuenschte
     // Anzahl begrenzt. Richtung (vorwaerts/rueckwaerts) wird pro Frage zufaellig
     // bestimmt; Fragen ohne reverse-Block sind immer vorwaerts, Fragen ohne
@@ -255,77 +259,131 @@
     // Im Beispiel-Modus (?eg) gibt es nur Beispiele – alle Regeln zur
     // Beimischung entfallen dort.
     if (EXAMPLES_ONLY) {
-      currentQuestions = shuffled.slice(0, Math.min(quiz.count, shuffled.length)).map(({ cat, q }) => ({
+      return shuffled.slice(0, Math.min(quiz.count, shuffled.length)).map(({ cat, q }) => ({
         cat,
         q,
         reverse: false,
       }));
-    } else {
-      const real = shuffled.filter(e => !e.q.example);
-      const examples = shuffled.filter(e => e.q.example);
-      // Gewuenschte Laenge (kleine Quiz mit < 10 Fragen sind erlaubt)
-      const count = Math.min(quiz.count, shuffled.length);
-      // Hoechstens MAX_EXAMPLE_SHARE Beispiele, und nur so viele, dass die
-      // uebrigen echten Fragen reichen (iterativ stabilisieren, bis beides passt)
-      let numExamples = Math.min(examples.length, Math.floor(count * MAX_EXAMPLE_SHARE));
-      let total = count;
-      let stable = false;
-      while (!stable) {
-        stable = true;
-        const t = Math.min(total, real.length + numExamples);
-        if (t !== total) { total = t; stable = false; }
-        const e = Math.min(numExamples, Math.floor(total * MAX_EXAMPLE_SHARE));
-        if (e !== numExamples) { numExamples = e; stable = false; }
-      }
-      // Extremfall: Pool besteht nur aus Beispielen – dann diese anzeigen
-      // statt eines leeren, nicht renderbaren Quiz.
-      if (total === 0 && shuffled.length > 0) {
-        currentQuestions = shuffled.map(({ cat, q }) => ({ cat, q, reverse: false }));
-        currentIndex = 0;
-        score = 0;
-        showScreen('quiz');
-        renderQuestion();
-        return;
-      }
-      // Positionen der Beispiele ziehen: nie unter den ersten beiden Fragen,
-      // zwischen zwei Beispielen liegen mindestens 2 echte Fragen. Zufaellige
-      // Auswahl kann sich selbst blockieren – deshalb Neustarts und als
-      // garantierten Fallback gleichmaessigen Abstand.
-      let positions = null;
-      for (let attempt = 0; attempt < 10 && !positions; attempt++) {
-        const pos = [];
-        while (pos.length < numExamples) {
-          const valid = [];
-          for (let p = 2; p < total; p++) {
-            if (pos.every(t => Math.abs(p - t) >= 3)) valid.push(p);
-          }
-          if (!valid.length) break;
-          pos.push(valid[Math.floor(Math.random() * valid.length)]);
-        }
-        if (pos.length === numExamples) positions = pos;
-      }
-      if (!positions && numExamples > 0) {
-        // Fallback: Block ab Frage 3 mit festem Abstand 3, zufaellig verschoben
-        const maxOffset = Math.max(0, total - 3 - (numExamples - 1) * 3);
-        const offset = Math.floor(Math.random() * (maxOffset + 1));
-        positions = Array.from({ length: numExamples }, (_, i) => 2 + offset + i * 3);
-      }
-      // Echte Fragen auffuellen, Beispiele an den gezogenen Positionen einsetzen
-      const sequence = real.slice(0, total - positions.length);
-      positions.sort((a, b) => a - b)
-        .forEach((p, i) => sequence.splice(p, 0, examples[i]));
-      currentQuestions = sequence.map(({ cat, q }) => ({
-        cat,
-        q,
-        // ohne reverse-Block immer vorwaerts, ohne forward-Block ("nur
-        // Rueckfrage") immer rueckwaerts, sonst zufaellig
-        reverse: q.forward ? (!!q.reverse && Math.random() < 0.5) : true,
-      }));
     }
-    currentIndex = 0;
-    score = 0;
-    showScreen('quiz');
-    renderQuestion();
+    const real = shuffled.filter(e => !e.q.example);
+    const examples = shuffled.filter(e => e.q.example);
+    // Gewuenschte Laenge (kleine Quiz mit < 10 Fragen sind erlaubt)
+    const count = Math.min(quiz.count, shuffled.length);
+    // Hoechstens MAX_EXAMPLE_SHARE Beispiele, und nur so viele, dass die
+    // uebrigen echten Fragen reichen (iterativ stabilisieren, bis beides passt)
+    let numExamples = Math.min(examples.length, Math.floor(count * MAX_EXAMPLE_SHARE));
+    let total = count;
+    let stable = false;
+    while (!stable) {
+      stable = true;
+      const t = Math.min(total, real.length + numExamples);
+      if (t !== total) { total = t; stable = false; }
+      const e = Math.min(numExamples, Math.floor(total * MAX_EXAMPLE_SHARE));
+      if (e !== numExamples) { numExamples = e; stable = false; }
+    }
+    // Extremfall: Pool besteht nur aus Beispielen – dann diese anzeigen
+    // statt eines leeren, nicht renderbaren Quiz.
+    if (total === 0 && shuffled.length > 0) {
+      return shuffled.map(({ cat, q }) => ({ cat, q, reverse: false }));
+    }
+    // Positionen der Beispiele ziehen: nie unter den ersten beiden Fragen,
+    // zwischen zwei Beispielen liegen mindestens 2 echte Fragen. Zufaellige
+    // Auswahl kann sich selbst blockieren – deshalb Neustarts und als
+    // garantierten Fallback gleichmaessigen Abstand.
+    let positions = null;
+    for (let attempt = 0; attempt < 10 && !positions; attempt++) {
+      const pos = [];
+      while (pos.length < numExamples) {
+        const valid = [];
+        for (let p = 2; p < total; p++) {
+          if (pos.every(t => Math.abs(p - t) >= 3)) valid.push(p);
+        }
+        if (!valid.length) break;
+        pos.push(valid[Math.floor(Math.random() * valid.length)]);
+      }
+      if (pos.length === numExamples) positions = pos;
+    }
+    if (!positions && numExamples > 0) {
+      // Fallback: Block ab Frage 3 mit festem Abstand 3, zufaellig verschoben
+      const maxOffset = Math.max(0, total - 3 - (numExamples - 1) * 3);
+      const offset = Math.floor(Math.random() * (maxOffset + 1));
+      positions = Array.from({ length: numExamples }, (_, i) => 2 + offset + i * 3);
+    }
+    // Echte Fragen auffuellen, Beispiele an den gezogenen Positionen einsetzen
+    const sequence = real.slice(0, total - positions.length);
+    positions.sort((a, b) => a - b)
+      .forEach((p, i) => sequence.splice(p, 0, examples[i]));
+    return sequence.map(({ cat, q }) => ({
+      cat,
+      q,
+      // ohne reverse-Block immer vorwaerts, ohne forward-Block ("nur
+      // Rueckfrage") immer rueckwaerts, sonst zufaellig
+      reverse: q.forward ? (!!q.reverse && Math.random() < 0.5) : true,
+    }));
+  }
+
+  // ---- Zeichen vorab laden (Preload) ----
+  // Alle Zeichenbilder der gezogenen Fragen vor dem Quiz in den Browser-Cache
+  // laden, damit sie auf schlechtem Netz nicht mitten im Quiz nachladen oder
+  // fehlschlagen. Fragen selbst sind als JS-Dateien bereits beim Seitenaufruf
+  // vollstaendig geladen.
+  function collectSignNames(questions) {
+    const names = new Set();
+    questions.forEach(({ q }) => {
+      if (!q.signName) return;
+      names.add(q.signName);
+      // Bei Zeichenfragen sind die reverse-Optionen Zeichen-Dateinamen
+      if (q.reverse) (q.reverse.options || []).forEach(o => names.add(o));
+    });
+    return [...names];
+  }
+
+  function prefetchSigns(names, onProgress) {
+    let done = 0;
+    const total = names.length;
+    // Einzelnes Bild darf das Quiz nicht ewig blockieren (schlechtes Netz);
+    // fehlschlagende Bilder fallen beim Rendern auf den Text-Button zurueck.
+    const TIMEOUT_MS = 20000;
+    return Promise.all(names.map(name => new Promise(resolve => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        done++;
+        if (onProgress) onProgress(done, total);
+        resolve();
+      };
+      const im = new Image();
+      const timer = setTimeout(finish, TIMEOUT_MS);
+      im.onload = im.onerror = () => { clearTimeout(timer); finish(); };
+      im.src = `signs/${name}.png`;
+    })));
+  }
+
+  let starting = false;
+  async function startQuiz(quiz) {
+    if (starting) return;
+    starting = true;
+    try {
+      currentQuiz = quiz;
+      currentQuestions = drawQuestions(quiz);
+      currentIndex = 0;
+      score = 0;
+      const names = collectSignNames(currentQuestions);
+      if (names.length) {
+        const label = btnStart.textContent;
+        btnStart.disabled = true;
+        await prefetchSigns(names, (done, total) => {
+          btnStart.textContent = `Zeichen laden … ${done}/${total}`;
+        });
+        btnStart.disabled = false;
+        btnStart.textContent = label;
+      }
+      showScreen('quiz');
+      renderQuestion();
+    } finally {
+      starting = false;
+    }
   }
 
   function startQuizFromSetup() {
