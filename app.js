@@ -41,9 +41,6 @@
   // Anteil der Beispiele im Quiz: hoechstens 16% aller Fragen (Beispiele
   // muessen nicht vorkommen)
   const MAX_EXAMPLE_SHARE = 0.16;
-  // Karenzzeit fuer die Ladeanzeige: dauert das Vorladen kuerzer, erscheint
-  // der Overlay gar nicht (kein Aufblitzen auf schnellem Netz/Cache)
-  const OVERLAY_DELAY_MS = 500;
 
   function img(name, height = 100) {
     return `<img src="signs/${name}.png" alt="" style="height:${height}px;width:auto;">`;
@@ -193,9 +190,9 @@
   const btnRetry = document.getElementById('btn-retry');
   const subtitle = document.getElementById('subtitle');
   const btnHome = document.getElementById('btn-home');
-  const preloadOverlay = document.getElementById('preload-overlay');
-  const preloadText = document.getElementById('preload-text');
-  const preloadFill = document.getElementById('preload-fill');
+  const loadingState = document.getElementById('quiz-loading');
+  const loadingCount = document.getElementById('loading-count');
+  const loadingFill = document.getElementById('loading-fill');
 
   function showScreen(name) {
     Object.values(screens).forEach(s => s.classList.remove('active'));
@@ -375,34 +372,40 @@
       currentQuestions = drawQuestions(quiz);
       currentIndex = 0;
       score = 0;
+      // Quiz-Screen sofort zeigen: waehrend des Vorladens steht die
+      // Ladeanzeige anstelle von Frage und Optionen, danach werden sie
+      // direkt ersetzt – ruhiger als ein Overlay ueber dem alten Screen
+      showScreen('quiz');
       const names = collectSignNames(currentQuestions);
       if (names.length) {
-        // Ladeanzeige ueber allem: funktioniert von jedem Screen aus
-        // (Quiz-Start von der Startseite, Retry vom Ergebnis-Screen).
-        // Karenzzeit: erst wenn das Laden nach OVERLAY_DELAY_MS noch laeuft,
-        // erscheint der Overlay – mit dem dann aktuellen Fortschritt.
-        let done = 0;
-        const total = names.length;
-        const overlayShown = () => !preloadOverlay.classList.contains('hidden');
-        const updateOverlay = () => {
-          preloadText.textContent = `Zeichen werden geladen … ${done}/${total}`;
-          preloadFill.style.width = `${(done / total) * 100}%`;
-        };
-        const timer = setTimeout(() => {
-          updateOverlay();
-          preloadOverlay.classList.remove('hidden');
-        }, OVERLAY_DELAY_MS);
-        await prefetchSigns(names, (d, t) => {
-          done = d;
-          if (overlayShown()) updateOverlay();
+        quizCounter.textContent = `1/${currentQuestions.length}`;
+        progressFill.style.width = '0%';
+        loadingCount.textContent = `0/${names.length}`;
+        loadingFill.style.width = '0%';
+        showQuizLoading(true);
+        await prefetchSigns(names, (done, total) => {
+          loadingCount.textContent = `${done}/${total}`;
+          loadingFill.style.width = `${(done / total) * 100}%`;
         });
-        clearTimeout(timer);
-        preloadOverlay.classList.add('hidden');
       }
-      showScreen('quiz');
+      showQuizLoading(false);
       renderQuestion();
     } finally {
       starting = false;
+    }
+  }
+
+  // Ladezustand im Fragenbereich: Spinner und Fortschritt anstelle von
+  // Frage und Optionen (bei Retry auch den alten "Weiter"-Button weg)
+  function showQuizLoading(show) {
+    loadingState.classList.toggle('hidden', !show);
+    questionPrompt.classList.toggle('hidden', show);
+    questionDisplay.classList.toggle('hidden', show);
+    exampleText.classList.toggle('hidden', show);
+    answerOptions.classList.toggle('hidden', show);
+    if (show) {
+      feedback.className = 'feedback hidden';
+      btnNext.classList.add('hidden');
     }
   }
 

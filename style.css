@@ -335,53 +335,43 @@ header h1 {
   color: var(--color-wrong);
 }
 
-/* Ladeanzeige waehrend des Vorladens der Zeichenbilder (Overlay ueber allem) */
-.preload-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(232, 236, 242, 0.9);
+/* Ladeanzeige im Fragenbereich: solange die Zeichen vorgeladen werden,
+   steht sie anstelle von Frage und Optionen (kein Overlay, kein Sprung) */
+.quiz-loading {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
-}
-
-.preload-card {
-  background: var(--color-card);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow);
-  padding: 1.5rem 2rem;
-  width: 100%;
-  max-width: 320px;
+  gap: 1rem;
+  min-height: 280px;
   text-align: center;
 }
 
-.preload-card p {
+.quiz-loading p {
   font-weight: 600;
   color: var(--thw-blue);
 }
 
-.preload-card .progress-bar {
-  margin-top: 1rem;
+.quiz-loading .progress-bar {
+  width: 100%;
+  max-width: 300px;
 }
 
-.preload-spinner {
+.loading-spinner {
   width: 36px;
   height: 36px;
-  margin: 0 auto 1rem;
   border: 4px solid var(--thw-blue-light);
   border-top-color: var(--thw-blue);
   border-radius: 50%;
-  animation: preload-spin 0.8s linear infinite;
+  animation: loading-spin 0.8s linear infinite;
 }
 
-@keyframes preload-spin {
+@keyframes loading-spin {
   to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .preload-spinner {
+  .loading-spinner {
     animation: none;
   }
 }
