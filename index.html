@@ -35,14 +35,11 @@
 
   <!-- Quiz Screen -->
   <section id="screen-quiz" class="screen">
-    <div class="quiz-header">
-      <div class="quiz-progress">
-        <span id="quiz-counter">1 / 10</span>
-        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
-      </div>
-    </div>
-
     <div class="question-area">
+      <div class="question-actions">
+        <span id="quiz-counter" class="quiz-counter"></span>
+        <button id="btn-correction" class="btn-quiet" type="button" data-correction>Fehler melden</button>
+      </div>
       <div id="question-prompt" class="question-prompt"></div>
       <div id="question-display" class="question-display"></div>
       <div id="example-text" class="example-text hidden"></div>
@@ -58,7 +55,7 @@
 
     <div id="feedback" class="feedback hidden"></div>
 
-    <button id="btn-next" class="btn btn-primary hidden">Weiter &rarr;</button>
+    <button id="btn-next" class="btn btn-primary hidden">Weiter</button>
   </section>
 
   <!-- Results Screen -->
@@ -85,7 +82,39 @@
 
   <footer>
     <p>Quelle: THW-Leitung, Referat EA 3 – Handbuch Taktische Zeichen Grundlagen, Version 1.5 (November 2021)</p>
+    <button class="btn-quiet" type="button" data-correction="general">Korrektur / Fehler melden</button>
   </footer>
+
+  <!-- Korrektur-Dialog (correction.js): erzeugt eine strukturierte Nachricht
+       zum Kopieren, die per Hermine an den Betreiber geschickt werden kann -->
+  <div id="correction-overlay" class="correction-overlay hidden" role="dialog"
+       aria-modal="true" aria-labelledby="corr-title">
+    <div class="correction-card">
+      <div class="correction-head">
+        <h3 id="corr-title">Fehler melden</h3>
+        <button id="corr-close" class="corr-close" type="button" aria-label="Schließen">&#10005;</button>
+      </div>
+      <p id="corr-intro" class="corr-intro"></p>
+      <label class="corr-label" for="corr-type">Was ist falsch?</label>
+      <select id="corr-type" class="corr-select"></select>
+      <div id="corr-which-wrap" class="hidden">
+        <label class="corr-label" for="corr-which">Betroffene Option</label>
+        <select id="corr-which" class="corr-select"></select>
+      </div>
+      <div id="corr-new-wrap">
+        <label class="corr-label" id="corr-new-label" for="corr-new"></label>
+        <input id="corr-new" class="corr-input" type="text" maxlength="200">
+      </div>
+      <label class="corr-label" id="corr-desc-label" for="corr-desc">Kurze Beschreibung (optional)</label>
+      <input id="corr-desc" class="corr-input" type="text" maxlength="300"
+             placeholder="z. B. was genau falsch ist, Quellenstelle im Handbuch">
+      <label class="corr-label" for="corr-message">Nachricht</label>
+      <textarea id="corr-message" class="corr-message" readonly rows="12"></textarea>
+      <div class="corr-actions">
+        <button id="corr-copy" class="btn btn-primary" type="button">Nachricht kopieren</button>
+      </div>
+    </div>
+  </div>
 
   <script>window.CATEGORIES_DATA = [];</script>
   <script src="chapter/chap1.js"></script>
@@ -97,5 +126,6 @@
   <script src="chapter/chap7.js"></script>
   <script src="chapter/chap8.js"></script>
   <script src="app.js"></script>
+  <script src="correction.js"></script>
 </body>
 </html>
