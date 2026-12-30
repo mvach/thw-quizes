@@ -4,7 +4,7 @@ THW-Messenger Hermine geschickt wurden (siehe page/correction.js).
 
 Die Nachricht enthaelt einen maschinenlesbaren Block:
 
-    ===THW-KORREKTUR===
+    ===KORREKTUR-NICHT-VERÄNDERN===
     version: 1
     type: meaning
     cat: chap5
@@ -15,7 +15,7 @@ Die Nachricht enthaelt einen maschinenlesbaren Block:
     old: Akute Gefahr
     new: Akute Gefahr (erkannt)
     beschreibung: ...
-    ===ENDE===
+    ---KORREKTUR-NICHT-VERÄNDERN---
 
 Unterstützte Typen (alles andere wird nur formatiert ausgegeben, Exit-Code 3):
 
@@ -28,6 +28,11 @@ Unterstützte Typen (alles andere wird nur formatiert ausgegeben, Exit-Code 3):
              Name pro Begriff" aus AGENTS.md) – die Validatoren fangen
              danebenlaufende Umbenennungen ab (Rollback).
   prompt   – Fragetext einer Frage ist falsch (eine Richtung, forward/reverse).
+  option   – Tippfehler in einer Antwortoption (eine Richtung, per index);
+             nur Text-Optionen, Dubletten-sicher (Vorkommen im Block muss
+             eindeutig sein, neue Option darf keine andere duplizieren).
+  example-text – Erklärung einer Beispiel-Frage ist falsch (reine Anzeige,
+             keine Block-Invarianten).
 
 Ablauf: Werte gegen den Ist-Zustand pruefen (old muss exakt stimmen, sonst
 Abbruch – die Meldung ist dann veraltet), Aenderungen anwenden, danach
@@ -56,8 +61,8 @@ VALIDATORS = [
     [sys.executable, os.path.join(ROOT, 'tools', 'check_sign_meanings.py')],
 ]
 
-START_MARK = '===THW-KORREKTUR==='
-END_MARK = '==='  # jede weitere ===-Zeile beendet den Block
+START_MARK = '===KORREKTUR-NICHT-VERÄNDERN==='
+END_MARK = '---KORREKTUR-NICHT-VERÄNDERN---'
 
 
 def die(msg, code=1):
@@ -72,10 +77,11 @@ def js(value):
 
 
 def parse_message(text):
-    """Liest den ===THW-KORREKTUR===-Block und gibt die Key/Value-Werte zurueck."""
+    """Liest den ===KORREKTUR-NICHT-VERÄNDERN===-Block und gibt die
+    Key/Value-Werte zurueck."""
     lines = text.splitlines()
     if START_MARK not in [l.strip() for l in lines]:
-        die('kein Korrekturblock gefunden (===THW-KORREKTUR=== ... ===ENDE===)')
+        die(f'kein Korrekturblock gefunden ({START_MARK} ... {END_MARK})')
     fields = {}
     inside = False
     for line in lines:
@@ -84,7 +90,9 @@ def parse_message(text):
             inside = True
             continue
         if inside:
-            if s.startswith(END_MARK):
+            # Block-Ende: der ---Marker; zur Toleranz beendet auch jede
+            # weitere ===-Zeile den Block (legacy ===ENDE===)
+            if s.startswith(END_MARK) or s.startswith('==='):
                 break
             if not s:
                 continue
@@ -260,6 +268,34 @@ def apply_meaning(fields, touched):
                   '- manuell pruefen (Beispiel-Zeichen?)')
 
 
+def _load_question(cat_id, nr):
+    """Laedt die Kategorien-Datei und sucht die Frage mit der nr – gemeinsamer
+    Vorab-Check der Typen prompt/option (Rueckgabe: path, src, frage)."""
+    path = os.path.join(ROOT, 'page', 'chapter', cat_id + '.js')
+    if not os.path.exists(path):
+        die(f'Kategorie-Datei {path} existiert nicht (cat aus der Meldung pruefen)')
+    src = open(path, encoding='utf-8').read()
+    cat = json.loads(src[src.index(PUSH) + len(PUSH):src.rindex(');')])
+    q = next((x for x in cat.get('questions', []) if x.get('nr') == nr), None)
+    if not q:
+        die(f'Frage {nr!r} in {cat_id} nicht gefunden')
+    return path, src, q
+
+
+def _block_span(src, span, direction):
+    """Text-Spanne eines forward-/reverse-Blocks innerhalb des Frage-Spans:
+    vom Block-Marker bis zum naechsten Block-Marker bzw. Frage-Ende."""
+    a, b = span
+    marker = js(direction) + ': {'
+    bs = src.find(marker, a, b)
+    if bs < 0:
+        return None
+    nxt = src.find('"reverse": {', bs + len(marker), b)
+    nxt2 = src.find('"forward": {', bs + len(marker), b)
+    ends = [e for e in (nxt, nxt2) if e >= 0]
+    return bs, (min(ends) if ends else b)
+
+
 def apply_prompt(fields, touched):
     cat_id, nr, direction = fields.get('cat'), fields.get('nr'), fields.get('dir')
     old, new = fields.get('old'), fields.get('new')
@@ -270,14 +306,7 @@ def apply_prompt(fields, touched):
     if old == new:
         die('prompt-Korrektur: old und new sind identisch')
 
-    path = os.path.join(ROOT, 'page', 'chapter', cat_id + '.js')
-    if not os.path.exists(path):
-        die(f'Kategorie-Datei {path} existiert nicht (cat aus der Meldung pruefen)')
-    src = open(path, encoding='utf-8').read()
-    cat = json.loads(src[src.index(PUSH) + len(PUSH):src.rindex(');')])
-    q = next((x for x in cat.get('questions', []) if x.get('nr') == nr), None)
-    if not q:
-        die(f'Frage {nr!r} in {cat_id} nicht gefunden')
+    path, src, q = _load_question(cat_id, nr)
     block = q.get(direction)
     if not block:
         die(f'Frage {nr} hat keinen {direction}-Block')
@@ -292,11 +321,80 @@ def apply_prompt(fields, touched):
     touched[path] = src
 
 
+def apply_option(fields, touched):
+    cat_id, nr, direction = fields.get('cat'), fields.get('nr'), fields.get('dir')
+    idx_s, old, new = fields.get('index'), fields.get('old'), fields.get('new')
+    if not (cat_id and nr and direction and old and new):
+        die('option-Korrektur braucht cat, nr, dir, old und new')
+    if direction not in ('forward', 'reverse'):
+        die(f'option-Korrektur: dir muss forward oder reverse sein (ist {direction!r})')
+    try:
+        idx = int(idx_s)
+    except (TypeError, ValueError):
+        die(f'option-Korrektur: index fehlt oder ungueltig ({idx_s!r})')
+    if old == new:
+        die('option-Korrektur: old und new sind identisch')
+
+    path, src, q = _load_question(cat_id, nr)
+    block = q.get(direction)
+    if not block:
+        die(f'Frage {nr} hat keinen {direction}-Block')
+    opts = block.get('options')
+    if not isinstance(opts, list) or not (0 <= idx < len(opts)):
+        die(f'{nr}: {direction}.options[{idx}] existiert nicht')
+    if opts[idx] != old:
+        die(f'{nr}: {direction}.options[{idx}] ist {opts[idx]!r}, '
+            f'Meldung sagt {old!r} - Meldung veraltet')
+    if new in [o for i, o in enumerate(opts) if i != idx]:
+        die(f'{nr}: {new!r} kommt als andere Option bereits vor - '
+            'Korrektur wuerde eine Dublette erzeugen, manuell klaeren')
+
+    span = question_span(src, nr)
+    if not span:
+        die(f'{path}: Frage {nr} nicht gefunden')
+    bspan = _block_span(src, span, direction)
+    if not bspan:
+        die(f'{path}: {direction}-Block der Frage {nr} nicht gefunden')
+    a, b = bspan
+    chunk = src[a:b]
+    count = chunk.count(js(old))
+    if count == 0:
+        die(f'{nr}: {old!r} im {direction}-Block nicht gefunden')
+    if count > 1:
+        die(f'{nr}: {old!r} kommt {count}-mal im {direction}-Block vor '
+            '(z. B. auch als reverse.text) - manuell klaeren')
+    src = src[:a] + chunk.replace(js(old), js(new)) + src[b:]
+    print(f'  {cat_id}.js {nr}: {direction}.options[{idx}] {old!r} -> {new!r}')
+    touched[path] = src
+
+
+def apply_example_text(fields, touched):
+    cat_id, nr = fields.get('cat'), fields.get('nr')
+    old, new = fields.get('old'), fields.get('new')
+    if not (cat_id and nr and old and new):
+        die('example-text-Korrektur braucht cat, nr, old und new')
+    if old == new:
+        die('example-text-Korrektur: old und new sind identisch')
+
+    path, src, q = _load_question(cat_id, nr)
+    if not q.get('example'):
+        die(f'Frage {nr} ist kein Beispiel (example-text nur fuer Beispiele)')
+    if q.get('text') != old:
+        die(f'{nr}: Beispiel-Erklaerung ist {q.get("text")!r}, '
+            f'Meldung sagt {old!r} - Meldung veraltet')
+    span = question_span(src, nr)
+    if not span:
+        die(f'{path}: Frage {nr} nicht gefunden')
+    src, n = replace_in_span(src, span, old, new, f'{cat_id} {nr} Beispiel-Erklaerung')
+    print(f'  {cat_id}.js {nr}: Beispiel-Erklaerung -> {new!r}')
+    touched[path] = src
+
+
 def show_manual(fields, text):
     print('Manuell zu bearbeitende Korrektur (kein automatisches Einspielen):')
     print('=' * 60)
-    for key in ('type', 'cat', 'catName', 'nr', 'dir', 'sign', 'old', 'new',
-                'beschreibung'):
+    for key in ('type', 'cat', 'catName', 'nr', 'dir', 'sign', 'index',
+                'old', 'new', 'beschreibung'):
         if fields.get(key):
             print(f'  {key:<12} {fields[key]}')
     print('=' * 60)
@@ -321,14 +419,17 @@ def main():
           f'cat={fields.get("cat")}, sign={fields.get("sign")}, '
           f'beschreibung={fields.get("beschreibung")!r}')
 
-    if ctype not in ('meaning', 'prompt'):
+    if ctype not in ('meaning', 'prompt', 'option', 'example-text'):
         show_manual(fields, text)
 
     touched = {}  # Pfad -> neuer Inhalt (erst schreiben, wenn alles passt)
-    if ctype == 'meaning':
-        apply_meaning(fields, touched)
-    else:
-        apply_prompt(fields, touched)
+    appliers = {
+        'meaning': apply_meaning,
+        'prompt': apply_prompt,
+        'option': apply_option,
+        'example-text': apply_example_text,
+    }
+    appliers[ctype](fields, touched)
 
     # Schreiben + Validieren; bei Validierungsfehler alles zurueckrollen
     backups = {p: open(p, encoding='utf-8').read() for p in touched}

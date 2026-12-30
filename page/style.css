@@ -490,6 +490,11 @@ html {
   background: var(--thw-blue-light);
 }
 
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .btn:active {
   opacity: 0.8;
 }
@@ -645,7 +650,7 @@ footer .btn-quiet {
   max-width: 540px;
   max-height: calc(100vh - 2rem);
   overflow-y: auto;
-  padding: 1.25rem;
+  padding: 0.75rem;
 }
 
 .correction-head {
@@ -683,6 +688,11 @@ footer .btn-quiet {
   margin: 0.6rem 0 0.25rem;
 }
 
+/* Pflicht-Label, solange das Feld leer ist */
+.corr-label.mandatory-missing {
+  color: var(--color-wrong);
+}
+
 .corr-select,
 .corr-input {
   width: 100%;
@@ -710,10 +720,16 @@ footer .btn-quiet {
   margin-top: 0.75rem;
 }
 
-.corr-hint {
-  margin-top: 0.6rem;
-  font-size: 0.8rem;
-  color: var(--color-text-light);
+/* Prozess-Erklaerung ueber dem Formular (Empfaenger aus EMPFAENGER_HERMINE,
+   gesetzt in correction.js) */
+.corr-intro {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin-bottom: 0.9rem;
+}
+
+.corr-intro strong {
+  color: var(--thw-blue);
 }
 
 

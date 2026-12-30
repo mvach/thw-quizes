@@ -82,7 +82,7 @@
 
   <footer>
     <p>Quelle: THW-Leitung, Referat EA 3 – Handbuch Taktische Zeichen Grundlagen, Version 1.5 (November 2021)</p>
-    <button class="btn-quiet" type="button" data-correction>Korrektur / Fehler melden</button>
+    <button class="btn-quiet" type="button" data-correction="general">Korrektur / Fehler melden</button>
   </footer>
 
   <!-- Korrektur-Dialog (correction.js): erzeugt eine strukturierte Nachricht
@@ -91,16 +91,21 @@
        aria-modal="true" aria-labelledby="corr-title">
     <div class="correction-card">
       <div class="correction-head">
-        <h3 id="corr-title">Korrektur melden</h3>
+        <h3 id="corr-title">Fehler melden</h3>
         <button id="corr-close" class="corr-close" type="button" aria-label="Schließen">&#10005;</button>
       </div>
+      <p id="corr-intro" class="corr-intro"></p>
       <label class="corr-label" for="corr-type">Was ist falsch?</label>
       <select id="corr-type" class="corr-select"></select>
+      <div id="corr-which-wrap" class="hidden">
+        <label class="corr-label" for="corr-which">Betroffene Option</label>
+        <select id="corr-which" class="corr-select"></select>
+      </div>
       <div id="corr-new-wrap">
         <label class="corr-label" id="corr-new-label" for="corr-new"></label>
         <input id="corr-new" class="corr-input" type="text" maxlength="200">
       </div>
-      <label class="corr-label" for="corr-desc">Kurze Beschreibung (optional)</label>
+      <label class="corr-label" id="corr-desc-label" for="corr-desc">Kurze Beschreibung (optional)</label>
       <input id="corr-desc" class="corr-input" type="text" maxlength="300"
              placeholder="z. B. was genau falsch ist, Quellenstelle im Handbuch">
       <label class="corr-label" for="corr-message">Nachricht</label>
@@ -108,7 +113,6 @@
       <div class="corr-actions">
         <button id="corr-copy" class="btn btn-primary" type="button">Nachricht kopieren</button>
       </div>
-      <p id="corr-hint" class="corr-hint"></p>
     </div>
   </div>
 

@@ -609,6 +609,9 @@
       // reverse.text (rueckwaerts waere eff.answer der Zeichen-Dateiname)
       text: eff ? (reverse ? eff.text : eff.answer) : q.text,
       answer: eff ? eff.answer : null,
+      // Optionen der angezeigten Richtung (bei Zeichen-rueckwaerts
+      // Zeichen-Dateinamen, sonst Text) – fuer Options-Korrekturen
+      options: eff ? (eff.options || null) : null,
     };
   };
 

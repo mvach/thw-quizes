@@ -176,10 +176,14 @@ Fragen stammen daraus.
   Footer-Button „Korrektur / Fehler melden" (`page/correction.js`) eine
   strukturierte Nachricht – Kontext der zuletzt gerenderten Frage kommt aus
   dem `window.thwQuizContext`-Hook in `page/app.js`, maschinenlesbarer Block
-  zwischen `===THW-KORREKTUR===` / `===ENDE===`. Nutzer schicken sie per
+  zwischen `===KORREKTUR-NICHT-VERÄNDERN===` /
+  `---KORREKTUR-NICHT-VERÄNDERN---`. Nutzer schicken sie per
   Hermine. Einspielen mit `python3 tools/apply_correction.py <nachricht.txt>`
   (oder `-` für stdin): Typen `meaning` (Bedeutung → metadata.js **und** alle
-  Fragen des Zeichens) und `prompt` werden automatisch angewendet, danach
+  Fragen des Zeichens), `prompt` (Fragetext), `option` (Tippfehler in einer
+  Antwortoption, nur Text-Optionen – bei Zeichen-rückwärts sind die Optionen
+  Dateinamen, dort nicht angeboten) und `example-text` (Beispiel-Erklärung)
+  werden automatisch angewendet, danach
   laufen die Validatoren (bei Fehlern Rollback aus In-Memory-Backup, kein
   `git checkout`); alles andere wird formatiert ausgegeben (Exit-Code 3 =
   manuell). `--commit` committet direkt. Empfänger-Hinweistext im Dialog:
