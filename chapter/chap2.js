@@ -1047,7 +1047,7 @@ CATEGORIES_DATA.push({
           "Tier - Hund",
           "Stelle namens Hund"
         ],
-        "correctIndex": 3
+        "correctIndex": 2
       }
     },
     {
