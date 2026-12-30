@@ -588,9 +588,12 @@
 
   // Kontext-Hook fuer das Korrektur-Modul (correction.js): die zuletzt
   // gerenderte Frage mit Anzeige-Kontext (nr, Kategorie, Richtung, Begriff)
-  // oder null, wenn noch kein Quiz gelaufen ist. Beispiel-Fragen melden
+  // oder null, wenn kein Quiz laeuft (Startseite) bzw. der Quiz-Screen nicht
+  // mehr aktiv ist (Ergebnis-Screen – dort ist keine Frage sichtbar, eine
+  // Frage-Meldung waere irrefuehrend). Beispiel-Fragen melden
   // nur den Kontext (eff = null). Schreibzugriffe ausgeschlossen.
   window.thwQuizContext = function () {
+    if (!screens.quiz.classList.contains('active')) return null;
     const entry = currentQuestions[lastRenderedIndex];
     if (!entry) return null;
     const q = entry.q;
