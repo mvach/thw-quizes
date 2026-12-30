@@ -213,8 +213,11 @@
   }
 
   function availableQuestionCount() {
+    // Verfuegbare Fragen = echte Fragen (Beispiele kommen im Quiz zusaetzlich
+    // dazu); im Nur-Beispiel-Modus (?eg) zaehlen nur die Beispiele.
     return selectedCategories().reduce((n, cat) =>
-      n + (cat.questions || []).filter(q => !EXAMPLES_ONLY || q.example).length, 0);
+      n + (cat.questions || [])
+        .filter(q => EXAMPLES_ONLY ? q.example : !q.example).length, 0);
   }
 
   function refreshSetupState() {
@@ -270,26 +273,21 @@
     }
     const real = shuffled.filter(e => !e.q.example);
     const examples = shuffled.filter(e => e.q.example);
-    // Gewuenschte Laenge (kleine Quiz mit < 10 Fragen sind erlaubt)
-    const count = Math.min(quiz.count, shuffled.length);
-    // Hoechstens MAX_EXAMPLE_SHARE Beispiele, und nur so viele, dass die
-    // uebrigen echten Fragen reichen (iterativ stabilisieren, bis beides passt)
-    let numExamples = Math.min(examples.length, Math.floor(count * MAX_EXAMPLE_SHARE));
-    let total = count;
-    let stable = false;
-    while (!stable) {
-      stable = true;
-      const t = Math.min(total, real.length + numExamples);
-      if (t !== total) { total = t; stable = false; }
-      const e = Math.min(numExamples, Math.floor(total * MAX_EXAMPLE_SHARE));
-      if (e !== numExamples) { numExamples = e; stable = false; }
-    }
+    // Gewuenschte Fragenzahl gilt fuer ECHTE Fragen; die Beispiele kommen
+    // zusaetzlich dazu ("on top"), begrenzt auf MAX_EXAMPLE_SHARE der
+    // gewaehlten echten Fragen (floor – kleine Quiz behalten bewusst kein
+    // Beispiel). Kleine Quiz mit < 10 Fragen sind erlaubt.
+    const realCount = Math.min(quiz.count, real.length);
+    const numExamples = Math.min(examples.length,
+      Math.floor(realCount * MAX_EXAMPLE_SHARE));
+    const total = realCount + numExamples;
     // Extremfall: Pool besteht nur aus Beispielen – dann diese anzeigen
     // statt eines leeren, nicht renderbaren Quiz.
     if (total === 0 && shuffled.length > 0) {
       return shuffled.map(({ cat, q }) => ({ cat, q, reverse: false }));
     }
     // Positionen der Beispiele ziehen: nie unter den ersten beiden Fragen,
+    // nie an letzter Stelle (das Quiz endet immer auf einer echten Frage),
     // zwischen zwei Beispielen liegen mindestens 2 echte Fragen. Zufaellige
     // Auswahl kann sich selbst blockieren – deshalb Neustarts und als
     // garantierten Fallback gleichmaessigen Abstand.
@@ -298,7 +296,7 @@
       const pos = [];
       while (pos.length < numExamples) {
         const valid = [];
-        for (let p = 2; p < total; p++) {
+        for (let p = 2; p < total - 1; p++) {
           if (pos.every(t => Math.abs(p - t) >= 3)) valid.push(p);
         }
         if (!valid.length) break;
@@ -308,12 +306,12 @@
     }
     if (!positions && numExamples > 0) {
       // Fallback: Block ab Frage 3 mit festem Abstand 3, zufaellig verschoben
-      const maxOffset = Math.max(0, total - 3 - (numExamples - 1) * 3);
+      const maxOffset = Math.max(0, total - 4 - (numExamples - 1) * 3);
       const offset = Math.floor(Math.random() * (maxOffset + 1));
       positions = Array.from({ length: numExamples }, (_, i) => 2 + offset + i * 3);
     }
     // Echte Fragen auffuellen, Beispiele an den gezogenen Positionen einsetzen
-    const sequence = real.slice(0, total - positions.length);
+    const sequence = real.slice(0, realCount);
     positions.sort((a, b) => a - b)
       .forEach((p, i) => sequence.splice(p, 0, examples[i]));
     return sequence.map(({ cat, q }) => ({
@@ -373,7 +371,7 @@
       currentIndex = 0;
       score = 0;
       // Zaehler steht schon waehrend des Vorladens in der Kopfzeile
-      quizCounter.textContent = `1/${currentQuestions.length}`;
+      updateQuizCounter();
       // Quiz-Screen sofort zeigen: waehrend des Vorladens steht die
       // Ladeanzeige anstelle von Frage und Optionen, danach werden sie
       // direkt ersetzt – ruhiger als ein Overlay ueber dem alten Screen
@@ -418,14 +416,32 @@
     startQuiz({ categories, count });
   }
 
+  // Positionszaehler (Kopfzeile der Fragekarte, links neben "Fehler melden"):
+  // zaehlt NUR echte Fragen – Nenner = Anzahl der echten Fragen (= gewaehlte
+  // Anzahl, z. B. 30/30 am Ende). Auf einem Beispiel ist der Zaehler
+  // ausgeblendet (Beispiele zaehlen nicht mit); im Nur-Beispiel-Modus (?eg)
+  // bleibt er deshalb durchgehend weg.
+  function updateQuizCounter() {
+    const entry = currentQuestions[currentIndex];
+    if (!entry || entry.q.example) {
+      // unsichtbar statt weg: der Platz bleibt erhalten, 'Fehler melden'
+      // rutscht nicht von seiner Position
+      quizCounter.classList.add('ghosted');
+      return;
+    }
+    quizCounter.classList.remove('ghosted');
+    const total = currentQuestions.filter(cq => !cq.q.example).length;
+    const real = currentQuestions.slice(0, currentIndex + 1)
+      .filter(cq => !cq.q.example).length;
+    quizCounter.textContent = `${real}/${total}`;
+  }
+
   function renderQuestion() {
     answered = false;
     lastRenderedIndex = currentIndex;
     const { q, reverse } = currentQuestions[currentIndex];
 
-    // Positionszaehler (Kopfzeile der Fragekarte, links neben "Fehler melden"):
-    // zeigt die Position der aktuellen Frage an
-    quizCounter.textContent = `${currentIndex + 1}/${currentQuestions.length}`;
+    updateQuizCounter();
 
     // Beispiel: nur anzeigen, nicht beantworten – direkt "Weiter".
     if (q.example) {

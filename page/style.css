@@ -182,6 +182,12 @@ header h1 {
   color: var(--color-text-light);
 }
 
+/* Auf Beispielen unsichtbar statt display:none – der Platz bleibt erhalten,
+   damit der 'Fehler melden'-Link beim Seitenwechsel nicht rutscht */
+.quiz-counter.ghosted {
+  visibility: hidden;
+}
+
 .progress-bar {
   height: 6px;
   background: #ddd;

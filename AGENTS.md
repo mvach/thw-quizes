@@ -209,17 +209,24 @@ Fragen stammen daraus.
   Timeout pro Bild, danach Text-Fallback). Ladeanzeige **inline im
   Fragenbereich** – Overlay und 500-ms-Karenzzeit wurden gebaut und bewusst
   wieder verworfen.
-- Beispiel-Beimischung: max 16 % (`floor`), nie an Platz 1–2, mind. 2 Fragen
-  Abstand, `?eg` ausgenommen; **keine Untergrenze** (ein Quiz mit ≤ 6 Fragen
-  enthält bewusst kein Beispiel).
+- Beispiel-Beimischung: Beispiele kommen **zusätzlich zur gewählten
+  Fragenzahl** dazu („on top", gewählte Anzahl = echte Fragen), Anteil max
+  16 % der gewählten echten Fragen (`floor`), nie an Platz 1–2 oder letzter
+  Stelle der Gesamtsequenz (das Quiz endet immer auf einer echten Frage),
+  mind. 2 Fragen Abstand, `?eg` ausgenommen; **keine
+  Untergrenze** (ein Quiz mit ≤ 6 Fragen enthält bewusst kein Beispiel).
 - Bild-Darstellung: `object-fit: contain` für jede Zeichen-`img`-Regel
   (`.question-display img`, `.answer-btn img`, `.debug-sign img`); Bildgrößen
   im CSS, **nie inline im JS** (Inline-Größen übertrumpfen Media-Queries).
 - HUD: keine Punkteanzeige während der Fragen (Score nur auf dem
   Ergebnis-Screen), Fortschritt als kleiner Positions-Zähler `#quiz-counter`
-  („3/30" = Position der aktuellen Frage, auch schon während des Vorladens)
   links in der Kopfzeile der Fragekarte (`.question-actions`, rechts der
-  „Fehler melden"-Link, btn-quiet); der „Weiter"-Button ist **reine Aktion
+  „Fehler melden"-Link, btn-quiet); er zählt **nur echte Fragen** – Nenner =
+  Anzahl der echten Fragen (= gewählte Anzahl, z. B. „30/30" am Ende); **auf
+  einem Beispiel ist er ausgeblendet** – per `visibility` (`.ghosted`), sein
+  Platz bleibt erhalten, damit „Fehler melden" nicht rutscht (im
+  Nur-Beispiel-Modus `?eg` bleibt er durchgehend unsichtbar); der „Weiter"-
+  Button ist **reine Aktion
   ohne Zahl** („Weiter → 1/30" läse sich als „weiter zu 1/30"); kein
   Fortschrittsbalken; der „Fehler melden"-Link öffnet den Korrektur-Dialog;
   Beispiel-Text in eigener `#example-text`-Box im
