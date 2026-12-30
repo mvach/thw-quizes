@@ -162,6 +162,7 @@
   let currentQuiz = null;   // { categories: [...], count: n } – Konfiguration des laufenden Quiz
   let currentQuestions = [];
   let currentIndex = 0;
+  let lastRenderedIndex = -1; // fuer den Korrektur-Kontext (window.thwQuizContext)
   let score = 0;
   let answered = false;
 
@@ -179,7 +180,6 @@
   const btnStart = document.getElementById('btn-start');
   const btnToggleAll = document.getElementById('btn-toggle-all');
   const quizCounter = document.getElementById('quiz-counter');
-  const progressFill = document.getElementById('progress-fill');
   const questionPrompt = document.getElementById('question-prompt');
   const questionDisplay = document.getElementById('question-display');
   const answerOptions = document.getElementById('answer-options');
@@ -372,14 +372,14 @@
       currentQuestions = drawQuestions(quiz);
       currentIndex = 0;
       score = 0;
+      // Zaehler steht schon waehrend des Vorladens in der Kopfzeile
+      quizCounter.textContent = `1/${currentQuestions.length}`;
       // Quiz-Screen sofort zeigen: waehrend des Vorladens steht die
       // Ladeanzeige anstelle von Frage und Optionen, danach werden sie
       // direkt ersetzt – ruhiger als ein Overlay ueber dem alten Screen
       showScreen('quiz');
       const names = collectSignNames(currentQuestions);
       if (names.length) {
-        quizCounter.textContent = `1/${currentQuestions.length}`;
-        progressFill.style.width = '0%';
         loadingCount.textContent = `0/${names.length}`;
         loadingFill.style.width = '0%';
         showQuizLoading(true);
@@ -420,12 +420,15 @@
 
   function renderQuestion() {
     answered = false;
+    lastRenderedIndex = currentIndex;
     const { q, reverse } = currentQuestions[currentIndex];
+
+    // Positionszaehler (Kopfzeile der Fragekarte, links neben "Fehler melden"):
+    // zeigt die Position der aktuellen Frage an
+    quizCounter.textContent = `${currentIndex + 1}/${currentQuestions.length}`;
 
     // Beispiel: nur anzeigen, nicht beantworten – direkt "Weiter".
     if (q.example) {
-      quizCounter.textContent = `${currentIndex + 1}/${currentQuestions.length}`;
-      progressFill.style.width = `${((currentIndex + 1) / currentQuestions.length) * 100}%`;
       questionPrompt.textContent = 'Beispiel';
       // Zeichen allein im question-display (wie bei Zeichenfragen), die
       // Erklaerung steht darunter in einer eigenen Textbox. Hat ein Beispiel
@@ -446,10 +449,6 @@
     exampleText.classList.add('hidden');
 
     const eff = reverse ? q.reverse : q.forward;
-
-    // Progress (Positionszaehler)
-    quizCounter.textContent = `${currentIndex + 1}/${currentQuestions.length}`;
-    progressFill.style.width = `${(currentIndex / currentQuestions.length) * 100}%`;
 
     // Fragentitel steht im Block
     questionPrompt.textContent = eff.prompt;
@@ -520,7 +519,6 @@
       feedback.className = 'feedback wrong';
     }
 
-    progressFill.style.width = `${((currentIndex + 1) / currentQuestions.length) * 100}%`;
     btnNext.classList.remove('hidden');
   }
 
@@ -571,6 +569,32 @@
   btnRetry.addEventListener('click', () => { if (currentQuiz) startQuiz(currentQuiz); });
   btnHome.addEventListener('click', () => { showScreen('home'); });
   btnStart.addEventListener('click', startQuizFromSetup);
+
+  // Kontext-Hook fuer das Korrektur-Modul (correction.js): die zuletzt
+  // gerenderte Frage mit Anzeige-Kontext (nr, Kategorie, Richtung, Begriff)
+  // oder null, wenn noch kein Quiz gelaufen ist. Beispiel-Fragen melden
+  // nur den Kontext (eff = null). Schreibzugriffe ausgeschlossen.
+  window.thwQuizContext = function () {
+    const entry = currentQuestions[lastRenderedIndex];
+    if (!entry) return null;
+    const q = entry.q;
+    const reverse = !!entry.reverse && !q.example;
+    const eff = q.example ? null : (reverse ? q.reverse : q.forward);
+    return {
+      catId: entry.cat.id,
+      catNr: entry.cat.nr,
+      catName: entry.cat.name,
+      nr: q.nr,
+      signName: q.signName || null,
+      example: !!q.example,
+      reverse,
+      prompt: eff ? eff.prompt : 'Beispiel',
+      // angezeigter Begriff: vorwaerts die richtige Option, rueckwaerts der
+      // reverse.text (rueckwaerts waere eff.answer der Zeichen-Dateiname)
+      text: eff ? (reverse ? eff.text : eff.answer) : q.text,
+      answer: eff ? eff.answer : null,
+    };
+  };
 
   // Init: Kategorien vorbereiten und Startseite rendern
   const loadingEl = document.getElementById('loading');

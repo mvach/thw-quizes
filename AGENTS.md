@@ -172,6 +172,18 @@ Fragen stammen daraus.
   gegen den erwarteten Ist-Zustand bauen und die Datei frisch lesen, bevor
   ein Skript sie schreibt; Nutzer-Änderungen bewusst einordnen (übernehmen
   und abhängige Stellen nachziehen oder unberührt lassen).
+- Nutzer-Korrekturen (ohne GitHub-Account): Die Quiz-App erzeugt über den
+  Footer-Button „Korrektur / Fehler melden" (`page/correction.js`) eine
+  strukturierte Nachricht – Kontext der zuletzt gerenderten Frage kommt aus
+  dem `window.thwQuizContext`-Hook in `page/app.js`, maschinenlesbarer Block
+  zwischen `===THW-KORREKTUR===` / `===ENDE===`. Nutzer schicken sie per
+  Hermine. Einspielen mit `python3 tools/apply_correction.py <nachricht.txt>`
+  (oder `-` für stdin): Typen `meaning` (Bedeutung → metadata.js **und** alle
+  Fragen des Zeichens) und `prompt` werden automatisch angewendet, danach
+  laufen die Validatoren (bei Fehlern Rollback aus In-Memory-Backup, kein
+  `git checkout`); alles andere wird formatiert ausgegeben (Exit-Code 3 =
+  manuell). `--commit` committet direkt. Empfänger-Hinweistext im Dialog:
+  Konstante `EMPFAENGER_HERMINE` in `page/correction.js`.
 - `tools/validate_kategorien.py` **spiegelt die App-Validierung 1:1**: bei
   Regeländerungen App und Validator gemeinsam anpassen; bei
   Datenformat-Änderungen die ganze Kette bedienen (alle chap-Dateien, app.js,
@@ -204,8 +216,13 @@ Fragen stammen daraus.
   (`.question-display img`, `.answer-btn img`, `.debug-sign img`); Bildgrößen
   im CSS, **nie inline im JS** (Inline-Größen übertrumpfen Media-Queries).
 - HUD: keine Punkteanzeige während der Fragen (Score nur auf dem
-  Ergebnis-Screen), Zähler nur „3/30" (ohne Präfix/`nr`), Button heißt
-  „Weiter →"; Beispiel-Text in eigener `#example-text`-Box im
+  Ergebnis-Screen), Fortschritt als kleiner Positions-Zähler `#quiz-counter`
+  („3/30" = Position der aktuellen Frage, auch schon während des Vorladens)
+  links in der Kopfzeile der Fragekarte (`.question-actions`, rechts der
+  „Fehler melden"-Link, btn-quiet); der „Weiter"-Button ist **reine Aktion
+  ohne Zahl** („Weiter → 1/30" läse sich als „weiter zu 1/30"); kein
+  Fortschrittsbalken; der „Fehler melden"-Link öffnet den Korrektur-Dialog;
+  Beispiel-Text in eigener `#example-text`-Box im
   Antwort-Button-Stil. Beispiel-Texte knapp – Nutzer-Formulierung hat Vorrang
   vor der PDF-Bildunterschrift.
 - Mobile (600-px-Breakpoint): Feedback-Balken `display: none !important`,
