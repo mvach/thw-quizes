@@ -27,7 +27,7 @@ window.SIGN_METADATA = {
   "bsp_halle_a": { "meaning": "Gebäude HALLE A" },
   "bsp_person_deichkm13": { "meaning": "Person bewegt sich von Deich-km 13 aus" },
   "bsp_stelle_west": { "meaning": "Stelle WEST" },
-  "bsp_tier_hund": { "meaning": "Stelle namens Hund" },
+  "bsp_tier_hund": { "meaning": "Tier - Hund" },
   "bsp_tier_veterinaer": { "meaning": "Tier wird zum Veterinär gebracht" },
   "bsp_trupp": { "meaning": "Trupp" },
   "bsp_trupp_a_stadt": { "meaning": "Trupp aus A-STADT" },
