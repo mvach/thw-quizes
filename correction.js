@@ -41,13 +41,11 @@
   const COPY_LABEL = 'Nachricht kopieren';
 
   // --- Kontext der zuletzt gerenderten Frage (von app.js) ---
-  // Der Footer-Link (data-correction="general") oeffnet den Dialog bewusst
-  // OHNE Fragenkontext (allgemeine Meldung); der Link in der Fragekarte
-  // liefert den Kontext der zuletzt gerenderten Frage.
-  let forceGeneral = false;
-
+  // Alle data-correction-Buttons (Fragekarte UND Footer) oeffnen denselben
+  // Dialog: laeuft ein Quiz, liefert thwQuizContext() den Kontext der zuletzt
+  // gerenderten Frage; ohne laufendes Quiz ist nur eine allgemeine Meldung
+  // moeglich (context() = null -> Typ 'general').
   function context() {
-    if (forceGeneral) return null;
     return (typeof window.thwQuizContext === 'function') ? window.thwQuizContext() : null;
   }
 
@@ -137,8 +135,8 @@
       if (!ctx.example) lines.push(`dir: ${ctx.reverse ? 'reverse' : 'forward'}`);
       if (ctx.signName) lines.push(`sign: ${ctx.signName}`);
     }
-    // Fragen-Kontext nur auswerten, wenn einer da ist (Footer-Link oeffnet
-    // den Dialog ohne Kontext - dann ist 'general' der einzige Typ)
+    // Fragen-Kontext nur auswerten, wenn einer da ist (nur der Quiz-Screen
+    // liefert Kontext; ohne ihn ist 'general' der einzige Typ)
     if (type === 'meaning' && ctx) {
       // old = angezeigter Begriff (thwQuizContext liefert ihn richtungsunabhaengig)
       lines.push(`old: ${oneLine(ctx.text)}`);
@@ -218,8 +216,7 @@
     elWhich.value = '0';
   }
 
-  function openDialog(fromFooter) {
-    forceGeneral = !!fromFooter;
+  function openDialog() {
     fillTypes();
     fillWhich();
     elNew.value = '';
@@ -246,9 +243,10 @@
     }
   }
 
-  // --- Events --- (alle Buttons mit data-correction: Quiz-Kopfzeile und Footer)
+  // --- Events --- (alle Buttons mit data-correction: Quiz-Kopfzeile und Footer
+  // oeffnen denselben Dialog mit Fragenkontext, soweit vorhanden)
   document.querySelectorAll('[data-correction]').forEach(b =>
-    b.addEventListener('click', () => openDialog(b.dataset.correction === 'general')));
+    b.addEventListener('click', openDialog));
   elClose.addEventListener('click', closeDialog);
   overlay.addEventListener('click', e => { if (e.target === overlay) closeDialog(); });
   document.addEventListener('keydown', e => {
